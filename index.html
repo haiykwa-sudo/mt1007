@@ -1,0 +1,2390 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#244dd6">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wmzVYweDp/jMiWnYgtScbVeORGEQ0YaDHfZo3xTsT0Y='; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>MT1007 · Ôn trong một ngày</title>
+  <style>
+/* MT1007 — trang vở sáng, không phụ thuộc phông hay tài nguyên mạng */
+:root{
+  --ink:#172541;--text:#2e405e;--muted:#5a6b86;--faint:#74829a;
+  --paper:#fff;--canvas:#f5f7fc;--line:#dfe5f0;--border:#d5deec;
+  --blue:#2958dc;--deep:#173fbf;--bluebg:#edf3ff;--green:#126647;--mint:#ebf9f2;
+  --orange:#91520c;--butter:#fff5e2;--red:#af3443;--pink:#fff1f2;
+  --shadow:0 3px 10px rgba(37,57,99,.035),0 1px 2px rgba(37,57,99,.02);
+  --math:"Cambria Math","STIX Two Math",Cambria,"Times New Roman",serif;
+  font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  color:var(--ink);background:var(--canvas);font-synthesis:none;
+}
+*{box-sizing:border-box}
+html{min-height:100%;scroll-padding-top:22px}
+body{margin:0;line-height:1.55;font-size:16px}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;line-height:1.3;padding:0;transition:background-color .15s,color .15s,box-shadow .15s,border-color .15s,transform .15s}
+button:disabled{cursor:default}
+button:disabled:not(.option){opacity:.49}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #7ca3ff;outline-offset:3px}
+[tabindex="-1"]:focus{outline:0}
+button:active:not(:disabled){transform:translateY(1px)}
+button:not(.brand,.stage,.pick-skill,.summary-row):focus-visible{z-index:1}
+h1,h2,h3,p,ol,ul,fieldset{margin:0}
+h1,h2,h3{line-height:1.3;color:var(--ink);text-wrap:pretty}
+h1{font-size:clamp(1.78rem,2.48vw,2.14rem);font-weight:720;letter-spacing:-.038em}
+h2{font-size:21px;letter-spacing:-.022em;font-weight:690}
+h3{font-size:18px;letter-spacing:-.012em;font-weight:650}
+p{color:var(--text);line-height:1.67}
+p+p{margin-top:12px}
+small,.muted,.subtle,.hint-text{color:var(--muted);font-size:14px;line-height:1.55}
+strong,b{font-weight:650}
+sub,sup{line-height:0;font-size:.76em}
+a{color:var(--blue)}
+hr{border:0;border-top:1px solid var(--line)}
+math{font-family:var(--math),math;font-size:1.19em;color:var(--ink);vertical-align:middle;max-width:100%}
+.matrix,.system{margin:5px .15em}
+.matrix mtd,.system mtd{padding:.07em .3em}
+.system mtd:first-child{text-align:right}
+.system mtd:last-child{text-align:left}
+.skip{position:fixed;top:-100px;left:8px;padding:12px;z-index:10;background:white}
+.skip:focus{top:8px}
+.primary,.secondary,.icon-btn,.flag-button,.link,.switcher,.type-key{
+  min-height:44px;border:1px solid transparent;border-radius:10px;padding:10px 19px;font-size:15px}
+.primary{color:white;background:var(--blue);box-shadow:0 2px 4px rgba(33,77,195,.14)}
+.primary:hover:not(:disabled){background:var(--deep)}
+.secondary,.icon-btn,.type-key{background:#fff;border-color:var(--border);color:#364967}
+.secondary.soft{color:#506380}
+.secondary:hover:not(:disabled),.icon-btn:hover,.type-key:hover,.secondary[aria-pressed=true]{background:#f0f5ff;color:var(--blue);border-color:#b4c9fe}
+.link{font-weight:600;color:var(--blue);padding:6px 0;min-height:36px}
+.link:hover:not(:disabled){color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+.danger{background:var(--red)}
+.danger:hover:not(:disabled){background:#8c1f2a}
+.danger-text,.negative{color:var(--red)}
+.positive{color:var(--green)}
+.icon-btn{width:40px;min-height:40px;padding:0;border-radius:11px;font-size:19px}
+.close{font-size:27px;width:38px;height:38px;color:var(--muted);font-weight:400;border-radius:50%}
+.close:hover{background:var(--canvas)}
+.row-between,.actions,.inline,.title-line,.field>label,.choices,.chips,.filters,.check-row,.legend,.response-row{display:flex;align-items:center;gap:12px}
+.wrap,.inline,.chips,.choices,.filters,.title-line,.row-between{flex-wrap:wrap}
+.row-between,.actions{justify-content:space-between}
+.end{justify-content:flex-end}
+.actions{margin-top:24px;gap:14px}
+.stack,.sidebar{min-width:0;display:flex;flex-direction:column;gap:20px}
+.chip{font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.42;padding:5px 11px;border-radius:7px;color:var(--muted);background:#f0f3f8;font-weight:600}
+.chip.topic{background:var(--bluebg);color:#2552d2}
+.chip.duration{background:#e7edf8;color:#526580;font-weight:550;border-radius:20px;padding:5px 12px;font-size:14px}
+.chip.right,.tip.success{color:var(--green);background:var(--mint)}
+.chip.wrong,.why{color:var(--red);background:var(--pink)}
+.chip.flag,.chip.guess,.chip.hint,.chip.skip,.chip.blank,.hint.tip{color:var(--orange);background:var(--butter)}
+.divider{width:1px;height:19px;background:var(--line);display:inline-block}
+.topbar,.test-header{background:var(--paper);border-bottom:1px solid var(--line)}
+.top-inner,.container{width:calc(100% - 96px);max-width:1168px;margin-inline:auto}
+.top-inner{display:flex;align-items:stretch;justify-content:space-between;gap:18px;min-height:82px;max-width:1232px}
+.brand,.head-right,.study-clock{display:flex;align-items:center;gap:12px;text-align:left;flex-shrink:0}
+.symbol{display:grid;grid-template-columns:7px 7px;grid-template-rows:7px 7px;gap:4px;place-content:center;position:relative;background:var(--blue);border-radius:12px;height:43px;width:43px;box-shadow:0 3px 6px #214ac31a}
+.symbol i{background:white;border-radius:1.5px}
+.symbol i:nth-child(2),.symbol i:nth-child(3){opacity:.55}
+.symbol:before,.symbol:after{content:"";position:absolute;inset:9px auto 9px 6px;width:3.5px;border:1.6px solid #fff;border-right:0;border-radius:2px 0 0 2px}
+.symbol:after{left:auto;right:6px;transform:rotate(180deg)}
+.brand-text,.study-clock>div{display:flex;flex-direction:column;gap:2px}
+.brand-text b{font-size:22px;letter-spacing:-.04em;line-height:1.18;font-weight:780}
+.brand-text small{font-size:13px;font-weight:500;line-height:1.4}
+nav{display:flex;gap:clamp(12px,1.9vw,32px);align-items:stretch}
+.nav-link{position:relative;gap:9px;color:#54657e;font-size:15px;font-weight:550;white-space:nowrap;padding:0 2px}
+.nav-link .ico{font-size:18px}
+.nav-link.active,.nav-link:hover{color:var(--blue)}
+.nav-link.active{font-weight:650}
+.nav-link.active:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--blue);border-radius:4px 4px 0 0}
+.nav-link sup{background:var(--bluebg);color:var(--deep);font-size:11px;min-width:18px;line-height:18px;border-radius:6px;margin-left:-4px}
+.head-right{gap:21px}
+.study-clock{gap:10px;line-height:1.25}
+.study-clock .ico{font-size:20px;color:var(--blue)}
+.study-clock b{font-size:14px;font-weight:650}
+.study-clock small{font-size:12px;font-variant-numeric:tabular-nums}
+.container{padding:38px 0 64px}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) 326px;align-items:start;gap:28px}
+.columns>*{min-width:0}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 25px}
+.title-line{gap:15px}
+.hero p{margin-top:6px;font-size:16px;color:var(--muted)}
+.hero button{flex-shrink:0}
+.backline{margin-top:-13px;margin-bottom:10px}
+.backline button{font-size:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);padding:30px;min-width:0;overflow-wrap:anywhere}
+.card>h2+p{margin-top:13px}
+.question{padding:29px 33px 30px}
+.question-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.question-top .inline{gap:14px}
+.count{font-size:17px;font-weight:680;letter-spacing:-.012em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.count span{font-weight:500;color:var(--faint)}
+.segments{display:flex;gap:6px}
+.segments span{width:27px;height:6px;background:#e3e9f3;border-radius:6px}
+.segments .now,.segments .past{background:var(--blue)}
+.segments .past{background:#86a7fa}
+.question-title{font-size:clamp(21px,1.83vw,25px);font-weight:660;letter-spacing:-.025em;margin:24px 0 21px}
+.grid-paper{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:.55em;min-height:164px;border-radius:13px;text-align:center;padding:16px 20px;
+  font:normal 28px/1.62 var(--math);color:#14274f;overflow-wrap:anywhere;
+  background-color:#f4f8ff;background-size:24px 24px;background-position:center;
+  background-image:linear-gradient(90deg,#e4ecfb 1px,transparent 1px),linear-gradient(#e4ecfb 1px,transparent 1px);
+  border:1px solid #e1eaf9}
+.grid-paper.big-matrix{font-size:37px}
+.grid-paper.big-matrix math{font-size:1em;letter-spacing:.022em;color:#142544;margin:0}
+.grid-paper br{display:block;content:"";width:100%}
+.big-matrix .matrix mtd{padding:.08em .37em}
+.answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 16px;margin-top:23px}
+.option{display:flex;align-items:center;justify-content:flex-start;gap:16px;min-height:63px;width:100%;padding:11px 18px;text-align:left;border:1.5px solid var(--border);border-radius:12px;background:white;color:var(--ink);min-width:0}
+.letter{min-width:33px;height:33px;display:inline-grid;place-items:center;border-radius:8px;color:#52627e;background:#f0f3f9;font:650 15px/1 "Segoe UI",sans-serif;flex-shrink:0}
+.answer-math{font:normal 23px/1.42 var(--math);overflow-wrap:anywhere}
+.option small,.radio-dot{margin-left:auto}
+.option small{font-size:13px;line-height:1.3;font-weight:600;text-align:right;color:inherit}
+.radio-dot{height:18px;width:18px;border-radius:50%;border:1.5px solid #c9d4e6;flex-shrink:0}
+button.option:hover:not(:disabled){border-color:#85a6f1;background:#f7faff}
+.option.chosen,.option.chosen:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--blue);border-color:var(--blue);background:var(--bluebg);color:#1844bd}
+.chosen .letter,.correct .letter,.incorrect .letter{color:white;background:var(--blue)}
+.chosen .radio-dot{background:white;border:5px solid var(--blue)}
+.option.correct{background:var(--mint);border-color:#6ec5a1;color:var(--green)}
+.option.incorrect{background:var(--pink);border-color:#e6a0a9;color:var(--red)}
+.correct .letter{background:#1b8b61}
+.incorrect .letter{background:#c64758}
+.option.muted-option{color:#5c6a80;border-color:#e1e7f0}
+.question-actions{border-top:1px solid #e6ebf3;margin-top:26px;padding-top:23px}
+.question-actions button{min-height:47px;gap:11px;padding:12px 21px;font-size:16px}
+.question-actions .primary{min-width:153px;gap:16px}
+.under-card{color:var(--muted);margin:13px 2px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.under-card .link{font-size:13px;font-weight:500;color:var(--muted)}
+.under-card .link:hover{color:var(--blue)}
+.shortcuts{display:inline-flex;align-items:center;gap:6px}
+.shortcuts .ico{font-size:17px;margin-right:3px}
+kbd{color:#465773;border:1px solid #d5ddeb;border-bottom-width:2px;border-radius:5px;font:550 .93em/1.4 "Segoe UI",sans-serif;display:inline-block;padding:1px 6px;background:white;min-width:1.7em;text-align:center}
+
+/* Lộ trình và thanh công cụ */
+.agenda{padding:23px 23px 0;overflow:clip}
+.fold{width:100%;justify-content:space-between;font-size:19px;font-weight:690;letter-spacing:-.02em}
+.fold .ico{color:var(--muted);font-size:15px}
+.folded{padding-bottom:23px}
+.agenda-info{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px;margin-top:17px;font-weight:500}
+.track{height:6px;background:#e9eef6;overflow:hidden;border-radius:5px;margin:9px 0 20px}
+.track span{display:block;height:100%;background:var(--blue);border-radius:5px}
+.timeline{padding:0;list-style:none;margin-inline:-10px}
+.timeline li{position:relative}
+.timeline li:not(:last-child):after{content:"";display:block;position:absolute;border-left:1.5px dashed #cad5e8;top:calc(50% + 15px);bottom:calc(-50% + 15px);left:24px;pointer-events:none}
+.stage{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:51px;padding:8px 10px;gap:12px;color:#344662;font-size:15px;font-weight:530;border-radius:10px;text-align:left}
+.stage:hover{background:#f4f7fc}
+.stage small{font-size:13px;font-weight:450;text-align:right;color:#65758f;margin-left:auto;flex-shrink:0}
+.stage-name small{display:block;text-align:left;font-size:11px;color:inherit}
+.node{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:#fff;font-size:13px;font-weight:580;border:1.4px solid #d4ddeb;border-radius:50%;height:29px;width:29px;color:#63738d}
+.finished .node{color:var(--green);background:var(--mint);border-color:#b3dfcb}
+.current .stage{background:var(--bluebg);color:var(--blue);font-weight:650}
+.current small{color:var(--blue);font-weight:550}
+.current .node{background:var(--blue);color:white;border-color:var(--blue)}
+.rest{border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.5;font-weight:450;color:var(--muted);padding:17px 0 20px;margin-top:12px}
+.rest .ico{font-size:18px}
+.rest{width:100%;justify-content:flex-start;text-align:left}
+.rest .i-next{margin-left:auto;font-size:14px}
+.rest:hover{color:var(--blue)}
+.pause-clock{text-align:center;font-size:48px;font-weight:690;color:var(--blue);font-variant-numeric:tabular-nums;margin-bottom:12px}
+.goal{gap:14px;display:flex;justify-content:flex-start;padding:19px 20px;min-height:87px;text-align:left;border-radius:16px;border:1px solid #d9e4fe;background:#eaf0ff}
+.goal:hover{border-color:#acbcf0}
+.goal-icon{height:42px;width:42px;background:white;border-radius:13px;font-size:23px;display:grid;place-items:center;color:var(--blue);flex-shrink:0}
+.goal-text{display:flex;flex-direction:column;gap:4px}
+.goal-text small{font-size:14px;font-weight:500;color:#4b6086}
+.goal-text strong{font-size:17px;color:#173fbb}
+.goal-text strong span{font-weight:520;font-size:14px;color:#3d5276}
+.goal>.ico{margin-left:auto;color:#526fa9;font-size:16px}
+.ico{display:inline-block;flex:0 0 auto;width:1em;height:1em;position:relative;vertical-align:middle;font-style:normal;line-height:1;box-sizing:border-box}
+.ico:before,.ico:after,.ico>i,.ico>i:before,.ico>i:after{position:absolute;content:"";display:block;box-sizing:border-box}
+.i-down:before,.i-up:before,.i-next:after,.i-back:after{width:.51em;height:.51em;border-right:.118em solid currentColor;border-bottom:.118em solid currentColor;transform:rotate(45deg);top:.13em;left:.25em}
+.i-up,.i-back{transform:rotate(180deg)}
+.i-next:before,.i-back:before{height:.119em;top:.44em;left:.03em;width:.87em;border-radius:.1em;background:currentColor}
+.i-next:after,.i-back:after{transform:rotate(-45deg);top:.25em;left:.34em}
+.i-book:before,.i-book:after{width:.52em;height:.78em;top:.12em;left:0;border:.1em solid;border-radius:.1em .16em .02em .06em;transform:skewY(8deg)}
+.i-book:after{left:auto;right:0;transform:scaleX(-1) skewY(8deg)}
+.i-search:before,.i-time:before,.i-help:before,.i-target:before{inset:.01em;border:.1em solid;border-radius:50%}
+.i-search:before{inset:.01em .21em .21em .01em}
+.i-search:after{width:.44em;height:.108em;right:-.018em;bottom:.155em;background:currentColor;border-radius:.1em;transform:rotate(45deg)}
+.i-mark:before{inset:.035em .137em .22em;border:.104em solid;border-radius:.12em .12em 0 0;border-bottom:none}
+.i-mark:after,.i-mark>i{width:.433em;height:.105em;background:currentColor;bottom:.14em;left:.135em;transform:skewY(-32deg)}
+.i-mark>i{left:auto;right:.135em;transform:skewY(32deg)}
+.i-paper:before,.i-calc:before{inset:.01em .11em;border:.099em solid;border-radius:.12em}
+.i-paper:after{width:.36em;height:.18em;border:.09em solid;background:white;border-radius:.06em;left:.32em;top:-.035em}
+.i-paper>i,.i-list:before{height:.092em;width:.37em;background:currentColor;left:.315em;top:.35em;box-shadow:0 .23em currentColor}
+.i-calc:after{width:.4em;height:.13em;top:.19em;left:.3em;border-radius:.03em;background:currentColor}
+.i-calc>i{width:.1em;height:.1em;left:.3em;top:.47em;border-radius:50%;background:currentColor;box-shadow:.16em 0 currentColor,.32em 0 currentColor,0 .18em currentColor,.16em .18em currentColor,.32em .18em currentColor}
+.i-time:after{width:.24em;height:.31em;border-left:.1em solid;border-bottom:.1em solid;left:.46em;top:.22em;transform:skewY(25deg);transform-origin:bottom}
+.i-help:after{content:"?";inset:.03em 0 0;text-align:center;font:650 .77em/1.22 "Segoe UI",sans-serif}
+.i-help{font-size:17px}
+.i-target:after,.i-target>i{inset:.2em;border:.095em solid;border-radius:50%}
+.i-target>i{inset:.4em;background:currentColor}
+.i-edit:before{width:.33em;height:.92em;transform:rotate(43deg);border:.094em solid;border-radius:.07em;left:.365em;top:0}
+.i-edit:after{width:.18em;height:.18em;left:.08em;top:.79em;background:currentColor;border-radius:100% 0 100% 0}
+.i-gear:before{content:"⚙︎";inset:0;display:grid;place-content:center;font:normal 1.25em/1 "Segoe UI Symbol","Arial Unicode MS",sans-serif}
+.i-keyboard:before{inset:.17em -.045em;border:.095em solid;border-radius:.12em}
+.i-keyboard:after,.i-list>i{width:.1em;height:.1em;left:.18em;top:.36em;background:currentColor;box-shadow:.18em 0 currentColor,.36em 0 currentColor,.54em 0 currentColor}
+.i-keyboard>i{background:currentColor;left:.28em;top:.56em;width:.44em;height:.09em}
+.i-list:before{width:.65em;left:.28em;top:.22em;box-shadow:0 .22em currentColor,0 .44em currentColor}
+.i-list>i{top:.22em;left:.01em;box-shadow:0 .22em currentColor,0 .44em currentColor}
+.i-coffee:before{width:.75em;height:.53em;left:.01em;bottom:0;border:.093em solid;border-radius:.035em .035em .25em .25em}
+.i-coffee:after{width:.25em;height:.34em;border:.09em solid;border-radius:0 .17em .17em 0;left:.73em;top:.5em;border-left:0}
+.i-coffee>i{width:.08em;height:.23em;left:.15em;top:.055em;background:currentColor;box-shadow:.2em -.04em currentColor,.4em 0 currentColor;border-radius:.07em}
+.i-flag:before{border-left:.11em solid;top:0;left:.12em;bottom:0}
+.i-flag:after{inset:.03em .08em .4em .12em;border:.105em solid;border-radius:.05em .15em .05em .03em;transform:skewY(-6deg)}
+/* Ví dụ, luyện tập và phản hồi */
+.feedback{margin-top:25px;padding-top:22px;border-top:1px solid var(--line)}
+.feedback-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.feedback-head .chip{font-size:15px}
+.feedback-head b{font-size:21px;font-family:var(--math)}
+.why,.tip,.revisit,.formula,.derived,.grade-output{border-radius:12px;background:var(--bluebg);color:#244781;padding:15px 18px;margin:18px 0;line-height:1.65}
+.why{background:var(--pink);color:var(--red)}
+.tip:last-child{margin-bottom:0}
+.check-row{margin:15px 0 22px;cursor:pointer;font-weight:580;align-items:center;flex-wrap:wrap}
+.check-row small{font-weight:400}
+input[type=checkbox],input[type=radio]{accent-color:var(--blue);height:18px;width:18px;flex-shrink:0;margin:0;cursor:pointer}
+.steps{list-style:none;counter-reset:step;padding:0;margin:16px 0 19px}
+.steps li{counter-increment:step;position:relative;padding-left:42px;color:var(--text);line-height:1.72;min-height:29px}
+.steps li:before{content:counter(step);font-size:14px;position:absolute;left:0;top:1px;display:grid;place-items:center;line-height:1.1;width:28px;height:28px;background:var(--bluebg);color:var(--blue);font-weight:650;border-radius:50%}
+.steps li+li{margin-top:15px}
+details,summary{min-width:0}
+summary{cursor:pointer;font-weight:600;color:var(--blue);list-style:none;line-height:1.5}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--deep)}
+summary .i-down{margin-left:auto;font-size:14px}
+details[open]>summary .i-down{transform:rotate(180deg)}
+.casio,.recap,.browse{border-top:1px solid var(--line);margin-top:20px}
+.casio summary,.browse summary,.recap summary{display:flex;align-items:center;gap:10px;padding:16px 0 4px}
+.casio[open] summary,.recap[open] summary,.browse[open] summary{padding-bottom:14px}
+.casio summary .i-calc{font-size:20px}
+.recap summary:before{content:"+";font-size:19px;line-height:1}
+.recap[open] summary:before{content:"−"}
+.keys{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center;margin:7px 0;font-size:15px}
+.keys kbd{min-width:26px}
+.mini{margin-top:20px;padding-top:22px;border-top:1px solid var(--line)}
+.mini h3:first-child{color:var(--blue)}
+.practice-title{margin:17px 0}
+.practice-data{font-size:23px;min-height:128px;line-height:1.48;gap:.7em;margin:14px 0 18px}
+.practice-data math{font-size:1.05em}
+.study-main{min-width:0}
+.lesson-head{margin:0 0 18px}
+.lesson-head h1{margin:10px 0 0}
+.lesson-head .inline{font-size:14px;color:var(--muted)}
+.browse{border-top:0;margin-top:5px;position:relative}
+.browse summary{font-size:15px;padding:8px 0;display:inline-flex}
+.picker{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
+.pick-skill{justify-content:start;width:100%;padding:12px;gap:12px;text-align:left;border-radius:9px;font-size:15px}
+.pick-skill .chip{margin-left:auto;flex-shrink:0}
+.pick-skill:hover,.pick-skill.active,.summary-row:hover,.history-row:hover{background:#f2f6ff}
+.lesson-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.switch{background:#eef2f8;padding:4px;border-radius:12px;display:inline-flex;align-items:center}
+.switcher{border-radius:9px;padding:8px 17px;min-height:38px;color:var(--muted);font-size:15px}
+.switcher[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 5px #28385d18}
+.lesson h3+p,.lesson h3+div{margin-top:10px}
+.formula>div{font-size:17px;margin-top:6px}
+.example{margin-top:25px}
+.formula .matrix,.lesson .matrix{font-size:20px}
+.summary-count{font-size:17px;margin-bottom:16px;color:var(--text)}
+.summary-count b{font-size:32px;color:var(--blue);letter-spacing:-.04em}
+.summary-list{margin-block:20px}
+.summary-row,.history-row,.text-row{width:100%;justify-content:space-between;font-size:16px;text-align:left;padding:15px 8px;border-bottom:1px solid var(--line)}
+.summary-row>span:first-child,.history-row>span,.text-row{display:flex;flex-direction:column;align-items:start;gap:5px}
+.summary-row .chip{margin-left:auto;flex-shrink:0}
+.summary-row .ico,.history-row .ico{color:var(--muted);font-size:13px}
+.summary-row small,.history-row small,.text-row small{font-weight:400}
+
+/* Tra cứu, biểu mẫu, cài đặt */
+input:not([type=checkbox],[type=radio]),select{font-size:16px;line-height:1.4;border:1.4px solid var(--border);outline-offset:2px;background:white;border-radius:10px;min-width:0;max-width:100%;height:46px;padding:9px 13px}
+input:not([type=checkbox],[type=radio]){width:100%}
+input::placeholder{color:#71829c;opacity:1}
+select{cursor:pointer;font-size:15px}
+.field{display:flex;flex-direction:column;gap:8px;margin:20px 0 12px}
+.field>label,legend{font-size:16px;font-weight:630}
+.field>small{font-size:13px}
+.field:first-child{margin-top:0}
+fieldset{min-width:0;padding:0;border:none;margin:23px 0 16px}
+legend{padding:0;margin-bottom:10px}
+.choices{gap:9px}
+.radio{cursor:pointer;display:flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;flex-grow:1;font-size:15px;font-weight:540}
+.radio:has(:checked){background:var(--bluebg);border-color:#86a8f9;color:#204eb9}
+fieldset p{margin-top:9px}
+.response-row{flex-wrap:wrap}
+.response-row>div{display:flex;gap:5px}
+.response-row input{flex:1 1 155px}
+.type-key{min-height:43px;min-width:39px;padding:8px;font-family:var(--math);font-size:20px}
+.error{color:var(--red);font-size:14px;font-weight:550}
+.error:not(:empty){margin-top:14px}
+.filters{gap:14px}
+.search-box{position:relative;flex:1;min-width:min(100%,265px)}
+.search-box .ico{position:absolute;top:14px;left:16px;color:var(--muted);font-size:18px}
+.search-box #search{padding-left:46px}
+.results-count{font-size:14px;font-weight:550;color:var(--muted);margin:20px 0 12px}
+.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.ref-card h2{margin:13px 0 8px}
+.ref-card .subtle{margin:16px 0 0}
+.ref-card .num{font-size:17px;color:var(--faint);margin-right:6px}
+.ref-card .actions{margin-top:18px}
+.empty{text-align:center;padding:55px 20px}
+.empty p{max-width:580px;margin:12px auto 18px}
+dialog{width:min(490px,calc(100% - 24px));border:0;border-radius:18px;box-shadow:0 12px 80px #071a4e36;color:var(--ink);padding:0;max-height:92dvh;margin:auto;background:white}
+dialog::backdrop{background:#0f1d39a3}
+body:has(dialog[open]){overflow:hidden}
+.modal-head,.modal-actions{padding:17px 25px;display:flex;align-items:center;gap:15px;justify-content:space-between;background:white;z-index:2}
+.modal-head{border-bottom:1px solid var(--line);position:sticky;top:0}
+.modal-actions{border-top:1px solid var(--line);justify-content:end;position:sticky;bottom:0}
+.modal-body{padding:22px 25px}
+.modal-body>.link{margin:10px 0 0}
+#storage:not(:empty){background:#fff3ce;color:#703900;padding:10px 15px;text-align:center;font-size:14px}
+#notice:not(:empty){position:fixed;max-width:min(440px,90vw);bottom:24px;left:50%;transform:translateX(-50%);font-size:15px;padding:14px 20px;background:#1e3150;color:#fff;border-radius:11px;box-shadow:0 4px 17px #0b1a372e;z-index:4;pointer-events:none}
+/* Thi và chữa đề */
+.kinds{display:flex;gap:14px;margin:19px 0;flex-wrap:wrap}
+.test-kind{flex:1 1 182px;border:1.5px solid var(--border);border-radius:12px;display:flex;flex-direction:column;align-items:start;gap:6px;padding:18px 20px}
+.test-kind span{font-weight:450;font-size:15px}
+.test-kind[aria-pressed=true]{border-color:var(--blue);background:var(--bluebg);color:var(--deep);box-shadow:inset 0 0 0 1px var(--blue)}
+.history,.priorities,.map-card{padding:23px}
+.history-row{padding-inline:2px}
+.history-row:last-child{border-bottom:0;padding-bottom:0}
+.history-row small{font-size:13px}
+.test-header{position:sticky;top:0;z-index:3;box-shadow:var(--shadow)}
+.test-header .top-inner{justify-content:flex-start;max-width:1168px;align-items:center;min-height:76px}
+.test-header .brand{margin-right:28px}
+.test-header .timer{margin-left:auto}
+.timer{font-size:24px;font-weight:680;display:flex;gap:10px;align-items:center;color:var(--blue);font-variant-numeric:tabular-nums}
+.timer .ico{font-size:21px}
+.timer.urgent{color:var(--red)}
+.exam-title{font-size:21px;line-height:1.57;font-weight:610;margin:20px 0;letter-spacing:-.015em}
+.exam-title math{font-size:1em}
+.flag-button{min-height:39px;font-size:14px;color:#566884;padding:9px 12px;border:1px solid var(--border)}
+.flag-button .ico{font-size:17px}
+.flag-button[aria-pressed=true]{color:var(--orange);background:var(--butter);border-color:#ffca78}
+.stem{margin:20px 0 15px;background:#f1f5fd;border:1px solid #e3eaf7;border-radius:12px;padding:16px 20px;color:#263f63}
+.stem>b{color:#3658a5;font-size:13px;font-weight:660;letter-spacing:.015em}
+.stem>div{margin-top:8px;line-height:1.65}
+.system-block{display:flex;justify-content:center;align-items:center;margin:8px 0}
+.system-block math{font-size:20px}
+.exam-options{display:grid;gap:10px;margin-bottom:22px}
+.exam-options .option{min-height:54px;padding:10px 15px;gap:14px}
+.exam-options .answer-math{font-size:20px;line-height:1.45}
+.exam-options .letter{min-width:31px;height:31px}
+.exam-map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:19px 0}
+.map-card h2,.priorities h2,.history h2{font-size:19px}
+.jump{font-variant-numeric:tabular-nums;color:var(--muted);border:1.5px solid var(--border);border-radius:9px;min-width:0;aspect-ratio:1.08;position:relative;font-size:15px}
+.jump:hover{border-color:var(--blue)}
+.jump.picked,.legend .picked:before{background:#e5eeff;border-color:#adc4fa;color:var(--deep)}
+.jump.current{box-shadow:0 0 0 2px var(--blue);border-color:transparent}
+.jump.marked i{position:absolute;width:10px;height:10px;top:1px;right:1px;background:#db8807;clip-path:polygon(0 0,100% 0,100% 100%);border-top-right-radius:5px}
+.jump.right{background:var(--mint);border-color:#a2dec3;color:var(--green)}
+.jump.wrong{background:var(--pink);border-color:#eeb2ba;color:var(--red)}
+.legend{flex-wrap:wrap;flex-direction:column;align-items:flex-start;gap:9px;padding:18px 0;border-block:1px solid var(--line);margin-bottom:15px}
+.legend span{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:14px}
+.legend span:before{content:"";width:13px;height:13px;border-radius:4px;border:1px solid var(--border)}
+.legend .marked:before{background:#ffca72;border-color:#eda333}
+.report-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;align-items:center}
+.report-top>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.score{font-size:41px;font-weight:730;color:var(--blue);letter-spacing:-.04em;line-height:1.3}
+.score small{font-size:20px;font-weight:500;letter-spacing:-.025em}
+.metrics{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-block:1px solid var(--line);margin:18px 0;gap:17px;padding:17px 0}
+.metric{display:flex;flex-direction:column}
+.metric b{font-size:22px;line-height:1.37}
+.score-formula{font-size:18px;font-family:var(--math)}
+.priority{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+.priority:last-child{padding-bottom:0;border-bottom:0}
+.priority .text-row{border-bottom:0;font-size:15px;line-height:1.5;padding:0}
+.priority .text-row:hover{color:var(--blue)}
+.priority .link{flex-shrink:0;font-size:14px}
+.review-head{margin:22px 0 12px}
+.review-card .exam-options{gap:6px}
+.review-card .option{border-color:transparent}
+.review-card .option.correct{border-color:#83c6a6}
+.review-card .option.incorrect{border-color:#eab0b8}
+.compare{display:flex;flex-wrap:wrap;gap:12px;font-size:15px;margin-bottom:12px}
+.compare span{padding:7px 12px;background:#f2f5fb;border-radius:8px}
+.derived{font:normal 19px/1.65 var(--math)}
+table{border-collapse:collapse;width:100%;text-align:left;margin:17px 0;font-size:15px}
+td,th{padding:12px 8px 12px 0;border-bottom:1px solid var(--line);font-weight:500}
+thead th{font-size:14px;color:var(--muted)}
+td,th:not(:first-child){text-align:right}
+.data-card .link{margin-top:15px}
+.grade-output{margin:23px 0;padding:20px}
+.grade-output.limited{background:var(--butter);color:var(--orange)}
+.grade-output.limited .score{color:var(--orange)}
+.grade-output p{font-size:15px;margin-top:8px}
+.calculator .check-row{margin-bottom:8px}
+
+@media(min-width:980px) and (min-height:840px){
+  .columns>.sidebar:not(.stick){position:sticky;top:24px}
+  .exam-layout .sidebar{top:102px!important}
+}
+@media(max-width:1210px){
+  .container,.top-inner{width:calc(100% - 56px)}
+  .columns{gap:22px;grid-template-columns:minmax(0,1fr) 306px}
+  .top-inner{gap:14px}
+  nav{gap:16px}
+  .nav-link{gap:7px;font-size:14px}
+  .head-right{gap:12px}
+  .question{padding:27px}
+  .study-clock>.ico{display:none}
+}
+@media(min-width:981px) and (max-height:810px){
+  .top-inner{min-height:71px}
+  .container{padding-top:25px}
+  .hero{margin-bottom:19px}
+  .hero p{margin-top:3px}
+  .question{padding:24px 28px}
+  .question-title{margin:19px 0 16px;font-size:23px}
+  .grid-paper{min-height:142px}
+  .grid-paper.big-matrix{font-size:34px}
+  .answer-grid{margin-top:19px;gap:12px 14px}
+  .option{min-height:57px;padding:10px 16px}
+  .question-actions{margin-top:21px;padding-top:18px}
+  .question-actions button{min-height:43px}
+  .stage{min-height:45px}
+  .agenda{padding-top:20px}
+  .track{margin-bottom:13px}
+  .rest{margin-top:8px;padding:15px 0}
+  .goal{min-height:77px;padding-block:16px}
+  .sidebar{gap:15px}
+  .under-card{margin-top:9px}
+}
+@media(max-width:1060px){
+  .top-inner,.container{width:calc(100% - 40px)}
+  .nav-link{gap:7px;font-size:14px}
+  nav{gap:12px}
+  .nav-link .ico{font-size:16px}
+  .stage{font-size:14px;gap:9px}
+  .brand{gap:9px}
+  .head-right{gap:11px}
+  .columns{gap:20px;grid-template-columns:minmax(0,1fr) 292px}
+  .agenda{padding-inline:20px}
+  .goal{padding-inline:15px;gap:10px}
+}
+@media(max-width:980px){
+  .topbar .top-inner{display:grid;grid-template-columns:1fr auto;gap:0}
+  .topbar .brand{justify-self:start}
+  .topbar .brand,.topbar .head-right{min-height:67px}
+  nav{grid-column:1 / -1;grid-row:2;justify-content:space-between;min-height:48px}
+  .nav-link .ico{font-size:17px}
+  .nav-link{gap:9px;padding-inline:7px}
+  .study-clock>.ico{display:block}
+  .container{padding-top:28px}
+  .columns{grid-template-columns:minmax(0,1fr)}
+  .top-inner,.container{max-width:770px}
+  .hero{margin-bottom:21px}
+  .card{padding:24px}
+  .agenda{padding:22px 24px 0}
+  .agenda.folded{padding-bottom:22px}
+  .sidebar{gap:15px}
+  .stage{font-size:16px}
+  .exam-map{grid-template-columns:repeat(auto-fill,minmax(43px,1fr));gap:10px}
+  .legend{flex-direction:row}
+  .card-grid{gap:16px}
+}
+@media(max-width:680px){
+  body{font-size:15px}
+  .top-inner{width:calc(100% - 32px)}
+  .container{width:calc(100% - 30px);padding:23px 0 38px}
+  .symbol{transform:scale(.86);margin-inline:-3px}
+  .brand{gap:9px}
+  .brand-text b{font-size:19px}
+  .brand-text small{font-size:11px;line-height:1.25}
+  .head-right{gap:9px}
+  .study-clock .ico{display:none}
+  .study-clock b{font-size:13px}
+  .study-clock small{font-size:11px}
+  .icon-btn{width:35px;min-height:35px;border-radius:9px;font-size:17px}
+  .topbar .brand,.topbar .head-right{min-height:63px}
+  nav{min-height:58px;gap:4px;padding-top:3px}
+  .nav-link{padding:2px 2px 9px;font-size:12px;flex-direction:column;gap:6px;flex:1 0 auto}
+  .nav-link .ico{font-size:17px}
+  .nav-link sup{position:absolute;top:-4px;left:calc(50% + 10px);min-width:15px;line-height:15px;font-size:10px}
+  .hero{flex-wrap:wrap;gap:13px;margin-bottom:17px}
+  h1{font-size:26px;letter-spacing:-.035em}
+  h2{font-size:19px}
+  h3{font-size:17px}
+  .title-line{gap:10px}
+  .hero p{font-size:14px;margin-top:5px;line-height:1.55}
+  .duration.chip{font-size:12px;padding:5px 9px}
+  .card{border-radius:16px;padding:19px 17px}
+  .question{padding:19px 17px 18px}
+  .question-title{font-size:20px;margin:19px 0 16px;line-height:1.44}
+  .question-top .inline{gap:9px;flex-wrap:nowrap}
+  .count{font-size:15px}
+  .chip{font-size:12px;padding:4px 8px}
+  .segments{gap:4px}
+  .segments span{width:15px;height:5px}
+  .grid-paper{padding:12px 8px;min-height:134px;font-size:21px;line-height:1.5;gap:10px;border-radius:11px;background-size:21px 21px}
+  .grid-paper.big-matrix{font-size:31px}
+  .answer-grid{gap:10px;margin-top:17px}
+  .option{gap:11px;min-height:55px;border-radius:10px;padding:10px 12px}
+  .letter{min-width:28px;height:28px;font-size:14px;border-radius:7px}
+  .answer-math{font-size:21px}
+  .radio-dot{width:16px;height:16px}
+  .option small{font-size:11px}
+  .answer-grid .option:disabled{flex-wrap:wrap}
+  .answer-grid .option small{flex-basis:100%;text-align:left;line-height:1.2}
+  .question-actions{margin-top:19px;padding-top:16px;gap:10px}
+  .question-actions button{font-size:15px;min-height:45px;padding-inline:13px;gap:9px}
+  .question-actions .primary{min-width:0;flex:1;max-width:54%}
+  .under-card{margin:6px 0 0;justify-content:flex-end}
+  .under-card:has(.link+.link){justify-content:space-between}
+  .shortcuts{display:none}
+  .backline{margin:-9px 0 10px}
+  .agenda{padding:20px 23px 0}
+  .agenda.folded{padding-bottom:20px}
+  .agenda-info{margin-top:12px}
+  .track{margin-bottom:12px}
+  .timeline li button{font-size:15px}
+  .card-grid{grid-template-columns:minmax(0,1fr)}
+  .filters{gap:10px}
+  .filters .search-box{flex-basis:100%}
+  .filters select{flex:1;min-width:145px}
+  .primary,.secondary,.link,.radio,.flag-button{font-size:14px}
+  .primary,.secondary{padding:10px 14px}
+  .actions{gap:10px;margin-top:18px}
+  .actions.wrap .link{font-size:14px}
+  .switcher{font-size:14px;padding:8px 13px}
+  .lesson-tools{gap:9px}
+  .steps li{padding-left:34px;line-height:1.65}
+  .steps li:before{height:25px;width:25px;font-size:13px}
+  .why,.tip,.formula,.derived,.grade-output{padding:13px 14px;font-size:15px}
+  .formula>div{font-size:16px}
+  .check-row{gap:9px}
+  .check-row small{font-size:13px}
+  .keys kbd{font-size:13px;padding-inline:5px}
+  .practice-data{font-size:20px}
+  .summary-row,.history-row{padding-inline:0;font-size:15px}
+  .summary-row small{font-size:13px}
+  .summary-row .ico{display:none}
+  .test-header .top-inner{min-height:64px;gap:12px}
+  .test-header .brand{margin-right:0}
+  .test-header .brand-text small,.test-header .top-inner>b{display:none}
+  .timer{font-size:21px;gap:6px}
+  .timer .ico{font-size:16px}
+  .test-header .primary{min-height:39px}
+  .exam-title{font-size:18px;line-height:1.5}
+  .exam-options .option{padding:8px 11px;gap:10px;min-height:50px}
+  .exam-options .answer-math{font-size:18px}
+  .exam-options .option small{flex:0 0 53px}
+  .test-actions{gap:7px}
+  .test-actions .secondary,.test-actions .primary{padding:10px}
+  .test-actions .link{font-size:13px}
+  .stem{padding:13px 14px}
+  .system-block math{font-size:18px}
+  .metric b{font-size:19px}
+  .metric small{font-size:12px}
+  .metrics{gap:10px}
+  .data-card table{font-size:14px}
+  th,td{padding:10px 4px 10px 0}
+  thead th{font-size:13px}
+  .score{font-size:36px}
+  .modal-body,.modal-head,.modal-actions{padding:16px}
+  .modal-actions{gap:10px}
+  .chips{gap:8px}
+  .chips button{padding-inline:12px}
+}
+@media(max-width:365px){
+  .symbol{transform:scale(.76);margin-inline:-5px}
+  .top-inner{width:calc(100% - 24px)}
+  .brand-text small{font-size:10px}
+  .study-clock b{font-size:12px}
+  .study-clock small,.nav-link{font-size:10.5px}
+  .head-right{gap:6px}
+  .segments span{width:10px}
+  .answer-grid .option{padding:8px;gap:8px}
+  .question-actions button{padding:9px;gap:6px}
+  .question-title{font-size:19px}
+  .stage{gap:8px}
+  .timeline li .stage{font-size:14px}
+  .test-actions .ico{display:none}
+  h1{font-size:23px}
+  .test-header .symbol{display:none}
+  .exam-map{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung học</a>
+  <div id="storage" role="status"></div>
+  <div id="app"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <noscript>Hãy bật JavaScript để làm bài và lưu tiến độ trên trình duyệt này.</noscript>
+<script>
+// Đề tự soạn từ Prompt_Web_MT1007_HK261.md. Giữ nguyên thứ tự, dữ kiện và lời giải.
+const MOCK = {
+  "stems": {
+    "1-3": "Xét hệ có ma trận hệ số A phụ thuộc tham số m, với vế phải phụ thuộc b.\nx + 2y + z = 2\n2x + 5y + 3z = 5\nx + 3y + mz = b",
+    "7-8": "Trong ℝ² cho E = ((1,1),(1,−1)) và F = ((1,0),(1,1)). Thứ tự các vectơ được giữ cố định. Ma trận P chuyển tọa độ từ E sang F, nghĩa là [x]F = P[x]E.",
+    "9-12": "Trong ℝ³ dùng tích vô hướng ⟨x,y⟩ = 2x₁y₁ + x₂y₂ + 3x₃y₃.\nCho u = (1,1,0), v = (0,1,1). Gọi F là không gian sinh bởi u và v.",
+    "15-16": "Cho cơ sở E = (a,b) của ℝ² với a = (1,1) và b = (1,−1). Ánh xạ tuyến tính g từ ℝ² vào ℝ² thỏa g(a) = (3,1) và g(b) = (1,3). Các vectơ trên đều được ghi theo hệ chuẩn.",
+    "17-21": "Ma trận A có hàng thứ nhất (1,m) và hàng thứ hai (2,3)."
+  },
+  "items": [
+    {"id":1,"topic":"Định thức có tham số","stem":"1-3","prompt":"Định thức của A bằng biểu thức nào?","options":{"A":"m + 2","B":"2 − m","C":"m − 2","D":"2m − 2","E":"m − 1"},"key":"C","rule":"Khử cột đầu trước khi khai triển.","solution":"Gọi ba dòng là R₁, R₂, R₃. Lấy R₂ − 2R₁ thay R₂ và R₃ − R₁ thay R₃. Hai dòng dưới trở thành (0,1,1) và (0,1,m − 1). Các phép trừ này giữ nguyên định thức.\n\nTiếp tục lấy dòng cuối trừ dòng giữa, ta được (0,0,m − 2). Ma trận tam giác trên có định thức bằng tích các phần tử trên đường chéo, tức 1·1·(m − 2)."},
+    {"id":2,"topic":"Biện luận hệ","stem":"1-3","prompt":"Với m = 2, khi nào hệ có vô số nghiệm?","options":{"A":"b = 2","B":"b = 3","C":"b = 5","D":"Mọi b","E":"Không có b nào"},"key":"B","rule":"Khử cả vế phải.","solution":"Khi m = 2, vế trái dòng 3 đúng bằng vế trái dòng 2 trừ dòng 1. Do đó phải có b = 5 − 2 = 3. Khi ấy chỉ còn hai dòng độc lập với ba ẩn. Có thể chọn z = t tùy ý, rồi y = 1 − t và x = t. Nếu b khác 3, hệ vô nghiệm."},
+    {"id":3,"topic":"Giải hệ","stem":"1-3","prompt":"Với m = 3 và b = 4, tính x − 2y + 3z tại nghiệm của hệ.","options":{"A":"−2","B":"0","C":"1","D":"3","E":"4"},"key":"E","rule":"Giải từ dòng cuối lên.","solution":"Sau hai phép khử đầu ở câu 1, ta có y + z = 1 và y + 2z = 2. Lấy phương trình sau trừ phương trình trước được z = 1. Suy ra y = 0, x = 1. Thay vào biểu thức được 1 − 0 + 3 = 4."},
+    {"id":4,"topic":"Định thức tích và nghịch đảo","prompt":"Cho M, N vuông cấp 3 với det M = −2, det N = 3. Tính det(2M⁻¹Nᵀ).","options":{"A":"−3","B":"12","C":"−48","D":"−12","E":"−4/3"},"key":"D","rule":"Số nhân đứng trước ma trận tác động lên cả ba hàng.","solution":"det(2M⁻¹Nᵀ) = 2³ · det(M⁻¹) · det(Nᵀ) = 8 · (−1/2) · 3 = −12. Nghịch đảo làm định thức thành nghịch đảo của nó. Chuyển vị giữ nguyên định thức."},
+    {"id":5,"topic":"Hạng của họ vectơ","prompt":"Không gian sinh bởi (1,2,−1), (2,4,−2) và (1,1,1) có số chiều bằng bao nhiêu?","options":{"A":"3","B":"1","C":"2","D":"0","E":"Không đủ dữ kiện"},"key":"C","rule":"Đếm số hướng độc lập.","solution":"Vectơ thứ hai bằng 2 lần vectơ đầu nên không thêm hướng. Vectơ thứ ba không phải bội của vectơ đầu. Hai vectơ còn lại độc lập, do đó số chiều bằng 2."},
+    {"id":6,"topic":"Điều kiện tạo cơ sở","prompt":"Với những k nào thì ba vectơ (1,1,0), (0,1,1), (1,k,2) tạo thành cơ sở của ℝ³?","options":{"A":"Mọi k khác 3","B":"Chỉ k = 3","C":"Chỉ k = 1","D":"Mọi k khác 2","E":"Mọi k"},"key":"A","rule":"Ba vectơ trong ℝ³ tạo thành cơ sở khi độc lập tuyến tính.","solution":"Hai vectơ đầu độc lập vì không cùng phương. Mọi tổ hợp của chúng có dạng (a,a + b,b). Muốn tạo ra vectơ thứ ba thì a = 1 và b = 2, nên tọa độ giữa phải là 3. Vì vậy k = 3 làm họ phụ thuộc. Với k khác 3, ba vectơ độc lập và sinh toàn bộ ℝ³."},
+    {"id":7,"topic":"Tọa độ trong cơ sở","stem":"7-8","prompt":"Nếu [x]E = (2,−1) thì [x]F bằng bao nhiêu?","options":{"A":"(1,3)","B":"(3,−2)","C":"(2,−1)","D":"(−2,3)","E":"(−1,2)"},"key":"D","rule":"Từ tọa độ cũ, dựng lại vectơ rồi biểu diễn theo cơ sở mới.","solution":"Vectơ thật là x = 2(1,1) − (1,−1) = (1,3). Viết x = a(1,0) + b(1,1) = (a + b,b). Từ đó b = 3 và a = −2. Cặp (1,3) là tọa độ chuẩn, còn đề hỏi tọa độ theo F."},
+    {"id":8,"topic":"Chuyển cơ sở","stem":"7-8","prompt":"Hai cột của P theo thứ tự là cặp nào?","options":{"A":"(1,1) và (1,−1)","B":"(0,2) và (1,−1)","C":"(1/2,1/2) và (1,0)","D":"(0,1) và (−2,1)","E":"(0,1) và (2,−1)"},"key":"E","rule":"Đặt tọa độ của từng vectơ cũ trong cơ sở mới vào từng cột.","solution":"Ta có e₁ = f₂ và e₂ = 2f₁ − f₂. Vậy cột một là (0,1), cột hai là (2,−1). Kiểm tra bằng câu 7, hai lần cột một trừ cột hai đúng bằng (−2,3).\n\nVới E, F là hai ma trận ghép các vectơ cơ sở theo cột trong hệ chuẩn, x = E[x]E = F[x]F. Nhân bên trái với F⁻¹ cho P = F⁻¹E."},
+    {"id":9,"topic":"Khoảng cách","stem":"9-12","prompt":"Độ dài của u − v bằng bao nhiêu?","options":{"A":"√2","B":"√5","C":"5","D":"√3","E":"2"},"key":"B","rule":"Độ dài của w bằng √⟨w,w⟩.","solution":"Trừ theo từng vị trí, w = u − v = (1,0,−1). Thay cùng một w vào cả hai chỗ trong tích vô hướng đề cho.\n\n> ⟨w,w⟩ = 2·1² + 0² + 3·(−1)² = 5. Vậy ‖w‖ = √5.\n\nNếu ra √2 thì bạn đã bỏ hệ số 2 và 3 của đề."},
+    {"id":10,"topic":"Góc giữa hai vectơ","stem":"9-12","prompt":"Gọi θ là góc giữa u và v. Giá trị cos θ bằng bao nhiêu?","options":{"A":"1/2","B":"1/6","C":"1/(2√3)","D":"1/√3","E":"0"},"key":"C","rule":"Dùng cùng một tích vô hướng khi tính tử và mẫu.","solution":"⟨u,v⟩ = 2·1·0 + 1·1 + 3·0·1 = 1. Hai bình phương độ dài là ⟨u,u⟩ = 3 và ⟨v,v⟩ = 4. Do đó cos θ = ⟨u,v⟩/(‖u‖·‖v‖) = 1/(2√3). Khoảng cách ở câu 9 là ‖u − v‖."},
+    {"id":11,"topic":"Số chiều phần bù","stem":"9-12","prompt":"Số chiều của phần bù vuông góc F⊥ bằng bao nhiêu?","options":{"A":"1","B":"0","C":"2","D":"3","E":"Không đủ dữ kiện"},"key":"A","rule":"Lấy số chiều không gian ban đầu trừ số chiều của F.","solution":"u và v độc lập nên dim F = 2. Trong ℝ³, dim F⊥ = 3 − 2 = 1. Nếu đề cho thêm u + v vào tập sinh thì kết quả vẫn vậy, vì vectơ đó đã nằm trong F."},
+    {"id":12,"topic":"Vectơ vuông góc với không gian con","stem":"9-12","prompt":"Tìm (m,n) để (3,m,n) thuộc F⊥.","options":{"A":"(−3,3)","B":"(−6,−2)","C":"(6,−2)","D":"(−6,2)","E":"(−3,1)"},"key":"D","rule":"Thuộc F⊥ nghĩa là vuông góc với cả u và v.","solution":"Đặt w = (3,m,n). Mỗi vectơ sinh cho một phương trình.\n\n> ⟨w,u⟩ = 2·3·1 + m·1 + 3n·0 = 6 + m = 0.\n> ⟨w,v⟩ = 2·3·0 + m·1 + 3n·1 = m + 3n = 0.\n\nTừ dòng đầu m = −6. Thay vào dòng sau được n = 2. Kiểm tra bằng cách tính lại cả hai tích."},
+    {"id":13,"topic":"Ảnh khi biết ma trận","prompt":"Cho f từ ℝ³ vào ℝ² có ma trận theo các cơ sở chuẩn gồm hai hàng (1,−1,2) và (0,3,−1). Tính f(1,−2,3).","options":{"A":"(9,−9)","B":"(9,−3)","C":"(5,−9)","D":"(−3,9)","E":"(3,−6)"},"key":"A","rule":"Mỗi hàng cho một tọa độ của đầu ra.","solution":"Hàng 1 cho 1·1 + (−1)·(−2) + 2·3 = 9. Hàng 2 cho 0·1 + 3·(−2) − 1·3 = −9. Ma trận có hai hàng nên kết quả có hai tọa độ."},
+    {"id":14,"topic":"Số chiều nhân và ảnh","prompt":"Cho f từ ℝ³ vào ℝ³ với f(x,y,z) = (x − y, y + z, x + y + 2z). Tìm cặp (dim Ker f, dim Im f) theo đúng thứ tự.","options":{"A":"(0,3)","B":"(2,1)","C":"(1,2)","D":"(1,3)","E":"(2,2)"},"key":"C","rule":"Tìm hạng một lần để có cả hai số chiều.","solution":"Ba hàng của ma trận là (1,−1,0), (0,1,1), (1,1,2). Hàng 3 bằng hàng 1 cộng hai lần hàng 2. Hai hàng đầu độc lập nên hạng r = 2. Khi đó dim Im f = r = 2, còn dim Ker f = 3 − r = 1.\n\nTrong công thức dim Ker f = n − r, n là số biến đầu vào, cũng là số cột. Không cần tìm từng vectơ của nhân hay ảnh."},
+    {"id":15,"topic":"Ảnh khi biết ảnh của các vectơ cơ sở","stem":"15-16","prompt":"Tính g(3,1) theo tọa độ chuẩn.","options":{"A":"(10,6)","B":"(7,5)","C":"(5,7)","D":"(3,1)","E":"(4,4)"},"key":"B","rule":"Tách đầu vào theo những vectơ đã biết ảnh.","solution":"Viết (3,1) = αa + βb = (α + β,α − β). Cộng hai phương trình được 2α = 4 nên α = 2, β = 1. Nhờ tính tuyến tính, g(3,1) = 2g(a) + g(b) = 2(3,1) + (1,3) = (7,5)."},
+    {"id":16,"topic":"Ma trận trong cơ sở đã cho","stem":"15-16","prompt":"Hai cột của ma trận biểu diễn g theo cơ sở E ở cả đầu vào và đầu ra, theo đúng thứ tự, là cặp nào?","options":{"A":"(3,1) và (1,3)","B":"(2,2) và (1,−1)","C":"(1,2) và (−1,2)","D":"(2,1) và (2,−1)","E":"(2,−1) và (2,1)"},"key":"D","rule":"Mỗi cột là tọa độ của một ảnh theo cơ sở đầu ra.","solution":"Ta có g(a) = (3,1) = 2a + b nên cột đầu là (2,1). Tương tự g(b) = (1,3) = 2a − b nên cột sau là (2,−1). Phương án A vẫn ghi ảnh theo hệ trục chuẩn."},
+    {"id":17,"topic":"Điều kiện để có trị riêng","stem":"17-21","prompt":"Tìm m để 5 là một trị riêng của A.","options":{"A":"−4","B":"2","C":"8","D":"−2","E":"4"},"key":"E","rule":"Biết sẵn trị riêng λ thì đặt det(A − λI) = 0.","solution":"Chỉ trừ 5 ở hai vị trí trên đường chéo chính. Hai hàng mới là (−4,m) và (2,−2). Định thức cấp 2 bằng tích chéo chính trừ tích chéo phụ, tức (−4)(−2) − 2m = 0. Do đó m = 4."},
+    {"id":18,"topic":"Tìm trị riêng","stem":"17-21","prompt":"Với m = 4, tập tất cả trị riêng của A là tập nào?","options":{"A":"{1,3}","B":"{−1,5}","C":"{1,5}","D":"{−5,1}","E":"{2,4}"},"key":"B","rule":"Tìm hai nghiệm của phương trình đặc trưng.","solution":"> det(A − λI) = (1 − λ)(3 − λ) − 4·2\n> = λ² − 4λ − 5 = (λ − 5)(λ + 1).\n\nHai nghiệm là 5 và −1. Kiểm tra nhanh, tổng bằng 4 là tổng đường chéo và tích bằng −5 là định thức của A."},
+    {"id":19,"topic":"Kiểm tra vectơ riêng","stem":"17-21","prompt":"Với m = 4, vectơ nào là vectơ riêng của A ứng với trị riêng 5?","options":{"A":"(0,0)","B":"(2,−1)","C":"(1,−1)","D":"(1,1)","E":"(1,2)"},"key":"D","rule":"Thử Av = 5v với v khác 0.","solution":"Với v = (1,1), nhân từng hàng với vectơ cột được (1 + 4,2 + 3) = (5,5) = 5v. Vectơ 0 bị loại ngay theo định nghĩa. Tổng quát, hai phương trình đều cho x = y."},
+    {"id":20,"topic":"Lũy thừa qua chéo hóa","stem":"17-21","prompt":"Với m = 4, hai hàng của A³ lần lượt là cặp nào?","options":{"A":"(1,64) và (8,27)","B":"(9,16) và (8,17)","C":"(41,84) và (42,83)","D":"(41,42) và (84,83)","E":"(43,84) và (42,85)"},"key":"C","rule":"Chéo hóa bằng cách xếp vectơ riêng theo cột, đúng thứ tự trị riêng.","solution":"Với m = 4, đặt v = (1,1) và w = (2,−1). Kiểm tra được Av = 5v và Aw = −w. Ghép P = [v w], tức hai hàng của P là (1,2), (1,−1). Hai cột độc lập nên A = PDP⁻¹ với D = diag(5,−1). Ký hiệu diag liệt kê đường chéo chính của ma trận chéo.\n\nTa có A³ = P diag(125,−1) P⁻¹. Hai hàng của P⁻¹ là (1/3,2/3) và (1/3,−1/3). Nhân lại được (41,84) và (42,83). Cách này áp dụng cho cả số mũ lớn vì chỉ cần nâng hai số trên đường chéo lên lũy thừa.\n\nKiểm tra nhanh với số mũ nhỏ, A² có hai hàng (9,16), (8,17). Nhân A² với A cho đúng hai hàng ở phương án C."},
+    {"id":21,"topic":"Lũy thừa và nghịch đảo trên vectơ riêng","stem":"17-21","prompt":"Cho m = 4 và một vectơ v khác 0 thỏa Av = 5v. Cặp (A⁴v, A⁻¹v) bằng gì?","options":{"A":"(20v,−5v)","B":"(625v,v/5)","C":"(125v,5v)","D":"(625v,−v/5)","E":"(20v,v/5)"},"key":"B","rule":"Tác động lên vectơ riêng thay vì tính cả ma trận.","solution":"Mỗi lần nhân A, vectơ v được nhân với 5. Vậy A⁴v = 5⁴v = 625v. Ma trận A khả nghịch vì det A = −5. Nhân Av = 5v với A⁻¹ từ bên trái cho v = 5A⁻¹v, tức A⁻¹v = v/5. Vectơ v vẫn là vectơ riêng, còn các trị riêng tương ứng là 625 và 1/5."},
+    {"id":22,"topic":"Điều kiện chéo hóa","prompt":"Ma trận B có ba hàng lần lượt là (2,m,1), (0,2,0), (0,0,4). Với giá trị thực nào của m thì B chéo hóa được trên ℝ?","options":{"A":"Chỉ m = 0","B":"Mọi m","C":"Mọi m khác 0","D":"Chỉ m = 1","E":"Không tồn tại m"},"key":"A","rule":"Chú ý trị riêng lặp.","solution":"B tam giác trên nên có các trị riêng 2, 2, 4 tính cả số lần lặp. Để chéo hóa, cần hai vectơ riêng độc lập ứng với 2. Giải (B − 2I)(x,y,z)ᵀ = 0 được my + z = 0 và 2z = 0.\n\nVậy z = 0 và my = 0. Nếu m = 0 thì cả x và y tự do, đủ hai hướng. Nếu m khác 0 thì chỉ x tự do. Trị riêng 4 luôn cho thêm một hướng độc lập."}
+  ]
+};
+
+;
+'use strict';
+// Các hàm tính toán thuần, dùng chung cho trình duyệt và kiểm thử Node.
+const GROUPS = ['Ma trận','Không gian vectơ','Euclid','Ánh xạ tuyến tính','Trị riêng'];
+const STARTS = [1, 6, 11, 15, 18, 23];
+const CHAPTERS = GROUPS.map((_, i) => Array.from({length: STARTS[i + 1] - STARTS[i]}, (_, k) => STARTS[i] + k));
+const FULL_MAP = [2,5,5,3,8,6,10,10,12,12,14,14,15,16,15,17,18,18,19,21,22,20];
+const SHORT_MAP = [2,5,6,9,11,13,15,16,18,22];
+const INITIAL_DATE = '2026-12-16T13:00';
+const LETTERS = 'ABCDE';
+const groupOf = id => CHAPTERS.findIndex(chapter => chapter.includes(+id));
+const skillFor = (kind,i) => (kind === 10 ? SHORT_MAP : FULL_MAP)[i];
+const dateVN = value => Date.parse(value + ':00+07:00');
+const two = n => String(n).padStart(2,'0');
+const decimal = (n,places=1) => Number(n).toFixed(places).replace('.',',');
+const clock = seconds => {
+  const s = Math.max(0, Math.ceil(seconds));
+  return two(Math.floor(s / 60)) + ':' + two(s % 60);
+};
+const minus = n => String(n).replace(/-/g,'−');
+const cleanSearch = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/đ/g,'d').trim();
+const html = s => String(s ?? '').replace(/[<>&"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function parseNumber(value) {
+  const str = String(value ?? '').trim().replace(/[−–﹣－]/g,'-').replace(/，/g,',');
+  const parts = str.split('/');
+  if (parts.length>2) return null;
+  const vals = parts.map(p=>p.trim().replace(',','.'));
+  if (!vals.every(v=>/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(v))) return null;
+  const result = +vals[0]/(vals.length===2 ? +vals[1] : 1);
+  return Number.isFinite(result) ? result : null;
+}
+function parseResponse(text, expected) {
+  if (!Array.isArray(expected)) return parseNumber(text);
+  let s=String(text).trim().replace(/，/g,',').replace(/；/g,';');
+  if ((s.startsWith('(')&&s.endsWith(')')) || (s.startsWith('[')&&s.endsWith(']'))) s=s.slice(1,-1);
+  const coords = s.split(s.includes(';')?';':',').map(parseNumber);
+  return coords.length===expected.length && coords.every(x=>x!==null) ? coords : null;
+}
+function equalAnswer(actual,expected) {
+  if (Array.isArray(expected)) return Array.isArray(actual) && actual.length===expected.length && expected.every((x,i)=>equalAnswer(actual[i],x));
+  return Number.isFinite(actual)&&Math.abs(expected-actual)<1e-8;
+}
+function showNumber(n) {
+  if (Number.isInteger(n)) return minus(n);
+  for(let d=2;d<=100;d++) if(Math.abs(n*d-Math.round(n*d))<1e-9) return minus(Math.round(n*d))+'/'+d;
+  return minus(decimal(n,5));
+}
+const asAnswer = n => Array.isArray(n) ? '('+n.map(showNumber).join(', ')+')' : showNumber(n);
+const finalGrade = (ck, cap=true) => cap && ck<=2 ? Math.min(ck,4.8+0.4*ck) : 4.8+0.4*ck;
+const grade = (correct,wrong,penalty,total=22) => Math.max(0,10*(correct-penalty*wrong)/total);
+const penaltyText = p => p===0 ? '0' : p===0.2 ? '1/5' : '1/4';
+function scoreExam(items,answers,penalty,kind) {
+  const groups=GROUPS.map(()=>({right:0,wrong:0,blank:0}));
+  const counts={right:0,wrong:0,blank:0};
+  const states=items.map((q,i)=>{
+    const status=!answers[i]?'blank':answers[i]===q.key?'right':'wrong';
+    counts[status]++;
+    groups[groupOf(skillFor(kind,i))][status]++;
+    return status;
+  });
+  const errors = new Map();
+  for (let i=0;i<states.length;i++) {
+    if (states[i]==='right') continue;
+    const skill=skillFor(kind,i);
+    const row=errors.get(skill)||{skill,wrong:0,blank:0,first:i};
+    row[states[i]]++;
+    errors.set(skill,row);
+  }
+  const priorities=[...errors.values()].sort((a,b)=>(b.wrong+b.blank)-(a.wrong+a.blank)||b.wrong-a.wrong||a.first-b.first).slice(0,3);
+  return {...counts,groups,states,priorities,score:grade(counts.right,counts.wrong,penalty,items.length)};
+}
+function makePlan(minutes) {
+  // Nếu không đủ thời gian thi 30 phút và ôn, ưu tiên phần yếu.
+  if(minutes<34)return [{key:'weak',minutes,title:'Ôn trọng tâm'}];
+  const all = ['diag',0,1,2,3,4,'exam','review'];
+  const short = ['diag','weak','exam','review'];
+  const keys=minutes<=180 ? short : all;
+  const durations=minutes<=90?[5,40,30,15]:minutes<=180?[10,80,70,20]:[15,45,50,45,45,60,70,30];
+  const total=durations.reduce((a,b)=>a+b);
+  const examTime=minutes<=90 ? 30 : 70;
+  const scale=(minutes-examTime)/(total-examTime);
+  const ideal=durations.map((d,i)=>keys[i]==='exam'?examTime:d*scale);
+  const scheduled=ideal.map(v=>Math.max(1,Math.floor(v)));
+  const byRemainder=keys.map((_,i)=>i).filter(i=>keys[i]!=='exam').sort((a,b)=>(ideal[b]-scheduled[b])-(ideal[a]-scheduled[a]));
+  const left=minutes-scheduled.reduce((a,b)=>a+b);
+  for(let i=0;i<left;i++) scheduled[byRemainder[i]]++;
+  for(let i=0;i>left;i--)scheduled[keys.indexOf('weak')]--;
+  return keys.map((key,i)=>({key:String(key),minutes:scheduled[i],title:({diag:'Chẩn đoán',exam:minutes<=90?'Thi nhanh · 10 câu':'Thi thử · 22 câu',review:'Chữa bài',weak:minutes<=90?'Ôn trọng tâm':'Luyện điểm yếu'})[key]||GROUPS[key]}));
+}
+function effectiveMinutes(settings,now=Date.now(),spent=0) {
+  const available=(dateVN(settings.date)-now)/60000;
+  if (available<=0) return settings.minutes;
+  const budget = available+spent/60;
+  const limit=budget<=90?Math.max(1,Math.ceil(budget)):budget<=180?180:settings.minutes;
+  return Math.min(settings.minutes,limit);
+}
+function cleanStreak(attempts) {
+  const distinct = new Set();
+  for (let i=attempts.length-1;i>=0;i--) {
+    const a=attempts[i];
+    if(!a.correct||a.hints||a.guess||a.skipped) break;
+    distinct.add(a.signature);
+    if(distinct.size===2) break;
+  }
+  return distinct.size;
+}
+const DIAG = [
+  {id:2, prompt:'Định thức của ma trận A bằng bao nhiêu?', matrix:[[3,-2],[4,5]], options:['7','23','−23','−7'], key:1,
+   why:['Có thể bạn đã bỏ dấu âm của −2. Tích chéo phụ là (−2)·4 = −8, nên phải trừ một số âm.','','Có thể bạn đã trừ theo thứ tự ngược. Hãy lấy tích chéo chính trước.','Có thể bạn đã đảo hai đường chéo và bỏ dấu của −2. Tính riêng từng tích.'],
+   steps:['Nhân chéo chính từ trên trái xuống dưới phải, được 3 · 5 = 15.','Nhân chéo phụ được (−2) · 4 = −8.','Lấy tích chính trừ tích phụ. det A = 15 − (−8) = 23.'],tip:'Với ma trận 2 × 2, viết ad − bc trước khi thay số. Giữ số âm trong ngoặc.'},
+  {id:8,prompt:'Họ vectơ sau có hạng bằng bao nhiêu?',math:'(1, 2),  (2, 4),  (0, 1)',options:['1','2','3','0'],key:1,
+   why:['Có thể bạn đã bỏ qua hướng (0, 1), vốn không cùng phương với (1, 2).','','Có thể bạn đã đếm số vectơ. Trong mặt phẳng chỉ có tối đa hai hướng độc lập.','Có thể bạn đã nhầm phụ thuộc với hạng 0. Họ này có vectơ khác 0.'],
+   steps:['(2, 4) = 2(1, 2) nên không thêm hướng mới.','(0, 1) không phải bội của (1, 2). Hai hướng này độc lập.','Có hai hướng độc lập trong ℝ², do đó hạng bằng 2.'],tip:'Hãy hình dung hai trục trên mặt bằng. Kéo dài một trục không tạo ra trục mới.'},
+  {id:13,prompt:'Tìm m để (1, 2) vuông góc với (3, m).',math:'⟨x, y⟩ = 2x₁y₁ + x₂y₂',options:['−3/2','3','−3','−6'],key:2,
+   why:['Có thể bạn đã bỏ trọng số 2 của tọa độ đầu.','Có thể bạn đã quên đổi dấu khi chuyển 6 sang vế phải.','','Có thể bạn đã quên chia cả hai vế cho 2.'],
+   steps:['Vuông góc nghĩa là tích vô hướng bằng 0. Dùng đúng công thức được cho.','Thay từng tọa độ, được 2 · 1 · 3 + 2m = 0.','Giải 6 + 2m = 0 được m = −3. Thử lại 6 + 2(−3) = 0.'],tip:'Khoanh hệ số đứng trước từng tích rồi mới thay số.'},
+  {id:16,prompt:'Tìm cặp (dim Ker f, dim Im f) theo đúng thứ tự.',math:'f ∶ ℝ³ → ℝ²\nf(x, y, z) = (x + y, 2x + 2y)',options:['(1, 2)','(1, 1)','(0, 2)','(2, 1)'],key:3,
+   why:['Có thể bạn đã đảo thứ tự nhân và ảnh hoặc coi hai hàng là độc lập.','Có thể bạn đã dùng số hàng thay cho số cột. Có ba biến đầu vào.','Có thể bạn đã đếm hai đầu ra là hai hướng. Đầu ra thứ hai luôn gấp đôi đầu ra thứ nhất.',''],
+   steps:['Hai hàng hệ số là (1, 1, 0) và (2, 2, 0). Hàng sau gấp đôi hàng trước.','Hạng r = 1, vì vậy dim Im f = 1.','Có 3 cột nên dim Ker f = 3 − 1 = 2. Viết nhân trước, ảnh sau được (2, 1).'],tip:'Cộng hai số chiều phải được số biến đầu vào.'},
+  {id:22,prompt:'Hệ số của v trong A³v là bao nhiêu?',math:'Av = −2v,   v ≠ 0',options:['−8','8','−6','4'],key:0,
+   why:['','Có thể bạn đã bỏ dấu âm. Số mũ 3 là số lẻ.','Có thể bạn đã nhân trị riêng với 3. Mỗi lần tác động là một lần nhân tiếp với −2.','Có thể bạn đã dừng ở A²v.'],
+   steps:['A²v = A(−2v) = (−2)(−2)v = 4v.','A³v = A(4v) = 4(−2)v = −8v. Hệ số cần tìm là −8.'],tip:'Khi đã biết Av = λv, chỉ cần nâng λ lên đúng số mũ nguyên dương.'}
+];
+
+// Đề rút gọn có dữ kiện riêng, không ghép từ bộ 22 câu.
+const QUICK_ITEMS = [
+  ['Định thức','Cho A có hai hàng (4, −3) và (2, 6). Tính det A.',['18','−30','−18','30','24'],'D','Giữ dấu của hệ số âm.','Tích chéo chính bằng 24, tích phụ bằng −6. Vậy det A = 24 − (−6) = 30.'],
+  ['Biện luận hệ','Hệ x + 3y = 8 và 2x + 6y = b có vô số nghiệm khi nào?',['b = 8','b = 16','b = 0','Mọi b','b = −16'],'B','Khử cả vế phải.','Dòng 2 trừ hai lần dòng 1 cho 0 = b − 16. Khi b = 16, hai hạng bằng 1, nhỏ hơn 2 ẩn.'],
+  ['Độc lập tuyến tính','Với giá trị k nào thì (2, 3) và (4, k) phụ thuộc tuyến tính?',['−6','2','3','4','6'],'E','Hai vectơ phải cùng phương.','Tọa độ đầu của vectơ thứ hai gấp đôi tọa độ đầu của vectơ thứ nhất. Vì vậy k = 2 · 3 = 6.'],
+  ['Tọa độ','Trong cơ sở E = ((1, 2), (0, 1)), tìm [x]E với x = (3, 8).',['(3, 2)','(3, 8)','(2, 3)','(8, 3)','(3, −2)'],'A','Hãy giải theo hệ số.','Viết (3, 8) = a(1, 2) + b(0, 1). Khi ấy a = 3 và 2a + b = 8, nên b = 2.'],
+  ['Tích vô hướng','Với ⟨x,y⟩ = x₁y₁ + 4x₂y₂, tính tích vô hướng của (3, −1) và (2, 2).',['4','2','−2','14','−8'],'C','Đừng bỏ trọng số của tọa độ sau.','Tính 3 · 2 + 4 · (−1) · 2 = 6 − 8 = −2.'],
+  ['Vuông góc','Với tích vô hướng chuẩn, (2, 5) vuông góc với (m, −2) khi m bằng bao nhiêu?',['−5','5','10','−10','0'],'B','Đặt tích vô hướng bằng 0.','Ta có 2m + 5(−2) = 0, tức 2m = 10 nên m = 5.'],
+  ['Tính ảnh','Cho f(x, y) = (2x − y, x + 4y). Tính f(−1, 3).',['(1, 11)','(−5, 13)','(5, 11)','(−5, 11)','(−5, −11)'],'D','Thay số vào từng thành phần.','Ta có 2(−1) − 3 = −5 và −1 + 4 · 3 = 11.'],
+  ['Nhân và ảnh','Ma trận của f từ ℝ⁵ vào ℝ³ có hạng 2. Cặp (dim Ker f, dim Im f) bằng gì?',['(2, 3)','(1, 2)','(3, 2)','(2, 1)','(0, 3)'],'C','Dùng số biến của miền xác định.','Hạng là 2 nên số chiều ảnh là 2. Số chiều nhân bằng 5 − 2 = 3.'],
+  ['Trị riêng','Ma trận có hai hàng (−3, 7) và (0, 6). Tập trị riêng là gì?',['{−3, 6}','{3, 6}','{0, 7}','{−3, 7}','{6, 7}'],'A','Quan sát ma trận tam giác.','Ta có det(A − λI) = (−3 − λ)(6 − λ). Hai nghiệm chính là hai số trên đường chéo.'],
+  ['Nghịch đảo','Cho A khả nghịch, Av = −4v và v ≠ 0. Hệ số của v trong A⁻¹v là bao nhiêu?',['4','−4','16','1/4','−1/4'],'E','Lấy nghịch đảo của trị riêng.','Nhân hai vế với A⁻¹ từ trái được v = −4A⁻¹v. Chia cho −4 được A⁻¹v = (−1/4)v.']
+].map(([topic,prompt,options,key,rule,solution],i)=>({id:i+1,topic,prompt,options:Object.fromEntries(options.map((v,j)=>[LETTERS[j],v])),key,rule,solution}));
+const getItems = kind => kind===10?QUICK_ITEMS:MOCK.items;
+
+;
+'use strict';
+// Công thức MathML đặt trực tiếp trong trang, dùng được ngoại tuyến.
+function atom(value) {
+  const str=minus(value);
+  if (/^−?\d+\/\d+$/.test(str)) return '<mfrac>'+str.split('/').map(n=>'<mrow>'+atom(n)+'</mrow>').join('')+'</mfrac>';
+  const parts=str.match(/\d+|[a-zA-Zα-ωΑ-Ωℝ]|[^\s]/gu)||[];
+  const nodes=[];
+  for(const c of parts){
+    const exp={'ᵀ':'T','²':'2','³':'3','⁴':'4'}[c];
+    if(exp&&nodes.length) nodes.push('<msup>'+nodes.pop()+atom(exp)+'</msup>');
+    else nodes.push(/^\d+$/.test(c)?'<mn>'+c+'</mn>':/[a-zA-Zα-ωΑ-Ωℝ]/.test(c)?'<mi>'+c+'</mi>':'<mo>'+html(c)+'</mo>');
+  }
+  return nodes.join('');
+}
+const tableRows = rows => rows.map(row=>'<mtr>'+row.map(x=>'<mtd><mrow>'+atom(x)+'</mrow></mtd>').join('')+'</mtr>').join('');
+function mat(rows,label='') {
+  return '<math class="matrix"><mrow>'+atom(label)+'<mo stretchy="true">(</mo><mtable columnspacing="0.9em" rowspacing="0.34em">'+tableRows(rows)+'</mtable><mo stretchy="true">)</mo></mrow></math>';
+}
+function sys(rows) {
+  return '<math class="system"><mrow><mo stretchy="true">{</mo><mtable columnalign="right center left" columnspacing="0.3em" rowspacing="0.4em">'+tableRows(rows.map(([l,r])=>[l,'=',r]))+'</mtable></mrow></math>';
+}
+function typeset(str) {
+  return html(str).replace(/\[([^\]]+)\]([EFBC])/g,'[$1]<sub>$2</sub>').replaceAll('F⊥','F<sup>⊥</sup>').replace(/\n/g,'<br>');
+}
+const fx = 'Sau khi nhập MatA theo hàng, bấm AC → OPTN → 3 để gọi MatA.';
+const LESSONS = [];
+function lesson(title, tags, signal, notation, formula, example, steps, check, trap, machine='') {
+  const id=LESSONS.length+1;
+  LESSONS.push({id,group:groupOf(id),title,tags,signal,notation,formula,example,steps,check,trap,machine});
+}
+lesson('Kích thước và phép toán ma trận','chuyển vị cộng nhân hàng cột tích transpose',
+  'Đề hỏi một phần tử của tích, tổng hoặc ma trận chuyển vị. Ghi kích thước trước khi tính.',
+  'A cỡ m × n có m hàng, n cột. aᵢⱼ nằm ở hàng i, cột j. Chuyển vị Aᵀ biến hàng thành cột.',
+  'Cộng hai ma trận cùng cỡ theo từng ô. (m × n) · (n × p) → m × p. Ô (i, j) của AB là tích vô hướng của hàng i của A và cột j của B.',
+  `Cho ${mat([[1,2,0],[3,-1,2]],'A=')} và ${mat([[2,1],[0,3],[1,2]],'B=')}. Tính AB và A + Bᵀ.`,
+  ['A cỡ 2 × 3, B cỡ 3 × 2. Hai số ở giữa bằng nhau, vậy AB có cỡ 2 × 2.',
+   'Hàng 1 của tích là (1·2 + 2·0 + 0·1, 1·1 + 2·3 + 0·2) = (2, 7).',
+   `Hàng sau cho (3·2 − 1·0 + 2·1, 3·1 − 1·3 + 2·2) = (8, 4). Vậy ${mat([[2,7],[8,4]],'AB=')}.`,
+   `Đổi hàng thành cột, được ${mat([[2,0,1],[1,3,2]],'Bᵀ=')}. Cộng từng ô được ${mat([[3,2,1],[4,2,4]],'A+Bᵀ=')}.`],
+  'AB phải có hai hàng như A và hai cột như B. A + Bᵀ phải có cùng cỡ với A.',
+  'Nhân hàng với cột. Tích AB và BA có thể khác cả kích thước.',
+  'Khi đã nhập cả hai ma trận, bấm AC → OPTN → 3 → × → OPTN → 4 → = để kiểm tra MatA × MatB.');
+lesson('Định thức và tính chất','det determinant khử dấu tích tam giác chuyển vị',
+  'Gặp det, hai vạch đứng quanh ma trận vuông hoặc câu hỏi khả nghịch. Nhìn xem có thể đưa về tam giác không.',
+  'det A là một số. Trong mặt phẳng, trị tuyệt đối của nó là hệ số thay đổi diện tích. Dấu âm cho biết hướng bị đảo.',
+  `Với ${mat([['a','b'],['c','d']],'A=')}, det A = ad − bc. Với A, B vuông cùng cấp n, det(AB) = det A · det B, det(Aᵀ) = det A, det(kA) = k<sup>n</sup> det A.`,
+  `Tính det A rồi tính det(2Aᵀ), biết ${mat([[2,1,0],[4,3,1],[0,2,5]],'A=')}.`,
+  ['Lấy hàng 2 trừ 2 lần hàng 1, được (0, 1, 1). Cộng bội hàng khác không đổi định thức.',
+   `Lấy hàng 3 trừ 2 lần hàng 2 mới. Ma trận trở thành ${mat([[2,1,0],[0,1,1],[0,0,3]])}.`,
+   'Ma trận tam giác có định thức bằng tích đường chéo. det A = 2 · 1 · 3 = 6.',
+   'Chuyển vị không đổi định thức. Nhân 2 vào cả ba hàng cho det(2Aᵀ) = 2³ · 6 = 48.'],
+  'Khai triển theo hàng đầu cũng cho 2(15 − 2) − (20 − 0) = 6.',
+  'Đổi chỗ hai hàng làm đổi dấu. Nhân một hàng với k thì định thức nhân k. Cộng bội của hàng khác giữ nguyên định thức.',
+  'det');
+lesson('Ma trận nghịch đảo','det inverse khả nghịch định thức A⁻¹',
+  'Đề hỏi A⁻¹, tìm tham số để khả nghịch, hoặc định thức chứa nghịch đảo.',
+  'I là ma trận đơn vị. A⁻¹ hoàn tác phép biến đổi A, nên AA⁻¹ = A⁻¹A = I.',
+  `A vuông khả nghịch khi và chỉ khi det A ≠ 0. Với ${mat([['a','b'],['c','d']],'A=')}, A⁻¹ = (1 / det A) ${mat([['d','−b'],['−c','a']])}. Khi đó det(A⁻¹) = 1 / det A.`,
+  `Tìm nghịch đảo của ${mat([[2,1],[4,3]],'A=')}.`,
+  ['Tính det A = 2 · 3 − 1 · 4 = 2 ≠ 0. Có thể lấy nghịch đảo.',
+   'Đổi chỗ 2 và 3 trên đường chéo chính. Đổi dấu hai ô còn lại.',
+   `Chia mọi phần tử cho 2. Vậy A⁻¹ = ${mat([['3/2','−1/2'],[-2,1]])}.`],
+  'Nhân lại hàng đầu của A với hai cột vừa tìm được (1, 0). Hàng sau cho (0, 1).',
+  'Chỉ chia sau khi đã kiểm tra định thức khác 0. Không lấy nghịch đảo riêng từng ô.',
+  `${fx} Bấm tiếp x⁻¹ → = để so sánh. Dùng phím nghịch đảo riêng.`);
+lesson('Khử Gauss và đếm hạng','rank hạng bậc thang pivot chốt ma trận',
+  'Đề hỏi có bao nhiêu hàng hoặc cột độc lập. Đưa ma trận về dạng bậc thang.',
+  'Chốt là phần tử khác 0 đầu tiên của một hàng sau khử. Chốt hàng dưới phải nằm bên phải chốt hàng trên. Hàng 0 đặt cuối.',
+  'rank A = số chốt = số hàng khác 0 sau khi đưa về bậc thang. Có thể đổi hàng, nhân hàng với số khác 0 và cộng bội của hàng khác.',
+  `Tìm hạng của ${mat([[1,2,1],[2,4,2],[3,5,4]],'A=')}.`,
+  ['Giữ hàng 1 có chốt 1. Hàng 2 trừ 2 lần hàng 1 thành (0, 0, 0).',
+   'Hàng 3 trừ 3 lần hàng 1 thành (0, −1, 1).',
+   `Đưa hàng 0 xuống cuối, được ${mat([[1,2,1],[0,-1,1],[0,0,0]])}. Có hai chốt, hạng bằng 2.`],
+  'Hàng đầu và hàng cuối ban đầu không tỉ lệ, còn hàng 2 phụ thuộc hàng 1. Đúng hai hàng độc lập.',
+  'Đừng đếm hàng khác 0 trước khi khử. Nếu chốt chứa m, hãy tách trường hợp chốt bằng 0 trước khi chia.',
+  'Tìm chốt bằng tay. Có thể dùng Det để kiểm tra một định thức con vuông có khác 0 hay không. Một định thức con cấp k khác 0 chỉ chứng minh hạng ít nhất là k.');
+lesson('Giải và biện luận hệ','hệ phương trình mở rộng Gauss tham số hạng nghiệm det',
+  'Gặp tham số hoặc hỏi khi nào có một, không có hay vô số nghiệm. Ghép vế phải vào khi khử.',
+  'A chứa hệ số. [A | b] là ma trận mở rộng có thêm cột vế phải. Gọi r và s lần lượt là hạng của chúng, n là số ẩn.',
+  'r < s ⇒ vô nghiệm. r = s = n ⇒ nghiệm duy nhất. r = s < n ⇒ vô số nghiệm trên ℝ, với n − r ẩn tự do. Với A vuông, det A = 0 chỉ loại nghiệm duy nhất.',
+  `Biện luận theo m và b. ${sys([['x+y',4],['2x+my','b']])}`,
+  ['Trừ hai lần dòng 1 khỏi dòng 2 ở cả hai vế. Ta có (m − 2)y = b − 8.',
+   'Nếu m ≠ 2 thì r = s = 2. Suy ra y = (b − 8)/(m − 2) và x = 4 − y.',
+   'Nếu m = 2 và b ≠ 8 thì dòng cuối là 0 = b − 8 ≠ 0. Khi đó r = 1 < s = 2, vô nghiệm.',
+   'Nếu m = 2 và b = 8 thì r = s = 1 < 2. Chọn y = t tùy ý, x = 4 − t. Hệ có vô số nghiệm.'],
+  'Chẳng hạn m = 3, b = 10 cho x = y = 2. Cả hai phương trình đều đúng.',
+  'Gặp 0 = 0 thì bỏ dòng đó. Gặp 0 bằng số khác 0 thì hệ mâu thuẫn.',
+  'Biện luận tham số bằng tay. Để thử một nghiệm cụ thể, thay x, y vào từng vế trái trên màn hình tính thường.');
+lesson('Độc lập và phụ thuộc tuyến tính','đltt pttt định thức hệ số vectơ',
+  'Đề hỏi họ vectơ có thừa một hướng hay không. Hãy thử viết tổ hợp bằng vectơ 0.',
+  'Độc lập nghĩa là chỉ có cách chọn mọi hệ số bằng 0 để tổng bằng 0. Một quan hệ với ít nhất một hệ số khác 0 chứng tỏ phụ thuộc.',
+  'Với p vectơ ghép thành p cột, họ độc lập khi hạng bằng p. Nếu p = n trong ℝ<sup>n</sup>, có thể dùng det ≠ 0. Nếu p > n thì chắc chắn phụ thuộc.',
+  'Tìm k để u = (1, 3), v = (k, 6) độc lập.',
+  ['Xếp u, v thành cột theo đúng thứ tự. Để kiểm tra hai hướng trong ℝ², tính định thức.',
+   `Ta có ${mat([[1,'k'],[3,6]])} với định thức 6 − 3k.`,
+   'Độc lập đòi hỏi 6 − 3k ≠ 0, tức k ≠ 2. Lúc k = 2 thì v − 2u = 0.'],
+  'Chọn thử k = 0. Vectơ (0, 6) không thể là bội của (1, 3).',
+  'Ba vectơ có thể phụ thuộc dù không cặp nào tỉ lệ. Ví dụ hướng chéo bằng tổng hai trục.',
+  'Nếu số vectơ bằng số tọa độ, có thể nhập các vectơ theo cột và dùng Det để kiểm tra với một k cụ thể.');
+lesson('Tổ hợp tuyến tính và tập sinh','span sinh biểu diễn hệ số thuộc không gian',
+  'Đề hỏi w có tạo từ u, v được không hoặc cần bao nhiêu lần mỗi hướng.',
+  'span(u, v) gồm mọi vectơ au + bv với a, b là số thực. Trên mặt bằng, a và b là số bước có dấu dọc hai hướng.',
+  'w ∈ span(u, v) khi và chỉ khi hệ [u v]c = w có nghiệm. Một họ sinh ℝ<sup>n</sup> khi ma trận ghép cột có hạng n.',
+  'Viết (5, 1, 6) theo u = (1, 0, 1) và v = (1, 1, 2).',
+  ['Đặt au + bv = (a + b, b, a + 2b).',
+   `Đồng nhất từng tọa độ. ${sys([['a+b',5],['b',1],['a+2b',6]])}`,
+   'Từ hai dòng đầu, b = 1 và a = 4. Dòng cuối có 4 + 2 = 6 nên vectơ thuộc tập sinh.'],
+  'Cộng 4u + v = (4, 0, 4) + (1, 1, 2) = (5, 1, 6).',
+  'Dù tìm được hai hệ số từ hai phương trình, vẫn phải kiểm hết các tọa độ còn lại.');
+lesson('Hạng, cơ sở và số chiều','rank dim họ vectơ tập sinh hạng độc lập',
+  'Đề hỏi có bao nhiêu hướng thực sự khác nhau, hoặc yêu cầu chọn cơ sở từ một họ sinh.',
+  'Cơ sở là một họ vừa độc lập vừa sinh được không gian. dim là số vectơ trong một cơ sở.',
+  'dim span(v₁,…,vₚ) = rank[v₁ … vₚ]. Lấy những cột ở vị trí chốt trong ma trận gốc để được một cơ sở của không gian sinh.',
+  'Cho u = (1, 0, 2), v = (0, 1, 3), w = (1, 1, 5). Tìm một cơ sở và số chiều của không gian sinh.',
+  ['Quan sát hai tọa độ đầu. u, v không cùng phương nên độc lập.',
+   'Cộng u + v = (1, 1, 5) = w. Hướng w đã được tạo từ u và v.',
+   'Bỏ w vẫn sinh được cùng không gian, nên (u, v) là một cơ sở. Hạng và số chiều đều bằng 2.'],
+  'Mọi tổ hợp đều có dạng (a, b, 2a + 3b). Hai số a và b được chọn tự do.',
+  'Số tọa độ là chiều của không gian chứa. Không gian con được sinh có thể nhỏ hơn.');
+lesson('Tọa độ trong một cơ sở','[x]E vector tọa độ biểu diễn giải hệ',
+  'Đề cho một cơ sở có thứ tự và yêu cầu tìm tọa độ hoặc dựng vectơ thật.',
+  'Ký hiệu [x]<sub>E</sub> là cột các hệ số đứng trước từng vectơ của E theo đúng thứ tự. Trong câu trả lời có thể ghi gọn thành cặp.',
+  'Ghép E = [e₁ … eₙ] theo cột. Khi E là cơ sở, x = E[x]<sub>E</sub> và [x]<sub>E</sub> = E⁻¹x.',
+  'Với E = ((2, 1), (1, 0)), tìm tọa độ của x = (7, 2).',
+  ['Đặt x = a(2, 1) + b(1, 0). Hai trục này khác hai trục chuẩn.',
+   `So sánh các tọa độ. ${sys([['2a+b',7],['a',2]])}`,
+   'Tính a = 2 và b = 7 − 4 = 3. Vậy [x]<sub>E</sub> = (2, 3).'],
+  'Dựng lại 2(2, 1) + 3(1, 0) = (7, 2).',
+  'Nhìn chỉ số dưới. Tọa độ trên bản vẽ phụ thuộc vào hai trục đang dùng, dù điểm không di chuyển.');
+lesson('Đổi cơ sở từ E sang F','đổi cơ sở chuyển cơ sở ma trận P tọa độ',
+  'Đề cho hai hệ trục và hỏi ma trận đổi tọa độ hoặc tọa độ trong hệ mới.',
+  'Ghép các vectơ cơ sở của E và F theo cột trong hệ chuẩn. Cột j của P chính là [eⱼ]<sub>F</sub>.',
+  'Vì x = E[x]<sub>E</sub> = F[x]<sub>F</sub>, ta có P = F⁻¹E và [x]<sub>F</sub> = P[x]<sub>E</sub>. Với cùng một tự đồng cấu, ma trận trong cơ sở F là A<sub>F</sub> = PA<sub>E</sub>P⁻¹.',
+  'Cho E = ((1, 2), (1, 0)) và F = ((1, 0), (0, 2)). Đổi tọa độ (3, 2) từ E sang F.',
+  ['Tìm từng cột. Có e₁ = f₁ + f₂ và e₂ = f₁. Hai cột của P là (1, 1) và (1, 0).',
+   `Vậy ${mat([[1,1],[1,0]],'P=')}. Nhân P với cột (3, 2), được (5, 3).`,
+   'Hai số mới là hệ số theo F. Viết [x]<sub>F</sub> = (5, 3).'],
+  'Qua E ta có 3(1, 2) + 2(1, 0) = (5, 6). Qua F ta có 5(1, 0) + 3(0, 2) = (5, 6).',
+  'Đích F đứng ở bên trái và mang nghịch đảo. Kiểm tra hướng bằng FP = E.',
+  'Nếu MatA lưu F và MatB lưu E, bấm AC → OPTN → 3 → x⁻¹ → × → OPTN → 4 → = để kiểm tra F⁻¹E.');
+lesson('Tích vô hướng','dot product chuẩn trọng số euclid tích vô hướng',
+  'Đề dùng hai ngoặc nhọn ⟨u, v⟩. Tìm dòng định nghĩa của đề trước khi nhân.',
+  'Tích vô hướng nhận hai vectơ và trả về một số. Trong hệ chuẩn, nhân các tọa độ cùng vị trí rồi cộng lại.',
+  'Trong ℝ², tích chuẩn là u₁v₁ + u₂v₂. Với trọng số dương a, b, công thức có thể là a·u₁v₁ + b·u₂v₂. Nếu đề cho công thức khác, thay đúng theo đề.',
+  'Tính tích của u = (2, −1), v = (3, 4) theo công thức chuẩn và theo ⟨x,y⟩ = 3x₁y₁ + 2x₂y₂.',
+  ['Tính hai tích thành phần 2 · 3 = 6 và (−1) · 4 = −4.',
+   'Theo chuẩn, cộng lại được 6 − 4 = 2.',
+   'Theo công thức đã cho, nhân đúng trọng số rồi cộng. Ta được 3 · 6 + 2 · (−4) = 10.'],
+  'Đổi chỗ u, v phải ra cùng kết quả. Thay cả hai bằng u khác 0 thì kết quả phải dương.',
+  'Nhân hệ số đúng một lần cho từng cặp tọa độ.',
+  'Trên màn hình tính thường, bấm 3 × 2 × 3 + 2 × (−) 1 × 4 =. Với trọng số, nhập biểu thức đầy đủ.');
+lesson('Độ dài, góc và khoảng cách','cos góc norm chuẩn căn độ dài khoảng cách',
+  'Độ dài liên quan một vectơ. Khoảng cách giữa hai điểm là độ dài của hiệu. Góc dùng cả hai vectơ khác 0.',
+  '‖u‖ là độ dài. θ là góc từ 0 đến π giữa hai vectơ. Khi tính trên bản vẽ có trục dùng tỉ lệ khác nhau, cần chú ý trọng số.',
+  '‖u‖ = √⟨u,u⟩. d(u,v) = ‖u − v‖. Với u, v ≠ 0, cos θ = ⟨u,v⟩ / (‖u‖ · ‖v‖). Dùng cùng một tích vô hướng ở cả tử và mẫu.',
+  'Với ⟨x,y⟩ = 3x₁y₁ + x₂y₂, xét u = (1, 1), v = (0, 2). Tìm khoảng cách và cos góc.',
+  ['Hiệu u − v = (1, −1). Bình phương độ dài là 3 · 1² + (−1)² = 4. Khoảng cách bằng 2.',
+   'Tính riêng ⟨u,u⟩ = 3 + 1 = 4 và ⟨v,v⟩ = 0 + 4 = 4. Hai độ dài cùng bằng 2.',
+   'Tử số ⟨u,v⟩ = 3 · 1 · 0 + 1 · 2 = 2. Vậy cos θ = 2/(2 · 2) = 1/2 và θ = 60°.'],
+  'Bình phương khoảng cách cũng bằng ‖u‖² + ‖v‖² − 2⟨u,v⟩ = 4. Cos luôn nằm trong [−1, 1].',
+  'Độ dài phải lấy căn. Vectơ 0 không xác định góc với vectơ khác.');
+lesson('Vuông góc và tham số','trực giao perpendicular m tích vô hướng Euclid',
+  'Đề hỏi hai hướng có vuông góc hay tìm giá trị m để vuông góc. Trước hết xác định quy tắc đo.',
+  'u ⊥ v nghĩa là tích vô hướng của hai vectơ bằng 0. Với hai hướng khác 0, đó là một góc vuông.',
+  'u ⊥ v ⇔ ⟨u,v⟩ = 0. Nếu có tham số, viết phương trình rồi mới giải. Với đề cho trọng số, giữ nguyên từng trọng số.',
+  'Cho ⟨x,y⟩ = x₁y₁ + 3x₂y₂. Tìm m để (2, −1) ⊥ (6, m).',
+  ['Ghép tọa độ đầu với nhau được 2 · 6 = 12.',
+   'Tọa độ thứ hai đóng góp 3 · (−1) · m = −3m. Tổng phải bằng 0.',
+   'Giải 12 − 3m = 0, được m = 4.'],
+  'Thử lại 2 · 6 + 3 · (−1) · 4 = 0.',
+  'Một góc vuông trên lưới tọa độ chuẩn có thể không còn vuông khi đổi tích vô hướng.');
+lesson('Phần bù vuông góc','F⊥ trực giao không gian con vuông góc số chiều',
+  'Đề có F<sup>⊥</sup> hoặc yêu cầu tìm một hướng vuông góc với cả không gian con.',
+  'F<sup>⊥</sup> gồm các vectơ vuông góc với mọi vectơ trong F. Với một mặt phẳng qua gốc trong ℝ³, phần bù là một đường thẳng pháp tuyến.',
+  'Trong không gian tích vô hướng n chiều, dim F<sup>⊥</sup> = n − dim F. Nếu F = span(u, v), hãy kiểm tra cả ⟨w,u⟩ = 0 và ⟨w,v⟩ = 0.',
+  'Với tích chuẩn trong ℝ³, F sinh bởi (1, 2, 0) và (0, 1, 2). Tìm dim F<sup>⊥</sup> và một w = (4, a, b) thuộc F<sup>⊥</sup>.',
+  ['Hai vectơ không tỉ lệ nên dim F = 2. Suy ra dim F<sup>⊥</sup> = 3 − 2 = 1.',
+   `Mỗi vectơ sinh cho một phương trình. ${sys([['4+2a',0],['a+2b',0]])}`,
+   'Dòng đầu cho a = −2, dòng sau cho b = 1. Vậy w = (4, −2, 1).'],
+  'Thử cả hai tích, được 4 − 4 = 0 và −2 + 2 = 0. Tính tuyến tính suy ra w vuông góc mọi tổ hợp.',
+  'Trừ số chiều của F, không đơn thuần trừ số vectơ được liệt kê.');
+lesson('Tính ảnh của vectơ','ánh xạ tuyến tính f(x) ảnh cơ sở ma trận hàm',
+  'Đề cho công thức, ma trận hoặc ảnh một số vectơ. Xác định xem đầu vào đang biểu diễn theo trục nào.',
+  'f(u) là ảnh của u. Ánh xạ tuyến tính bảo toàn phép cộng và nhân với số. Cột thứ j của ma trận chuẩn là ảnh vectơ đơn vị thứ j.',
+  'Nếu có công thức, thay trực tiếp. Nếu có ma trận chuẩn A, lấy f(x) = Ax. Nếu biết ảnh của u, v thì f(au + bv) = af(u) + bf(v).',
+  'Biết f(1, 0) = (2, 1) và f(1, 2) = (4, 5). Tính f(3, 4).',
+  ['Tách (3, 4) = a(1, 0) + b(1, 2). Ta có 2b = 4 và a + b = 3, nên b = 2 và a = 1.',
+   'Suy ra f(3, 4) = (2, 1) + 2(4, 5) = (10, 11).',
+   `Cũng có f(0, 1) = ((4, 5) − (2, 1))/2 = (1, 2). Ma trận chuẩn là ${mat([[2,1],[1,2]])}, tức f(x, y) = (2x + y, x + 2y).`],
+  'Thay (3, 4) vào công thức vừa tìm, được (6 + 4, 3 + 8) = (10, 11).',
+  'Khi biết ảnh của cơ sở khác chuẩn, hãy phân tích đầu vào theo chính cơ sở ấy trước.');
+lesson('Số chiều Ker và Im','nhân ảnh kernel image dim hạng ma trận chữ nhật',
+  'Hỏi dim Ker f và dim Im f. Chỉ cần số cột và số chốt của ma trận biểu diễn.',
+  'Ker f là tập các đầu vào cho kết quả 0. Im f là tập mọi đầu ra đạt được. dim đếm số hướng độc lập.',
+  'Nếu A có m hàng, n cột và hạng r, ánh xạ đi từ ℝ<sup>n</sup> đến ℝ<sup>m</sup>. dim Im f = r và dim Ker f = n − r.',
+  `Tìm (dim Ker f, dim Im f) với ${mat([[1,0,1,2],[0,1,1,0],[1,1,2,2]],'A=')}.`,
+  ['Ma trận chữ nhật 3 × 4 nên đầu vào có 4 biến, tức n = 4.',
+   'Hàng 3 là tổng hai hàng đầu. Hai hàng đầu độc lập vì chốt ở cột 1 và 2. Suy ra hạng bằng 2.',
+   'Số chiều ảnh là 2. Số chiều nhân bằng 4 − 2 = 2. Viết theo thứ tự yêu cầu được (2, 2).'],
+  'Hai số chiều cộng lại bằng 4. Số chiều ảnh không vượt quá 3 hàng.',
+  'Lấy số cột trừ hạng để tìm số chiều nhân, kể cả khi ma trận không vuông.',
+  'Máy chỉ hỗ trợ kiểm tra phép tính. Hãy tự khử, đếm chốt rồi trừ hạng khỏi số cột.');
+lesson('Ma trận của ánh xạ','biểu diễn ánh xạ tuyến tính ma trận cơ sở chuẩn cột',
+  'Đề yêu cầu lập ma trận và nêu cơ sở ở đầu vào hoặc đầu ra. Xác định cả hai trước.',
+  'Mỗi cột mô tả ảnh của một vectơ thuộc cơ sở đầu vào, viết theo cơ sở đầu ra. Nếu không có đổi trục, dùng hệ chuẩn.',
+  'Với cơ sở đầu vào E, đầu ra F và ma trận chuẩn A, cột j là [f(eⱼ)]<sub>F</sub>. Ma trận cần tìm là F⁻¹AE. Nếu cùng dùng E ở hai phía thì là E⁻¹AE.',
+  'Cho f(x, y) = (x + y, 2y), E = ((1, 0), (1, 1)). Tìm ma trận của f trong cơ sở E ở cả hai phía.',
+  [`Dùng hai vectơ đơn vị cho ma trận chuẩn ${mat([[1,1],[0,2]],'A=')}.`,
+   'Tính f(1, 0) = (1, 0) = e₁, nên cột đầu trong E là (1, 0).',
+   `Tính f(1, 1) = (2, 2) = 2e₂. Cột sau là (0, 2). Ghép được ${mat([[1,0],[0,2]])}.`],
+  'Thử e₁ + e₂ = (2, 1). Ảnh (3, 2) có tọa độ (1, 2) trong E, bằng tổng hai cột mới.',
+  'Đổi tọa độ của từng ảnh trước khi ghép cột. Đừng nhầm F⁻¹AE với ma trận đổi tọa độ F⁻¹E.');
+lesson('Tìm trị riêng và tham số','lambda λ eigenvalue det đa thức đặc trưng trị riêng',
+  'Đề hỏi λ hoặc tìm m để một số đã biết là trị riêng của ma trận vuông A.',
+  'Nếu có v ≠ 0 sao cho Av = λv, thì λ là trị riêng. Hướng của v nằm trên cùng đường thẳng sau biến đổi, trừ khi bị đưa về 0.',
+  'λ là trị riêng ⇔ det(A − λI) = 0. Chỉ trừ λ trên đường chéo chính. Với ma trận tam giác, đọc trị riêng từ đường chéo.',
+  `Cho ${mat([[2,'m'],[1,4]],'A=')}. Tìm m để 6 là trị riêng, rồi tìm trị riêng còn lại.`,
+  ['Thay λ = 6. Hai số trên đường chéo thành −4 và −2, hai ô kia giữ nguyên.',
+   'Đặt det(A − 6I) = (−4)(−2) − m = 0, suy ra m = 8.',
+   'Khi đó det(A − λI) = (2 − λ)(4 − λ) − 8 = λ(λ − 6). Hai trị riêng là 0 và 6.'],
+  'Tổng hai nghiệm bằng tổng đường chéo 2 + 4. Tích bằng định thức 2 · 4 − 8 = 0.',
+  'Trị riêng có thể bằng 0. Chính vectơ riêng mới bắt buộc khác 0.',
+  'Tự lập đa thức. Nếu đã đoán λ cụ thể, nhập ma trận A − λI và dùng Det kiểm tra bằng 0.');
+lesson('Kiểm tra vectơ riêng','eigenvector λ Av vectơ riêng trị riêng',
+  'Gặp các phương án là vectơ hoặc yêu cầu tìm vectơ ứng với một λ cụ thể.',
+  'v là vectơ riêng khi v ≠ 0 và có cùng một hệ số λ cho mọi tọa độ của Av so với v.',
+  'Kiểm tra Av = λv. Muốn tìm v từ λ, giải (A − λI)v = 0 rồi lấy nghiệm khác 0.',
+  `Tìm một vectơ riêng ứng với λ = 3 của ${mat([[1,1],[2,2]],'A=')}.`,
+  [`Với v = (x, y), hệ (A − 3I)v = 0 là ${sys([['−2x+y',0],['2x−y',0]])}.`,
+   'Hai phương trình cùng cho y = 2x. Chọn x = 1, được v = (1, 2).',
+   'Mọi bội khác 0 của (1, 2) đều dùng được. Không lấy x = 0 vì sẽ cho v = 0.'],
+  'Tính Av = (1 + 2, 2 + 4) = (3, 6) = 3v.',
+  'Đừng chia cho một tọa độ bằng 0. So sánh từng thành phần của Av với λv sẽ an toàn hơn.',
+  'Trên máy có thể tính từng tích hàng với cột để thử. Phải tự loại vectơ 0 trước.');
+lesson('Điều kiện và cách chéo hóa','chéo hóa P D trị riêng lặp cơ sở vectơ riêng',
+  'Đề hỏi có thể chéo hóa trên ℝ hay yêu cầu viết A = PDP⁻¹.',
+  'Các cột P là vectơ riêng độc lập. Đường chéo D ghi trị riêng ứng với từng cột theo đúng thứ tự.',
+  'Ma trận thực cấp n chéo hóa được trên ℝ khi và chỉ khi có n vectơ riêng thực độc lập. Có n trị riêng thực phân biệt là đủ. Khi λ lặp k lần, cần k hướng riêng độc lập cho λ đó. Số hướng này là n − rank(A − λI).',
+  `Chéo hóa ${mat([[2,2],[0,4]],'A=')} và xét thêm trường hợp trị riêng lặp.`,
+  ['Ma trận tam giác có hai trị riêng 2 và 4. Chúng phân biệt nên chéo hóa được.',
+   'Với λ = 2, ta được y = 0, chọn v₁ = (1, 0). Với λ = 4, ta được y = x, chọn v₂ = (1, 1).',
+   `Ghép ${mat([[1,1],[0,1]],'P=')}, ${mat([[2,0],[0,4]],'D=')}, P⁻¹ = ${mat([[1,-1],[0,1]])}. Ta được A = PDP⁻¹.`,
+   `Nếu ${mat([[3,'t'],[0,3]],'B=')}, thì λ = 3 lặp hai lần. Phương trình ty = 0 cho hai ẩn tự do chỉ khi t = 0. Khi ấy B = 3I đã chéo.`],
+  'Kiểm tra AP = PD bằng cách nhân từng cột. Cần cả det P ≠ 0 để suy ra A = PDP⁻¹.',
+  'Trị riêng lặp vẫn có thể chéo hóa. Hãy đếm số hướng độc lập thay vì chỉ đếm nghiệm phân biệt.',
+  'Lập P và D bằng tay. Máy hỗ trợ nhân ma trận để đối chiếu AP với PD.');
+lesson('Lũy thừa của ma trận','A^m A m lũy thừa chéo hóa PDP',
+  'Cần tính cả ma trận A mũ m. Với số mũ lớn, tìm cách đưa về ma trận chéo.',
+  'D = diag(a, b) là ma trận có a, b trên đường chéo và 0 ở ngoài. Các thừa số P⁻¹P ở giữa triệt tiêu thành I.',
+  'Nếu A = PDP⁻¹ thì A<sup>m</sup> = PD<sup>m</sup>P⁻¹ với m nguyên dương. D<sup>m</sup> = diag(a<sup>m</sup>, b<sup>m</sup>). Với ma trận chưa chéo hóa, có thể bình phương liên tiếp.',
+  `Tính A⁴ với ${mat([[1,2],[0,3]],'A=')}.`,
+  ['Hai hướng riêng (1, 0) và (1, 1) tương ứng 1 và 3 vì A(1, 1)ᵀ = (3, 3)ᵀ.',
+   `Chọn ${mat([[1,1],[0,1]],'P=')}, D = diag(1, 3), P⁻¹ = ${mat([[1,-1],[0,1]])}.`,
+   `D⁴ = diag(1, 81). Tính ${mat([[1,81],[0,81]],'PD⁴=')}.`,
+   `Nhân thêm P⁻¹ ở bên phải. Kết quả ${mat([[1,80],[0,81]],'A⁴=')}.`],
+  'Tính A² có hàng (1, 8) và (0, 9). Bình phương lần nữa được ô trên phải là 8 + 72 = 80.',
+  'Chỉ nâng từng ô trên đường chéo của D. Nâng lũy thừa từng ô của A thường cho kết quả sai.',
+  `${fx} Bấm x² → = để kiểm tra A². Với số mũ lớn, vẫn nên tìm D bằng tay.`);
+lesson('Lũy thừa và nghịch đảo trên vectơ riêng','A⁻¹ Av A^m lambda trị riêng vectơ riêng',
+  'Đề cho sẵn Av = λv và chỉ hỏi tác động lên v. Có thể bỏ qua việc nhân cả ma trận.',
+  'Mỗi lần tác động A lên v, hệ số của v được nhân thêm λ. Nghịch đảo hoàn tác phép nhân đó nếu tồn tại.',
+  'Cho v ≠ 0 và Av = λv. Với m nguyên dương, A<sup>m</sup>v = λ<sup>m</sup>v. Khi A khả nghịch, λ ≠ 0 và A⁻¹v = (1/λ)v. Vẫn dùng chính v làm vectơ riêng.',
+  'Cho A khả nghịch và Av = −3v, v ≠ 0. Tìm A⁴v và A⁻¹v.',
+  ['Ta có A²v = A(−3v) = 9v. Nhân tiếp hai lần được A⁴v = (−3)⁴v = 81v.',
+   'Nhân Av = −3v từ bên trái với A⁻¹. Suy ra v = −3A⁻¹v, tức A⁻¹v = (−1/3)v.',
+   'Không suy ngược tùy ý. Với B = diag(1, −1) thì B² = I. Vectơ (1, 1) là vectơ riêng của B² nhưng B(1, 1)ᵀ = (1, −1)ᵀ không cùng phương với nó.'],
+  'Tác động A lên (−1/3)v được v, đúng tính chất nghịch đảo.',
+  'Muốn dùng A⁻¹ phải biết A khả nghịch. Một trị riêng khác 0 riêng lẻ không đảm bảo điều này.',
+  'Đặt số âm trong ngoặc khi tính lũy thừa. Có thể kiểm tra (−3)⁴ bằng ( (−) 3 ) x² x² =.');
+const byId = id => LESSONS[id-1];
+
+;
+'use strict';
+// 6 bộ số × 2 mức mỗi dạng. Mã biến thể lưu cùng lượt làm để có thể khôi phục đúng đề.
+const VARIANTS = 12;
+function exercise(id,variant=0) {
+  const v=variant%VARIANTS, hard=v%2===1, n=2+Math.floor(v/2);
+  const gen=(prompt,data,answer,h1,h2,steps,check,trap)=>{
+    const signature=(prompt+' '+data).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+    return {id,variant:v,hard,prompt,data,answer,hints:[h1,h2],steps,check,trap,signature};
+  };
+  const result=(a,b)=>`(${minus(a)}, ${minus(b)})`;
+  switch (+id) {
+    case 1: {
+      const a=mat([[n,-1],[2,3]],'A='), b=mat([[2,3],[1,n+2]],'B=');
+      if(!hard) return gen('Tìm ô ở hàng 1, cột 2 của AB.',a+b,2*n-2,
+        'Đọc hàng 1 của A rồi cột 2 của B.',`Lập tổng ${n} · 3 + (−1) · ${n+2}.`,
+        [`Hàng cần dùng là (${n}, −1), cột cần dùng là (3, ${n+2}).`,`Hai tích là ${3*n} và −${n+2}. Cộng được ${2*n-2}.`],
+        `Có thể tính lại thành 3 · ${n} − ${n+2}.`,'nhân hai hàng với nhau. Cột thứ hai của B bắt đầu bằng 3.');
+      return gen('Tìm hàng thứ hai của A + Bᵀ.',a+b,[5,n+5],
+        'Chuyển vị B trước khi cộng.',`Hàng 2 của Bᵀ là (3, ${n+2}). Cộng với (2, 3).`,
+        [`Cột thứ hai của B là (3, ${n+2}). Đây chính là hàng thứ hai sau chuyển vị.`,`Cộng từng ô được (2 + 3, 3 + ${n+2}) = (5, ${n+5}).`],
+        `Ô thứ hai trên đường chéo của B giữ nguyên khi chuyển vị. Nó bằng ${n+2}.`,'cộng với hàng của B trước khi chuyển vị.');
+    }
+    case 2: {
+      if(!hard) return gen('Tính det A.',mat([[n,-3],[1,4]],'A='),4*n+3,
+        'Tính riêng hai tích trên hai đường chéo.',`Viết ${n} · 4 − (−3) · 1. Giữ ngoặc quanh số âm.`,
+        [`Tích chéo chính là ${n} · 4 = ${4*n}. Tích chéo phụ là (−3) · 1 = −3.`,`Vậy det A = ${4*n} − (−3) = ${4*n+3}.`],
+        `Trừ ${n} lần hàng dưới khỏi hàng trên, được (0, −${4*n+3}). Khai triển cột đầu cũng ra ${4*n+3}.`,'bỏ dấu âm trong tích chéo phụ. Trừ một số âm là cộng.');
+      return gen('Tính det(−2Aᵀ).',mat([[n,1],[2,3]],'A='),4*(3*n-2),
+        'Xét cấp của A và tác động của chuyển vị lên định thức.',`Tính (−2)² · (${n} · 3 − 1 · 2).`,
+        [`det A = ${3*n} − 2 = ${3*n-2}. Chuyển vị giữ nguyên giá trị này.`,`Ma trận có hai hàng nên det(−2Aᵀ) = 4 · ${3*n-2} = ${4*(3*n-2)}.`],
+        `Tính trực tiếp hai tích chéo của −2Aᵀ, được ${12*n} và 8.`,'chỉ nhân hệ số −2 một lần. Hãy đếm lại số hàng.');
+    }
+    case 3: {
+      if(!hard&&n>=6){
+        return gen('Tính det(3A⁻¹Bᵀ).','A, B vuông cấp 2<br>det A = −3,  det B = '+n,-3*n,
+          'Xét lần lượt hệ số ngoài, nghịch đảo và chuyển vị.',
+          'Lập tích 3² · (−1/3) · '+n+'.',
+          ['det A khác 0 nên A khả nghịch. Ta có det(A⁻¹) = −1/3 và det(Bᵀ) = '+n+'.',
+           'Nhân 3 vào hai hàng cho hệ số 3². Định thức cần tìm là 9 · (−1/3) · '+n+' = −'+3*n+'.'],
+          'Nhân kết quả với det A phải thu được 9 · det B = '+9*n+'.',
+          'quên bình phương hệ số trước ma trận cấp hai hoặc chưa đảo định thức của A.');
+      }
+      const d=2*n-1;
+      if(hard) return gen('Tìm m để A không khả nghịch.',mat([[n,1],['m',3]],'A='),3*n,
+        'Ma trận vuông mất khả nghịch khi định thức bằng 0.',`Giải ${n} · 3 − m = 0.`,
+        [`det A = ${3*n} − m.`,`Đặt định thức bằng 0, suy ra m = ${3*n}.`],
+        'Thay m vừa tìm, hàng 2 gấp ba lần hàng 1.','đảo điều kiện khả nghịch. Ở đây đề yêu cầu ma trận suy biến.');
+      return gen('Tìm phần tử hàng 1, cột 2 của A⁻¹.',mat([[n,1],[1,2]],'A='),-1/d,
+        'Kiểm tra định thức trước, rồi đổi dấu ô ngoài đường chéo.',`Ô cần tìm là −1 / (${n} · 2 − 1 · 1).`,
+        [`det A = ${d} ≠ 0, nên có nghịch đảo.`,`Đổi dấu ô trên phải rồi chia định thức, được −1/${d}.`],
+        `Cột thứ hai là (−1/${d}, ${n}/${d}). Hàng đầu A nhân cột này được 0.`,'quên đổi dấu ở ngoài đường chéo chính hoặc chưa chia cho định thức.');
+    }
+    case 4: {
+      const a=hard?n+1:n;
+      return gen('Khử Gauss và tìm hạng của ma trận A.',mat([[1,1,0],[n,a,1],[0,0,1]],'A='),hard?3:2,
+        'Khử phần tử đầu của hàng 2. So sánh với hàng 3.',`Lấy R₂ − ${n}R₁. Tọa độ thứ hai mới là ${a} − ${n}.`,
+        [`Hàng 2 mới là (0, ${a-n}, 1). Hàng 3 là (0, 0, 1).`,hard?'Ba chốt nằm ở ba cột, nên hạng là 3.':'Hai hàng cuối trùng nhau. Trừ chúng, rồi đưa hàng 0 xuống cuối. Có hai chốt, hạng là 2.'],
+        hard?'Định thức là 1 khác 0, do đó hạng đầy đủ.':`Hàng 2 ban đầu bằng ${n} lần hàng 1 cộng hàng 3, còn hàng 1 và 3 độc lập.`,'đếm hàng trước khi khử. Kiểm tra lại phần tử ở cột 2 của hàng 2 mới.');
+    }
+    case 5: {
+      if(hard) return gen('Tìm cặp (m, b) để hệ có vô số nghiệm.',sys([['x+2y',n],[`${n}x+my`,'b']]),[2*n,n*n],
+        'Khử x khỏi phương trình thứ hai, kể cả vế phải.',`Sau khử, (m − ${2*n})y = b − ${n*n}. Cần cả hai phía triệt tiêu với mọi y.`,
+        [`Lấy dòng 2 trừ ${n} lần dòng 1, được (m − ${2*n})y = b − ${n*n}.`,`Để hai hạng cùng bằng 1, đặt m = ${2*n} và b = ${n*n}. Khi đó y tự do.`],
+        `Thay cặp tìm được vào hệ, dòng 2 bằng ${n} lần dòng 1. Nếu m = ${2*n} nhưng b khác ${n*n}, hệ vô nghiệm.`,'chỉ cho định thức bằng 0 mà chưa kiểm tra vế phải.');
+      return gen('Giải hệ và nhập cặp (x, y).',sys([['x+y',n+3],['2x+3y',2*n+9]]),[n,3],
+        'Khử x ở dòng cuối.',`Lấy dòng 2 trừ 2 lần dòng 1 ở cả hai vế, được y = ${2*n+9} − 2 · ${n+3}.`,
+        [`Hệ số của y sau khử là 3 − 2 = 1, nên y = ${2*n+9} − ${2*n+6} = 3.`,`Thế lên dòng 1, x = ${n+3} − 3 = ${n}.`],
+        `Thế lại vào dòng 2, được 2 · ${n} + 3 · 3 = ${2*n+9}.`,'quên trừ hai lần vế phải của dòng 1 hoặc viết ngược (x, y).');
+    }
+    case 6: {
+      if(!hard) return gen('Tìm k để hai vectơ phụ thuộc tuyến tính.',`u = (1, ${n}),  v = (3, k)`,3*n,
+        'Tìm hệ số tỉ lệ từ tọa độ đầu.',`Nếu v = 3u thì k = 3 · ${n}.`,
+        ['Cả hai vectơ đều khác 0. Muốn phụ thuộc, chúng phải cùng phương.',`Tọa độ đầu cho hệ số 3. Tọa độ sau cho k = ${3*n}.`],
+        `Định thức ghép cột bằng k − ${3*n}, đúng bằng 0.`,'so sánh từng tọa độ theo hai tỉ lệ khác nhau.');
+      return gen('Tìm k duy nhất làm ba vectơ phụ thuộc tuyến tính.',`u = (1, 0, 1),  v = (0, 1, 2)<br>w = (${n}, 3, k)`,n+6,
+        'u và v độc lập. Hãy cố biểu diễn w = au + bv.',`Hai tọa độ đầu cho a = ${n}, b = 3. Tính tọa độ cuối a + 2b.`,
+        [`Ta có au + bv = (a, b, a + 2b), nên a = ${n}, b = 3.`,`Phải có k = ${n} + 2 · 3 = ${n+6}. Khi đó w nằm trong mặt phẳng sinh bởi u, v.`],
+        `Kiểm tra ${n}u + 3v − w ở cả ba tọa độ, được vectơ 0.`,'chỉ tìm hai vectơ tỉ lệ. Cả ba có thể cùng tạo một quan hệ.');
+    }
+    case 7: {
+      const y=hard?-2:2,x=n+2;
+      return gen('Tìm cặp (a, b) sao cho au + bv = w.',`u = (1, 1),  v = (1, −1)<br>w = ${result(x+y,x-y)}`,[x,y],
+        'Viết hai phương trình theo tọa độ. Cộng chúng để khử b.',`a + b = ${x+y}, a − b = ${x-y}. Tính 2a rồi thế ngược.`,
+        [`Cộng hai phương trình, được 2a = ${2*x}. Vậy a = ${x}.`,`Suy ra b = ${x+y} − ${x} = ${minus(y)}.`],
+        `Kiểm tra cả a + b = ${x+y} và a − b = ${x-y}.`,'nhầm tọa độ chuẩn của w với hai hệ số cần tìm.');
+    }
+    case 8: {
+      if(!hard) return gen('Tìm hạng của họ vectơ sau.',`(1, ${n}),  (3, ${3*n}),  (1, ${n+1})`,2,
+        'Tìm vectơ nào là bội của vectơ khác.',`Vectơ thứ hai bằng 3 lần vectơ đầu. Xét định thức 1 · ${n+1} − 1 · ${n}.`,
+        ['Vectơ thứ hai không thêm hướng. Bỏ nó đi.',`Hai vectơ còn lại có định thức ${n+1} − ${n} = 1 ≠ 0. Suy ra hạng bằng 2.`],
+        'Trong ℝ² không thể có hơn hai hướng độc lập.','đếm cả vectơ tỉ lệ hoặc bỏ cả hai vectơ cùng phương.');
+      return gen('Tìm k làm số chiều không gian sinh nhỏ hơn 3.',`(1, 0, 2),  (0, 1, −1),  (${n}, 1, k)`,2*n-1,
+        'Hai vectơ đầu độc lập. Số chiều giảm khi vectơ cuối là tổ hợp của chúng.',`Tọa độ đầu và giữa cho hệ số ${n} và 1. Tính ${n} · 2 + 1 · (−1).`,
+        [`Tổ hợp cần thử là ${n}(1, 0, 2) + (0, 1, −1).`,`Nó bằng (${n}, 1, ${2*n-1}). Khi k = ${2*n-1}, không gian chỉ có hai hướng độc lập.`],
+        `Định thức ma trận cột là k − ${2*n-1}. Ngoài giá trị trên, hạng là 3.`,'quên hệ số −1 ở tọa độ cuối của vectơ thứ hai.');
+    }
+  }
+  return moreExercises(+id,hard,n,gen,result);
+}
+function moreExercises(id,hard,n,gen,result) {
+  switch(id) {
+    case 9: {
+      const t=hard?2:1;
+      return gen('Tìm tọa độ [x]<sub>E</sub> của vectơ x.',`E = ((${t}, 1), (0, 1))<br>x = (${n*t}, ${n+3})`,[n,3],
+        'Đặt x = ae₁ + be₂. Dùng tọa độ đầu để tìm a.',`Ta có ${t} · a = ${n*t} và a + b = ${n+3}.`,
+        [`Tọa độ đầu chỉ do e₁ đóng góp nên a = ${n*t}/${t} = ${n}.`,`Tọa độ sau cho b = ${n+3} − ${n} = 3, vậy [x]<sub>E</sub> = (${n}, 3).`],
+        `Cộng lại ${n}(${t}, 1) + 3(0, 1) = (${n*t}, ${n+3}).`,'giữ nguyên tọa độ chuẩn thay vì tính hệ số theo từng trục E.');
+    }
+    case 10: {
+      if(hard) return gen('Tìm cột thứ hai của ma trận đổi tọa độ từ E sang F.',`E = ((1, 0), (${n}, 2))<br>F = ((1, 1), (0, 1))`,[n,2-n],
+        'Cột j cần tìm là tọa độ của eⱼ trong F.',`Đặt (${n}, 2) = a(1, 1) + b(0, 1).`,
+        [`Do (a, a + b) = (${n}, 2) nên a = ${n}.`,`Suy ra b = 2 − ${n} = ${minus(2-n)}. Cột 2 là ${result(n,2-n)}.`],
+        `Nhân F với cột vừa tìm phải ra e₂ = (${n}, 2).`,'đổi chiều. Vectơ được đem đi phân tích là e₂, hệ đích là F.');
+      return gen('Đổi tọa độ của x từ E sang F. Nhập [x]<sub>F</sub>.',`E = ((1, 0), (1, 2))<br>F = ((1, 0), (0, 2))<br>[x]<sub>E</sub> = (${n}, 3)`,[n+3,3],
+        'Dùng E để dựng x thật trước.',`Tính x = ${n}(1, 0) + 3(1, 2) rồi giải x = (a, 2b).`,
+        [`Tọa độ chuẩn là x = (${n+3}, 6).`,`Viết theo F, ta cần a = ${n+3} và 2b = 6, nên [x]<sub>F</sub> = (${n+3}, 3).`],
+        'Hai cột của P = F⁻¹E là (1, 0) và (1, 1). Nhân lại với cột tọa độ trong E.','dừng ở tọa độ chuẩn. Hãy chia tọa độ thứ hai cho độ dài trục f₂.');
+    }
+    case 11: {
+      const w=hard?3:1;
+      return gen('Tính ⟨u, v⟩ theo công thức sau.',`⟨x,y⟩ = ${hard?'3':''}x₁y₁ + x₂y₂<br>u = (${n}, −2),  v = (2, 3)`,2*n*w-6,
+        'Ghép các tọa độ cùng chỉ số. Giữ ngoặc ở số âm.',`Lập biểu thức ${w} · ${n} · 2 + (−2) · 3.`,
+        [`Phần tọa độ đầu đóng góp ${w} · ${n} · 2 = ${2*n*w}.`,`Phần tọa độ sau là −6. Tổng bằng ${2*n*w} − 6 = ${minus(2*n*w-6)}.`],
+        `Đổi u và v cho ${w} · 2 · ${n} + 3 · (−2), vẫn ra cùng giá trị.`,'bỏ hệ số trước x₁y₁ hoặc làm mất dấu của −2.');
+    }
+    case 12: {
+      if(!hard&&n>=5)return gen('Tính khoảng cách giữa u và v.','⟨x,y⟩ = 4x₁y₁ + x₂y₂<br>u = '+result(2*n+1,3*n-1)+',  v = (1, −1)',5*n,
+        'Khoảng cách là độ dài của hiệu theo tích vô hướng đã cho.',
+        'Tính căn bậc hai của 4 · '+2*n+'² + '+3*n+'².',
+        ['Hiệu w = '+result(2*n,3*n)+'.','Bình phương độ dài bằng '+16*n*n+' + '+9*n*n+' = '+25*n*n+', nên khoảng cách bằng '+5*n+'.'],
+        'Đổi tỉ lệ trục đầu theo hệ số √4 = 2. Ta được tam giác vuông có hai cạnh '+4*n+' và '+3*n+'.',
+        'quên trọng số khi tính độ dài hoặc quên lấy căn.');
+      if(!hard) return gen('Tìm khoảng cách giữa u và v theo tích chuẩn.',`u = (${3*n+1}, ${4*n+2}),  v = (1, 2)`,5*n,
+        'Tính hiệu hai vectơ rồi lấy độ dài.',`Lấy căn bậc hai của ${3*n}² + ${4*n}².`,
+        [`Hiệu u − v = (${3*n}, ${4*n}).`,`Bình phương độ dài bằng ${9*n*n} + ${16*n*n} = ${25*n*n}. Lấy căn được ${5*n}.`],
+        `Đây là tam giác 3, 4, 5 được phóng ${n} lần.`,'dừng ở bình phương khoảng cách hoặc cộng các tọa độ thay vì trừ.');
+      return gen('Tính cos góc giữa u và v. Nhập dưới dạng phân số.',`⟨x,y⟩ = 4x₁y₁ + x₂y₂<br>u = (${n}, 0),  v = (2, 3)`,4/5,
+        'Tính tích vô hướng và hai bình phương độ dài theo cùng công thức.',`Tử là 4 · ${n} · 2. Mẫu là √(4 · ${n}²) · √(4 · 2² + 3²).`,
+        [`Tử bằng ${8*n}. Độ dài u là ${2*n}, độ dài v là √25 = 5.`,`Chia hai kết quả, cos θ = ${8*n}/${10*n} = 4/5.`],
+        'Kết quả dương, nhỏ hơn 1. Việc nhân u với số dương không đổi góc.','tính độ dài theo tích chuẩn ở mẫu số. Cả hai độ dài đều cần trọng số 4.');
+    }
+    case 13: { n += 2;
+      const a=hard?3:2,b=hard?2:1, d=hard?-3:2;
+      return gen('Tìm m để u vuông góc với v.',`⟨x,y⟩ = ${a}x₁y₁ + ${hard?'2':''}x₂y₂<br>u = (1, ${minus(d)}),  v = (${n}, m)`,-a*n/(b*d),
+        'Lập phương trình tích vô hướng bằng 0.',`Viết ${a} · 1 · ${n} + ${b} · (${minus(d)}) · m = 0.`,
+        [`Tọa độ đầu cho ${a*n}. Tọa độ sau cho ${minus(b*d)}m.`,`Do đó ${minus(b*d)}m = −${a*n}, tức m = ${showNumber(-a*n/(b*d))}.`],
+        `Thử lại phần thứ hai phải bằng −${a*n}, triệt tiêu phần thứ nhất.`,'quên trọng số hoặc quên đổi dấu khi chuyển vế.');
+    }
+    case 14: {
+      if(!hard&&n>=5){
+        const t=n%2===0?3:2;
+        return gen('Tìm số chiều của F<sup>⊥</sup> trong ℝ⁴.','F = span(u, v, w)<br>u = (1, 0, 1, 0),  v = (0, 1, 0, 1)<br>w = ('+n+', 2, '+n+', '+t+')',t===2?2:1,
+          'Tìm số hướng độc lập của F trước khi lấy số chiều phần bù.',
+          'So sánh w với '+n+'u + 2v rồi lấy 4 trừ đi hạng.',
+          ['u và v độc lập. Để tạo w, hai tọa độ đầu buộc các hệ số là '+n+' và 2. Tổ hợp ấy có tọa độ cuối là 2.',
+           t===2?'Vậy w là tổ hợp của u, v. Suy ra dim F = 2 và dim F<sup>⊥</sup> = 4 − 2 = 2.':'Tọa độ cuối của w là 3 nên w thêm một hướng. Suy ra dim F = 3 và dim F<sup>⊥</sup> = 4 − 3 = 1.'],
+          'Cộng số chiều không gian con và phần bù phải ra 4.',
+          'lấy số vectơ được liệt kê thay cho hạng hoặc quên trừ khỏi 4.');
+      }
+      const a=hard?4:1,b=hard?3:1;
+      return gen('Tìm (m, p) để w thuộc F<sup>⊥</sup>.',`${hard?'⟨x,y⟩ = 4x₁y₁ + x₂y₂ + 3x₃y₃':'Dùng tích vô hướng chuẩn.'}<br>F = span((1, 1, 0), (0, 2, 2))<br>w = (${n}, m, p)`,[-a*n,a*n/b],
+        'Viết một phương trình vuông góc với từng vectơ sinh.',`Giải ${a*n} + m = 0 rồi giải m + ${hard?'3':''}p = 0.`,
+        [`Vuông góc với vectơ đầu cho m = −${a*n}.`,`Vectơ thứ hai cho 2m + ${2*b}p = 0. Chia 2 và thay m vào, ta có ${b} · p = ${a*n}, vậy p = ${showNumber(a*n/b)}.`],
+        `Hai tích lần lượt là ${a*n} − ${a*n} và −${2*a*n} + ${2*a*n}, đều bằng 0.`,'chỉ kiểm tra một vectơ sinh. Hãy dùng cả hai điều kiện.');
+    }
+    case 15: {
+      if(!hard) return gen(`Tính f(${n}, −1, 2) từ ma trận chuẩn A.`,mat([[1,2,3],[0,1,-2]],'A='),[n+4,-5],
+        'Mỗi hàng tạo một tọa độ của kết quả.',`Tính ${n} + 2(−1) + 3 · 2 và 0 − 1 − 2 · 2.`,
+        [`Hàng đầu cho ${n} − 2 + 6 = ${n+4}.`,`Hàng sau cho −1 − 4 = −5, vậy ảnh là (${n+4}, −5).`],
+        `Cộng ${n} lần cột 1, trừ cột 2 rồi cộng 2 lần cột 3 sẽ cho cùng kết quả.`,'bỏ sót cột cuối hoặc làm mất dấu âm ở đầu vào thứ hai.');
+      return gen(`Cho f tuyến tính. Tìm f(${n+2}, 2).`,'f(1, 0) = (2, −1)<br>f(1, 1) = (1, 3)',[2*n+2,6-n],
+        'Phân tích đầu vào qua hai vectơ đã biết ảnh.',`Viết (${n+2}, 2) = ${n}(1, 0) + 2(1, 1).`,
+        [`Theo tính tuyến tính, ảnh là ${n}(2, −1) + 2(1, 3).`,`Cộng theo từng ô, được ${result(2*n+2,6-n)}.`],
+        `Ta có f(0, 1) = (−1, 4). Tính lại bằng ${n+2}f(1, 0) + 2f(0, 1).`,'dùng tọa độ chuẩn làm hệ số ngay, dù hai vectơ đã cho khác cơ sở chuẩn.');
+    }
+    case 16: {
+      const matrix=hard?[[1,0,n,0,1],[0,1,1,1,0],[1,1,n+1,1,1]]:[[1,n,1],[2,2*n,2]];
+      const cols=matrix[0].length,r=hard?2:1;
+      return gen('Tìm (dim Ker f, dim Im f) từ ma trận của f.',mat(matrix,'A='),[cols-r,r],
+        'Đếm cột để được n và tìm số hàng độc lập để có hạng r.',hard?'Trừ hai hàng đầu khỏi hàng 3. Sau đó tính (5 − r, r).':'Hàng 2 gấp đôi hàng 1. Tính (3 − r, r).',
+        [hard?'Hàng cuối bằng tổng hai hàng đầu. Hai hàng đầu có chốt khác nhau, nên r = 2.':'Hai hàng tỉ lệ, hàng đầu khác 0, nên r = 1.',
+        `Có ${cols} cột, do đó dim Ker f = ${cols} − ${r} = ${cols-r} và dim Im f = ${r}.`],
+        `Cộng hai số chiều phải được ${cols}, bằng số cột.`,'lấy số hàng trừ hạng hoặc ghi số chiều ảnh ở vị trí đầu tiên.');
+    }
+    case 17: {
+      if(!hard) return gen('Tìm cột thứ hai của ma trận chuẩn của f.',`f(x, y) = (x + ${n}y, 2x − 3y)`,[n,-3],
+        'Cột j là ảnh của vectơ cơ sở thứ j.',`Thay x = 0, y = 1 vào cả hai thành phần.`,
+        ['Vectơ đơn vị thứ hai là (0, 1).',`Tính f(0, 1) = (0 + ${n}, 0 − 3) = (${n}, −3).`],
+        `Cột này là hai hệ số của y theo thứ tự từ trên xuống.`,'thay vectơ (1, 0) vào công thức. Đó là cột thứ nhất.');
+      return gen('Tìm cột thứ hai của ma trận biểu diễn f trong cơ sở E ở cả hai phía.',`E = ((1, 0), (1, 1))<br>f(x, y) = (${n}x + y, 2y)`,[n-1,2],
+        'Tính f(e₂) rồi chuyển kết quả sang tọa độ theo E.',`Giải (a + b, b) = (${n+1}, 2).`,
+        [`Ảnh của e₂ = (1, 1) là (${n+1}, 2) theo hệ chuẩn.`,`Để biểu diễn trong E, cần b = 2 và a = ${n+1} − 2 = ${n-1}. Cột cần tìm là (${n-1}, 2).`],
+        `Dựng lại ${n-1}(1, 0) + 2(1, 1) = (${n+1}, 2).`,'dùng thẳng tọa độ chuẩn của ảnh, chưa đổi sang E.');
+    }
+  }
+  return eigenExercises(id,hard,n,gen,result);
+}
+function eigenExercises(id,hard,n,gen,result) {
+  switch(id) {
+    case 18: {
+      if(!hard&&n>=5)return gen('Tìm cặp trị riêng theo thứ tự từ nhỏ đến lớn.',mat([[n,2],[1,n+1]],'A='),[n-1,n+2],
+        'Viết det(A − λI) rồi tìm hai nghiệm thực.',
+        `Giải (${n} − λ)(${n+1} − λ) − 2 = 0.`,
+        [`Khai triển được λ² − ${2*n+1}λ + ${n*(n+1)-2} = 0.`,`Tách thành (λ − ${n-1})(λ − ${n+2}) = 0. Cặp trị riêng là (${n-1}, ${n+2}).`],
+        `Hai nghiệm có tổng ${2*n+1} bằng tổng đường chéo và tích ${n*(n+1)-2} bằng det A.`,
+        'đọc đường chéo như với ma trận tam giác. Ở đây cả hai ô ngoài đường chéo đều khác 0.');
+      if(!hard) return gen('Tìm hai trị riêng theo thứ tự từ nhỏ đến lớn.',mat([[-n,3],[0,n+1]],'A='),[-n,n+1],
+        'Nhìn phần dưới đường chéo chính. Đây là ma trận tam giác.',`Giải (−${n} − λ)(${n+1} − λ) = 0.`,
+        ['Định thức của ma trận tam giác A − λI là tích hai ô trên đường chéo.',`Từng thừa số bằng 0 cho hai nghiệm −${n} và ${n+1}.`],
+        `Tổng hai nghiệm bằng 1. Tích bằng −${n*(n+1)}, đúng bằng det A.`,'đổi dấu các số trên đường chéo. Nghiệm của a − λ = 0 là λ = a.');
+      return gen(`Tìm m để ${n+3} là trị riêng của A.`,mat([[n,'m'],[1,1]],'A='),3*(n+2),
+        'Trừ trị riêng đã cho trên đường chéo chính.',`Lập (−3) · (−${n+2}) − m = 0.`,
+        [`Trừ ${n+3} ở hai ô trên đường chéo, được −3 và −${n+2}.`,`Định thức bằng ${3*(n+2)} − m. Đặt bằng 0 suy ra m = ${3*(n+2)}.`],
+        `Thay m và thử vectơ (${n+2}, 1). Hàng dưới cho ${n+3}, hàng trên cho ${(n+3)*(n+2)}.`,'trừ λ ở cả các ô ngoài đường chéo. Hai ô ấy phải giữ nguyên.');
+    }
+    case 19: {
+      if(!hard) return gen('Tìm λ sao cho Av = λv với v = (1, 2).',mat([[n,1],[2,n+1]],'A='),n+2,
+        'Nhân A với cột (1, 2). So sánh từng tọa độ.',`Hàng đầu cho ${n} + 2. Hàng sau cho 2 + 2 · ${n+1}.`,
+        [`Tích Av bằng (${n+2}, ${2*n+4}).`,`Vì (${n+2}, ${2*n+4}) = ${n+2}(1, 2) nên λ = ${n+2}.`],
+        'Vectơ đầu vào khác 0. Tọa độ thứ hai cũng nhân đúng hệ số của tọa độ thứ nhất.','chỉ lấy tọa độ thứ hai của Av mà quên chia cho 2.');
+      return gen(`Tìm y để v = (1, y) là vectơ riêng ứng với λ = ${n+2}.`,mat([[2,1],[0,n+2]],'A='),n,
+        'So sánh tọa độ thứ nhất của Av và λv.',`Giải 2 + y = ${n+2}. Kiểm tra thêm hàng thứ hai.`,
+        [`Hàng đầu cho 2 + y = ${n+2}, tức y = ${n}.`,`Hàng sau cho ${n+2}y ở cả hai vế. Vectơ (1, ${n}) khác 0.`],
+        `Thử Av = (${n+2}, ${n*(n+2)}) = ${n+2}v.`,'dùng tọa độ thứ hai để giải y. Ở hàng đó đẳng thức luôn đúng.');
+    }
+    case 20: {
+      if(!hard) return gen('Tìm m để A chéo hóa được trên ℝ.',mat([[3,`m−${n}`],[0,3]],'A='),n,
+        'Trị riêng 3 lặp hai lần. Cần hai vectơ riêng độc lập.',`Giải (A − 3I)v = 0. Muốn y tự do thì (m − ${n})y = 0 phải đúng với mọi y.`,
+        [`Nếu m ≠ ${n}, ta có y = 0, chỉ còn một hướng riêng.`,`Nếu m = ${n}, A = 3I có hai hướng riêng độc lập. Đó là giá trị duy nhất.`],
+        `Thay m = ${n}, ma trận đã ở dạng chéo.`,'kết luận có trị riêng lặp thì không thể chéo hóa. Hãy đếm số ẩn tự do.');
+      return gen('Tìm cặp (d₁, d₂) để A = PDP⁻¹ và D = diag(d₁, d₂).',mat([[n,1],[0,n+1]],'A=')+mat([[1,1],[1,0]],'P='),[n+1,n],
+        'Đọc các cột của P theo thứ tự. Tính ảnh của từng cột.',`Tính A(1, 1)ᵀ và A(1, 0)ᵀ để có hai hệ số.`,
+        [`Cột đầu (1, 1) có ảnh (${n+1}, ${n+1}), nên d₁ = ${n+1}.`,`Cột sau (1, 0) có ảnh (${n}, 0), nên d₂ = ${n}.`],
+        'Hai cột P độc lập vì det P = −1. Nhân lại sẽ có AP = PD.','đọc thứ tự trên đường chéo A. Thứ tự của D phải đi theo từng cột P.');
+    }
+    case 21: { n += 2;
+      const e=hard?4:3,b=n**e;
+      return gen(`Tìm phần tử hàng 1, cột 2 của A${hard?'⁴':'³'}.`,mat([[1,n-1],[0,n]],'A='),
+        b-1,'Hai cột (1, 0) và (1, 1) là hai vectơ riêng. Tìm hai hệ số tương ứng.',
+        `Dùng P có hai hàng (1, 1), (0, 1). Tính hàng đầu của P diag(1, ${n}${hard?'⁴':'³'}) nhân với cột (−1, 1) của P⁻¹.`,
+        [`A(1, 0)ᵀ = (1, 0)ᵀ và A(1, 1)ᵀ = (${n}, ${n})ᵀ nên D = diag(1, ${n}).`,
+        `D${hard?'⁴':'³'} = diag(1, ${b}). Hàng đầu sau khi nhân P với ma trận này là (1, ${b}).`,
+        `Nhân với cột 2 của P⁻¹, ta được −1 + ${b} = ${b-1}.`],
+        `Tổng hàng đầu phải là ${b}, do (1, 1) là vectơ riêng. Ô đầu hàng này bằng 1.`,'nâng riêng ô trên phải lên lũy thừa. Chỉ làm vậy với đường chéo của D.');
+    }
+    case 22: {
+      if(!hard) return gen('Tìm hệ số của v trong A³v.',`Av = −${n+1}v,   v ≠ 0`,-((n+1)**3),
+        'Mỗi lần tác động A, nhân hệ số với cùng một trị riêng.',`Tính (−${n+1}) · (−${n+1}) · (−${n+1}).`,
+        [`A²v = ${(n+1)**2}v.`,`A³v = ${(n+1)**2}(−${n+1})v = −${(n+1)**3}v.`],
+        'Số mũ lẻ nên hệ số của v vẫn âm.','nhân trị riêng với 3 hoặc bỏ dấu âm khi nâng lũy thừa lẻ.');
+      return gen('Tìm cặp (a, b) sao cho A²v = av và A⁻¹v = bv.',`A khả nghịch,  Av = −${n}v,  v ≠ 0`,[n*n,-1/n],
+        'Lũy thừa làm thay đổi số mũ. Nghịch đảo làm đảo phân số.',`a = (−${n})². Nhân đẳng thức Av = −${n}v với A⁻¹ từ bên trái để tìm b.`,
+        [`A²v = (−${n})²v nên a = ${n*n}.`,`Ta có v = −${n}A⁻¹v. Do đó b = −1/${n}.`],
+        `Nhân b với −${n} phải được 1. Dấu của b là âm.`,'nhầm đổi dấu với lấy nghịch đảo. Nghịch đảo của số âm vẫn âm.');
+    }
+    default: throw new RangeError('Dạng bài không tồn tại');
+  }
+}
+
+
+;
+'use strict';
+const studyActions=['pick','diagCheck','dontKnow','nextDiag','miniCheck','miniSkip','miniHint','redoDiag','resetDiag','skill','example','practice','showHint','drillCheck','skipDrill','moreDrill','advance','finishPart','reviewSkill','clearSearch','returnTo'];
+function progressDots(index,total){
+  return `<div class="segments" aria-label="Câu ${index+1} trên ${total}">${Array.from({length:total},(_,i)=>`<span class="${i<index?'past':i===index?'now':''}"></span>`).join('')}</div>`;
+}
+function keycap(keys){
+  return `<span class="keys">${keys.split(' ').map(k=>k==='→'?' → ':`<kbd>${k}</kbd>`).join('')}</span>`;
+}
+function calculator(text,open=false) {
+  if(!text)return '';
+  const guide=text==='det'&&open?`<p>Ví dụ với hai hàng (3, −2) và (4, 5). Dùng ${keycap('(−)')} để nhập số âm, dùng ${keycap('−')} để trừ.</p>
+    <ol class="steps compact">
+    <li>Chọn MatA, 2 hàng, 2 cột.<br>${keycap('MENU → 4 → 1 → 2 → 2')}</li>
+    <li>Nhập lần lượt theo hàng.<br>${keycap('3 = (−) 2 = 4 = 5 =')}</li>
+    <li>Tính Det(MatA).<br>${keycap('AC → OPTN → ▼ → 2 → OPTN → 3 → ) → =')}<br>Kết quả trên màn hình là <b>23</b>.</li>
+    </ol><p class="muted">Với đề mới, chọn kích thước phù hợp và thay số theo đúng thứ tự hàng.</p>`:text==='det'?
+    `<p>Bấm ${keycap('MENU → 4 → 1')} để chọn MatA. Chọn số hàng rồi số cột. Nhập theo hàng, nhấn = sau mỗi ô và dùng (−) cho số âm.</p>
+     <p>Để kiểm tra định thức, bấm ${keycap('AC → OPTN → ▼ → 2 → OPTN → 3 → ) → =')}.</p>`:
+    `<p>${text}</p><p class="muted">Phím (−) để nhập số âm, phím − dùng cho phép trừ. Luôn kiểm tra cách lập phép tính bằng tay.</p>`;
+  return `<details class="casio" ${open?'open':''}><summary>${icon('calc')} Casio fx-580VN X ${icon('down')}</summary><div>${guide}<small>Tham khảo hướng dẫn tiếng Việt fx-580VN X, mục Tính toán ma trận, tr. 100–108.</small></div></details>`;
+}
+function guessBox(ev) {
+  return ev.correct?`<label class="check-row"><input type="checkbox" data-guess="${ev.seq}" ${checked(ev.guess)}> Mình đoán <small>${ev.guess?'Sẽ ôn lại dạng này':'Đánh dấu nếu chưa chắc'}</small></label>`:'';
+}
+function feedbackHeading(ev,answer) {
+  const status=eventStatus(ev);
+  const title=ev.skipped?'Cùng giải từng bước':ev.correct?'Chính xác!':'Chưa đúng';
+  return `<div class="feedback-head">${chip(title,ev.correct?'right':status)}<span>Đáp án <b>${answer}</b></span></div>`;
+}
+function diagnosis(){
+  const d=state.diag,i=d.i,q=DIAG[i],ev=getEvent(d.results[i]);
+  if(!q)return summaryView();
+  const data=q.matrix?mat(q.matrix,'A='):'<span>'+typeset(q.math)+'</span>';
+  const options=q.options.map((answer,k)=>{
+    const chosen=d.pick===k;
+    const color=ev?(k===q.key?'correct':chosen?'incorrect':'muted-option'):chosen?'chosen':'';
+    const label=ev?(k===q.key?'Đúng':chosen?'Đã chọn':''):'';
+    return btn('pick:'+k,`<span class="letter">${LETTERS[k]}</span><span class="answer-math">${answer}</span>${label?`<small>${label}</small>`:`<span class="radio-dot"></span>`}`,'option '+color,`${pressed(chosen)} ${disabled(ev)}`);
+  }).join('');
+  const result=ev?`<div id="feedback" class="feedback" tabindex="-1">
+    ${feedbackHeading(ev,q.options[q.key])}
+    ${!ev.correct&&!ev.skipped?`<p class="why">${q.why[d.pick]}</p>`:''}
+    ${guessBox(ev)}
+    <h3>Giải từng bước</h3>${steps(q.steps)}
+    <p class="tip"><b>Ghi nhớ</b> · ${q.tip}</p>
+    ${i===0?calculator('det',true)+miniView():''}
+    <div class="actions end">${nextBtn('nextDiag',i===4?'Xem lộ trình gợi ý':'Câu tiếp theo')}</div>
+    </div>`:
+    `<div id="choice-error" class="error" role="alert"></div>
+    <div class="actions question-actions">${btn('dontKnow',icon('help')+' Chưa nhớ','secondary soft')}${nextBtn('diagCheck','Kiểm tra')}</div>`;
+  const left=panel(`<div class="question-top"><div class="inline">${questionLabel(i+1,5)}<span class="divider"></span>${chip(GROUPS[i],'topic')}</div>${progressDots(i,5)}</div>
+      <h2 class="question-title">${q.prompt}</h2>
+      <div class="grid-paper ${q.matrix?'big-matrix':''}">${data}</div>
+      <div class="answer-grid" role="group" aria-label="Chọn một đáp án">${options}</div>${result}`,'question');
+  return `<div class="columns"><div class="study-main">${hero('Chẩn đoán đầu vào','Trả lời 5 câu ngắn để tìm phần bạn cần ôn trước.',plan().find(r=>r.key==='diag')?.minutes)}
+    ${left}<div class="under-card"><span class="shortcuts">${icon('keyboard')} Chọn đáp án bằng <kbd>A</kbd>–<kbd>D</kbd> <span>·</span> <kbd>Enter</kbd> để kiểm tra</span>${smallLink('skipStage','Bỏ qua chẩn đoán')}</div>
+    </div>${sidebar()}</div>`;
+}
+function diagSubmit(skip) {
+  const d=state.diag;
+  if(d.results[d.i])return;
+  if(!skip&&d.pick===null)return flashError('choice-error','Chọn A, B, C hoặc D. Nếu chưa nhớ, bạn có thể xem cách giải ngay.');
+  if(skip)d.pick=null;
+  const q=DIAG[d.i];
+  const seq=record({source:'diag',id:q.id,index:d.i,answer:d.pick,correct:d.pick===q.key,skipped:skip,guess:false});
+  d.results[d.i]=seq;
+  if(d.i===0)state.mini=newExercise(0);
+  render('feedback');
+}
+function diagNext(){
+  const d=state.diag;
+  if(!d.results[d.i])return;
+  d.i++;d.pick=null;
+  if(d.i===DIAG.length){markDone('diag');state.page='summary';}
+  render();
+}
+function diagFor(id) {
+  const i=DIAG.findIndex(q=>q.id===id);
+  return i<0?null:getEvent(state.diag.results[i]);
+}
+function newExercise(variant){
+  return {variant,value:'',hints:0,seq:null};
+}
+function miniView(){
+  if(!state.mini)state.mini=newExercise(0);
+  return `<section class="mini"><h3>Thử ngay với số mới</h3>${exerciseForm(2,state.mini,true)}</section>`;
+}
+function exerciseForm(id,drill,mini=false) {
+  const q=exercise(id,drill.variant),ev=getEvent(drill.seq);
+  const pair=Array.isArray(q.answer);
+  const inputId=mini?'mini-input':'response',container=mini?'mini':'drill';
+  const hints=q.hints.slice(0,drill.hints).map((text,i)=>`<div class="tip hint"><b>Gợi ý ${i+1}</b> · ${text}</div>`).join('');
+  const figure=q.data.includes('<br>')?`<span>${q.data}</span>`:q.data;
+  const question=`<h3 class="practice-title">${q.prompt}</h3><div class="grid-paper practice-data">${figure}</div>`;
+  const aid=pair?'Nhập (a, b). Nếu có số thập phân, ngăn hai tọa độ bằng dấu chấm phẩy, ví dụ (1,5; −2/3).':'Nhập số nguyên, số thập phân hoặc phân số, ví dụ −1/2.';
+  const helpers=(pair?['−','/',',',';']:['−','/',',']).map(key=>btn('insert:'+inputId,key,'type-key',`data-char="${key}" aria-label="Chèn ${key}"`)).join('');
+  if(!ev)return `<div id="${container}-area">${question}
+    <div class="field"><label for="${inputId}">Đáp án của bạn</label>
+    <div class="response-row"><input id="${inputId}" class="answer-field" type="text" autocomplete="off" inputmode="text" maxlength="80" spellcheck="false" placeholder="${pair?'(a, b)':'Nhập đáp án'}" value="${html(drill.value)}" aria-describedby="${inputId}-help"><div>${helpers}</div></div>
+    <small id="${inputId}-help">${aid}</small></div>
+    ${hints}<div class="error" role="alert" id="${container}-error"></div>
+    <div class="actions wrap">${btn(mini?'miniHint':'showHint',drill.hints===2?'Đã mở 2 gợi ý':`Gợi ý ${drill.hints+1}/2`,'secondary',disabled(drill.hints===2))}
+    ${btn(mini?'miniSkip':'skipDrill','Chưa nhớ','link')}${nextBtn(mini?'miniCheck':'drillCheck','Kiểm tra')}</div></div>`;
+  const response=ev.skipped?'Bạn đã bỏ qua câu này.':`Bạn trả lời <b>${html(ev.answer)}</b>`;
+  const evidence=ev.correct||ev.skipped?'':`<p class="why">Có thể bạn đã ${q.trap}</p>`;
+  const note=ev.correct&&!ev.hints&&!ev.guess?(mastered(id)?'Đã vững · Hai bài khác nhau, đúng liên tiếp.':'Đã tự giải đúng 1/2 bài. Thử một đề khác để ghi nhớ.'):'Câu này đã được lưu vào Câu cần ôn.';
+  return `<div id="${container}-area">${question}<p>${response}</p>${hints}
+    <div id="${container}-feedback" class="feedback" tabindex="-1">${feedbackHeading(ev,asAnswer(q.answer))}
+    ${evidence}${guessBox(ev)}
+    <h3>Lời giải tay</h3>${steps(q.steps)}
+    <p class="tip success"><b>Kiểm tra</b> · ${q.check}</p>
+    <p><b>Nhận diện</b> · ${byId(id).signal}</p>
+    <p class="muted">${note}</p>
+    ${mini?'':calculator(byId(id).machine)}
+    </div></div>`;
+}
+function submitDrill(mini,skip) {
+  const id=mini?2:state.skill,d=mini?state.mini:state.drills[id];
+  if(!d||d.seq)return;
+  const q=exercise(id,d.variant);
+  const answer=parseResponse(d.value,q.answer);
+  if(!skip&&answer===null) {
+    flashError((mini?'mini':'drill')+'-error',Array.isArray(q.answer)?'Cần đủ hai tọa độ. Thử dạng (2, −1/2) hoặc (1,5; 2).':'Hãy nhập một số hoặc phân số với mẫu khác 0.');
+    return;
+  }
+  d.seq=record({source:'practice',id,variant:d.variant,signature:id+'-'+d.variant,skipped:skip,hints:d.hints,guess:false,answer:skip?'':d.value,correct:!skip&&equalAnswer(answer,q.answer)});
+  render(mini?'mini-feedback':'drill-feedback');
+}
+function nextVariant(id,preferHard=false,preferred=null) {
+  const old=state.events.filter(e=>e.source==='practice'&&e.id===id);
+  if(preferred?.length){
+    const last=v=>old.findLastIndex(e=>e.variant===v);
+    return [...preferred].sort((a,b)=>last(a)-last(b))[0];
+  }
+  const previous=old.at(-1);
+  const hard=preferHard||!!(previous&&previous.correct&&!previous.hints&&!previous.guess&&previous.variant%2===0);
+  const seen=old.slice(-(VARIANTS-1)).map(e=>e.variant);
+  const variants=Array.from({length:VARIANTS},(_,i)=>i).filter(i=>!seen.includes(i));
+  return variants.find(i=>(i%2===1)===hard)??variants[0]??0;
+}
+function rankedSkills() {
+  const list=DIAG.map((q,i)=>{
+    const ev=diagFor(q.id);
+    const level=mastered(q.id)?5:!ev?2:ev.skipped?0:!ev.correct?1:ev.guess?2:3;
+    return {id:q.id,level,i};
+  });
+  return list.sort((a,b)=>a.level-b.level||a.i-b.i).map(x=>x.id);
+}
+function weakest(){
+  return openIssues().find(ev=>!state.drills[ev.id]?.seq)?.id||rankedSkills().find(id=>!mastered(id))||rankedSkills()[0];
+}
+function chapterStart(group){
+  const first=DIAG[group].id;
+  const all=CHAPTERS[group];
+  const issue=openIssues().find(e=>all.includes(e.id)&&!state.drills[e.id]?.seq);
+  return issue?.id||(!mastered(first)&&diagFor(first)&&!state.drills[first]?.seq?first:all.find(id=>!state.drills[id]?.seq))||all.find(id=>!mastered(id))||first;
+}
+function openSkill(id,mode='auto',force=false,preferred=null) {
+  state.returnTo=null;
+  const signal=diagFor(id), old=state.drills[id];
+  const confident=signal?.correct&&!signal.guess;
+  const challenge=confident&&!state.events.some(e=>e.id===id&&e.source==='practice'&&e.variant%2===1);
+  state.skill=id;
+  state.page='lesson';
+  state.stage=minutes()<=180?'weak':String(groupOf(id));
+  if(mode==='auto')mode=(signal?.correct||streak(id)||old&&!old.seq)?'practice':'example';
+  state.mode=mode;
+  if(!old||force||old.seq)state.drills[id]=newExercise(nextVariant(id,challenge,preferred));
+  render();
+}
+function retryLesson(id,ev){
+  const src=state.page;
+  let preferred=null,back=null;
+  if(src==='report'||ev?.source==='exam'){
+    const examId=ev?.examId??state.report;
+    const test=state.history.find(r=>r.id===examId);
+    const idx=ev?.index??state.reviewIndex;
+    if(test){
+      preferred=examVariants(test.kind,idx);
+      if(src==='report')back={examId,index:idx};
+    }
+  }
+  if(src==='queue')back={queue:true};
+  openSkill(id,'practice',true,preferred);
+  if(back){state.returnTo=back;render();}
+}
+function recommendation(id){
+  const ev=diagFor(id);
+  if(mastered(id))return 'Đã vững';
+  if(!ev)return 'Học từ ví dụ';
+  if(!ev.correct)return 'Xem ví dụ từ đầu';
+  if(ev.guess)return 'Làm một bài tương tự';
+  return 'Thử bài khó hơn';
+}
+function summaryView(){
+  const results=state.diag.results.map(getEvent);
+  const right=results.filter(e=>e.correct).length;
+  const focus=weakest();
+  const info=`<div class="summary-count"><b>${right}/5</b> câu đúng · ${results.filter(e=>e.guess).length} câu đoán</div>
+    <p>Ưu tiên <b>${byId(focus).title}</b>. Mỗi dạng cần hai bài khác nhau làm đúng liên tiếp, không gợi ý hay đoán, để được tính là đã vững.</p>
+    <div class="summary-list">${DIAG.map((q,i)=>btn('skill:'+q.id,`<span><b>${GROUPS[i]}</b><small>${recommendation(q.id)}</small></span>${statusChip(eventStatus(results[i]))}${icon('next')}`,'summary-row')).join('')}</div>
+    <div class="actions wrap">${smallLink('redoDiag','Chẩn đoán lại')}${nextBtn('skill:'+focus,'Học phần ưu tiên')}</div>`;
+  return `<div class="columns"><div>${hero('Lộ trình của bạn','Chọn một chương hoặc bắt đầu từ phần cần ôn nhất.')}${panel(info)}</div>${sidebar()}</div>`;
+}
+function theory(lesson){
+  const read=`<h3>Cách nhận biết</h3><p>${lesson.signal}</p>
+    <p><b>Đọc ký hiệu</b> · ${lesson.notation}</p>
+    <div class="formula"><b>Công thức và điều kiện</b><div>${lesson.formula}</div></div>`;
+  const example=`<div class="example"><h3>Ví dụ từng bước</h3><p>${lesson.example}</p>
+    ${steps(lesson.steps)}<p class="tip success"><b>Kiểm tra</b> · ${lesson.check}</p>
+    <p class="tip"><b>Tránh nhầm</b> · ${lesson.trap}</p></div>`;
+  const passed=state.events.some(e=>e.id===lesson.id&&e.source==='practice'&&e.variant%2===1&&e.correct&&!needsHelp(e));
+  return `${passed?`<details class="recap"><summary>Bạn đã qua bài khó · Ôn lại công thức</summary>${read}</details>`:read}
+    ${example}${calculator(lesson.machine)}
+    <div class="actions end">${nextBtn('practice:'+lesson.id,'Tự làm một bài')}</div>`;
+}
+function progressLabel(id) {
+  const n=streak(id);
+  return chip(n===2?'Đã vững':n===1?'Đúng 1/2':'Chưa vững',n===2?'right':n===1?'topic':'neutral');
+}
+function lessonOrder(){
+  if(state.stage==='weak'){
+    const unique=[...new Set([...openIssues().map(e=>e.id),...rankedSkills(),state.skill])];
+    return unique;
+  }
+  return CHAPTERS[groupOf(state.skill)];
+}
+function nextInPart(){
+  const list=lessonOrder();
+  const i=list.indexOf(state.skill);
+  const rest=[...list.slice(i+1),...list.slice(0,i)];
+  return rest.find(id=>!state.drills[id]?.seq&&!mastered(id));
+}
+function advance(){
+  const due=dueSkill(state.skill);
+  const next=nextInPart();
+  if(due)return retryLesson(due,state.events.findLast(e=>e.id===due&&needsHelp(e)));
+  if(next)return openSkill(next);
+  finishPart();
+}
+function finishPart(){
+  const current=state.stage;
+  markDone(current);
+  const rows=plan(),i=rows.findIndex(row=>row.key===current);
+  const next=rows.slice(i+1).find(row=>!state.done.includes(row.key))||rows.find(row=>!state.done.includes(row.key));
+  const key=next?.key||'review';
+  openStage(key);
+  notifyUser('Đã xong chặng. Bạn có thể nghỉ 5–10 phút trước khi tiếp tục.');
+}
+function practiceSection(l){
+  const drill=state.drills[l.id],ev=getEvent(drill.seq),due=dueSkill(l.id);
+  const current=exercise(l.id,drill.variant);
+  let note=current.hard?'Thử sức · Vận dụng thêm một bước':'Tự luyện · Hãy thử trước khi xem gợi ý';
+  if(diagFor(l.id)?.guess&&!current.hard)note='Bạn đã đoán ở đầu vào. Hãy thử với số mới.';
+  const body=exerciseForm(l.id,drill);
+  if(!ev)return `<p class="subtle">${note}</p>${body}`;
+  const next=nextInPart();
+  const label=due?'Ôn lại dạng '+two(due):next?'Dạng tiếp theo':'Xong chặng';
+  const prompt=due?`<div class="revisit"><b>Đến lượt ôn lại</b> · ${byId(due).title}. Thử một câu mới sau vài bài khác.</div>`:'';
+  return `${body}${prompt}<div class="actions wrap">${btn('moreDrill','Bài khác cùng dạng')}${nextBtn('advance',label)}</div>`;
+}
+function lessonView(){
+  const id=state.skill,l=byId(id),list=lessonOrder();
+  const theor=state.mode==='example',slot=plan().find(r=>r.key===state.stage);
+  const selector=`<details class="browse"><summary>${icon('list')} ${state.stage==='weak'?'Các dạng ưu tiên':'Các dạng trong chương'} ${icon('down')}</summary><div class="picker">${list.map(k=>btn('skill:'+k,`<b>${two(k)}</b><span>${byId(k).title}</span>${progressLabel(k)}`,'pick-skill '+(k===id?'active':''))).join('')}</div></details>`;
+  const tabs=`<div class="lesson-tools"><div class="switch">${btn('example:'+id,'Học ví dụ','switcher',pressed(theor))}${btn('practice:'+id,'Tự luyện','switcher',pressed(!theor))}</div>${progressLabel(id)}</div>`;
+  const view=panel(`${tabs}${theor?theory(l):practiceSection(l)}`,'lesson');
+  const chapter=`<div class="lesson-head"><div class="inline">${chip(GROUPS[l.group],'topic')}<span>Dạng ${two(id)} / 22</span></div><h1>${l.title}</h1>${selector}</div>`;
+  const back=state.returnTo?btn('returnTo',icon('back')+(state.returnTo.queue?'Câu cần ôn':'Tiếp tục chữa câu '+(state.returnTo.index+1)),'link'):'';
+  return `<div class="columns"><div class="study-main">${back}${chapter}${view}
+    <div class="under-card">${smallLink('skipStage','Bỏ qua chặng')}${slot?smallLink('finishPart','Hoàn thành chặng') : ''}</div></div>${sidebar()}</div>`;
+}
+function chapterSelect(id,value){
+  return `<select id="${id}" aria-label="Lọc theo chương"><option value="all">Tất cả chương</option>${GROUPS.map((g,i)=>`<option value="${i}" ${selected(i,value)}>${g}</option>`).join('')}</select>`;
+}
+function libraryContent(){
+  const words=cleanSearch(filters.query).split(/\s+/);
+  const results=LESSONS.filter(l=>{
+    const search=cleanSearch([two(l.id),l.title,l.tags,GROUPS[l.group],l.signal].join(' '));
+    return (filters.library==='all'||+filters.library===l.group)&&words.every(w=>search.includes(w));
+  });
+  const cards=results.map(l=>panel(`<div class="row-between">${chip(GROUPS[l.group],'topic')}${progressLabel(l.id)}</div>
+    <h2><span class="num">${two(l.id)}</span> ${l.title}</h2><p>${l.signal}</p>
+    <details class="recap"><summary>Công thức nhanh</summary><div>${l.formula}</div></details>
+    <div class="actions">${smallLink('example:'+l.id,'Xem ví dụ')}${btn('practice:'+l.id,'Luyện tập '+icon('next'),'secondary')}</div>`,'ref-card')).join('');
+  return `<div class="results-count">${results.length} / 22 dạng</div>${results.length?`<div class="card-grid">${cards}</div>`:emptyBox('Chưa thấy dạng phù hợp.','Thử từ ngắn hơn như “det” hoặc chọn tất cả chương.',btn('clearSearch','Xóa bộ lọc'))}`;
+}
+function libraryView(){
+  return `${hero('Tra nhanh','Tìm theo ký hiệu, tên dạng hoặc từ khóa tiếng Việt có dấu và không dấu.')}
+    <div class="filters"><div class="search-box">${icon('search')}<input id="search" placeholder="Tìm hạng, det, Ker, đổi cơ sở, trị riêng…" type="search" aria-label="Tìm dạng bài" value="${html(filters.query)}"></div>
+    ${chapterSelect('lgroup',filters.library)}${smallLink('clearSearch','Xóa bộ lọc')}</div><div id="library-results">${libraryContent()}</div>`;
+}
+function refreshLibrary(){
+  $('library-results').innerHTML=libraryContent();
+}
+function emptyBox(title,text,actions=''){
+  return panel(`<h2>${title}</h2><p>${text}</p>${actions}`,'empty');
+}
+function eventDetails(ev) {
+  let prompt='',answer='',solution='',data='',extra='',chosen='';
+  if(ev.source==='practice') {
+    const q=exercise(ev.id,ev.variant);
+    prompt=q.prompt;data=q.data;
+    answer=asAnswer(q.answer);
+    chosen=html(ev.answer);
+    solution=steps(q.steps)+`<p>${q.check}</p>`;
+  }else if(ev.source==='diag') {
+    const q=DIAG[ev.index];
+    prompt=q.prompt;data=q.matrix?mat(q.matrix,'A='):typeset(q.math);
+    chosen=q.options[ev.answer]||'';
+    answer=q.options[q.key];
+    solution=steps(q.steps);
+  }else{
+    const test=state.history.find(r=>r.id===ev.examId);
+    if(!test)return '';
+    const q=getItems(test.kind)[ev.index];
+    data=commonData(q,test.kind);
+    prompt=examPrompt(q,test.kind);
+    chosen=ev.answer?`${ev.answer} · ${typeset(q.options[ev.answer])}`:'';
+    answer=`${q.key} · ${typeset(q.options[q.key])}`;
+    solution=examCoaching(test.kind,q,ev.answer)+explainExam(q);
+    extra=smallLink('reportAt:'+ev.seq,'Xem trong bài thi');
+  }
+  return `<details class="recap"><summary>Xem lại câu đã làm</summary><div>${ev.source==='exam'?data:`<div class="practice-data grid-paper">${data}</div>`}<p>${prompt}</p>
+    <p>Bạn chọn <b>${ev.skipped?'Bỏ trống':chosen}</b> · Đáp án <b>${answer}</b></p>${solution}${extra}</div></details>`;
+}
+function queueContent() {
+  const events=helpEvents().filter(ev=>{
+    if(filters.group!=='all'&&groupOf(ev.id)!==+filters.group)return false;
+    switch(filters.reason){
+      case 'all':return true;
+      case 'active':return !mastered(ev.id);
+      case 'done':return mastered(ev.id);
+      case 'wrong':return !ev.correct&&!ev.skipped;
+      case 'skip':return ev.skipped;
+      case 'hint':return !!ev.hints;
+      case 'guess':return !!ev.guess;
+      case 'flag':return !!ev.flag;
+      default:return true;
+    }
+  }).reverse();
+  const cards=events.map(ev=>{
+    const l=byId(ev.id),src=ev.source==='exam'?'Thi · Câu '+(ev.index+1):ev.source==='diag'?'Đầu vào · Câu '+(ev.index+1):'Lượt luyện '+ev.seq;
+    const tags=[ev.skipped?'skip':!ev.correct?'wrong':'',ev.guess?'guess':'',ev.hints?'hint':'',ev.flag?'flag':''].filter(Boolean).map(statusChip).join('');
+    return panel(`<div class="row-between"><span class="inline wrap">${tags}</span>${progressLabel(ev.id)}</div><div class="subtle">${GROUPS[l.group]} · ${src}</div><h2>${two(l.id)}. ${l.title}</h2>${eventDetails(ev)}
+      <div class="actions">${smallLink('example:'+ev.id,'Xem ví dụ')}${btn('reviewSkill:'+ev.id,'Luyện lại '+icon('next'),'secondary','data-seq="'+ev.seq+'"')}</div>`,'ref-card');
+  }).join('');
+  const empty=emptyBox('Không còn câu nào trong bộ lọc này.',helpEvents().length?'Thử chọn “Tất cả lượt” hoặc đổi chương để xem lại lịch sử.':'Câu sai, bỏ qua, đoán, đánh dấu hoặc cần gợi ý sẽ hiện ở đây.',btn('nav:learn','Tiếp tục học','primary'));
+  return `<div class="results-count">${events.length} lượt · ${LESSONS.filter(l=>mastered(l.id)).length}/22 dạng đã vững</div>${cards?`<div class="card-grid">${cards}</div>`:empty}`;
+}
+function queueView(){
+  const filtersList={active:'Chưa vững',wrong:'Trả lời sai',skip:'Bỏ qua hoặc để trống',guess:'Đã đoán',hint:'Đã dùng gợi ý',flag:'Đánh dấu trong đề',done:'Đã vững',all:'Tất cả lượt'};
+  return `${hero('Câu cần ôn','Làm đúng hai bài khác nhau liên tiếp, không đoán và không dùng gợi ý để đạt “Đã vững”.')}
+    <div class="filters">${chapterSelect('qgroup',filters.group)}<select id="reason" aria-label="Lọc theo trạng thái">${Object.entries(filtersList).map(([k,v])=>`<option value="${k}" ${selected(k,filters.reason)}>${v}</option>`).join('')}</select></div>
+    <div id="queue-results">${queueContent()}</div>`;
+}
+function refreshQueue(){$('queue-results').innerHTML=queueContent();}
+function studyClick(a,b,el) {
+  const d=state.diag;
+  switch(a){
+    case 'pick':
+      if(d.results[d.i])return;
+      d.pick=+b;return render('stay');
+    case 'diagCheck':return diagSubmit(false);
+    case 'dontKnow':return diagSubmit(true);
+    case 'nextDiag':return diagNext();
+    case 'miniCheck':return submitDrill(true,false);
+    case 'miniSkip':return submitDrill(true,true);
+    case 'miniHint':case 'showHint':{
+      const drill=a==='miniHint'?state.mini:state.drills[state.skill];
+      if(!drill.seq)drill.hints=Math.min(2,drill.hints+1);
+      return render('stay');
+    }
+    case 'redoDiag':return ask('Làm lại 5 câu đầu vào?','Lần chẩn đoán mới sẽ quyết định gợi ý học. Lịch sử thi và các lượt luyện vẫn được giữ.','resetDiag','Làm lại');
+    case 'resetDiag':
+      state.diag=fresh().diag;state.mini=null;state.done=state.done.filter(k=>k!=='diag');closeModal();return openStage('diag');
+    case 'skill':return openSkill(+b);
+    case 'example':case 'practice':
+      if(state.page==='lesson'&&state.skill===+b){state.mode=a;return render('stay');}
+      return openSkill(+b,a);
+    case 'drillCheck':return submitDrill(false,false);
+    case 'skipDrill':return submitDrill(false,true);
+    case 'moreDrill':
+      state.drills[state.skill]=newExercise(nextVariant(state.skill));
+      return render();
+    case 'reviewSkill':return retryLesson(+b,getEvent(+el.dataset.seq));
+    case 'returnTo':{
+      const dest=state.returnTo;
+      state.returnTo=null;
+      if(dest?.queue)return openPage('queue');
+      if(dest)return openReport(dest.examId,dest.index);
+      return;
+    }
+    case 'advance':return advance();
+    case 'finishPart':return finishPart();
+    case 'clearSearch':filters.query='';filters.library='all';return render('stay');
+  }
+}
+
+;
+'use strict';
+const currentKind=()=>state.kind||(minutes()<=90?10:22);
+const lengthOfTest=kind=>kind===10?30:70;
+// Mỗi câu quay lại phép tính cụ thể đã làm sai, với dữ kiện độc lập.
+function examVariants(kind,index) {
+  const base=[0,2,4,6,8,10],hard=[1,3,5,7,9,11];
+  const full=[base,hard,base,[8,10],base,hard,base,hard,[6,8,10],hard,[6,8,10],hard,base,hard,hard,hard,hard,[6,8,10],base,base,hard,base];
+  const short=[base,hard,base,base,hard,base,base,hard,[0,2,4],hard];
+  return (kind===10?short:full)[index];
+}
+function commonData(q,kind){
+  if(kind!==22||!q.stem)return '';
+  let body=typeset(MOCK.stems[q.stem]);
+  if(q.stem==='1-3') {
+    const [intro,...lines]=MOCK.stems[q.stem].split('\n');
+    body=typeset(intro)+`<div class="system-block">${sys(lines.map(line=>line.split(' = ')))}</div>`;
+  }
+  if(q.stem==='17-21')body=`Cho ma trận ${mat([[1,'m'],[2,3]],'A=')}.`;
+  return `<section class="stem"><b>Dữ kiện chung · Câu ${q.stem.replace('-','–')}</b><div>${body}</div></section>`;
+}
+function examPrompt(q,kind){
+  if(kind===22&&q.id===13)return `Cho f từ ℝ³ vào ℝ² có ma trận theo các cơ sở chuẩn là ${mat([[1,-1,2],[0,3,-1]])}. Tính f(1, −2, 3).`;
+  if(kind===22&&q.id===22)return `Cho ${mat([[2,'m',1],[0,2,0],[0,0,4]],'B=')}. Với giá trị thực nào của m thì B chéo hóa được trên ℝ?`;
+  if(kind===10&&q.id===1)return `Cho ${mat([[4,-3],[2,6]],'A=')}. Tính det A.`;
+  if(kind===10&&q.id===2)return `Hệ ${sys([['x+3y',8],['2x+6y','b']])} có vô số nghiệm khi nào?`;
+  if(kind===10&&q.id===9)return `Tập trị riêng của ma trận ${mat([[-3,7],[0,6]])} là gì?`;
+  return typeset(q.prompt);
+}
+function explainExam(q){
+  const chunks=q.solution.split(/\n\n/).map(p=>{
+    const math=p.startsWith('>');
+    let txt=p.replace(/^> ?/gm,'').replace('Nếu ra √2 thì bạn đã','Nếu ra √2 thì có thể bạn đã');
+    let content=typeset(txt);
+    if(q.topic==='Giải hệ')content+=`<div class="system-block">${sys([['y+z',1],['y+2z',2]])}</div>`;
+    if(q.topic==='Biện luận hệ'&&q.stem==='1-3')content+='<br><br>Với m = 2, hạng A là 2. Nếu b = 3 thì hạng mở rộng cũng là 2 < 3 ẩn. Nếu b khác 3 thì hạng mở rộng tăng lên 3.';
+    if(q.topic==='Lũy thừa qua chéo hóa'&&p.startsWith('Ta có'))content+=`<div class="system-block">${mat([[41,84],[42,83]],'A³=')}</div>`;
+    return `<p class="${math?'derived':''}">${content}</p>`;
+  }).join('');
+  return `<div class="worked"><div class="tip"><b>Ý chính</b> · ${typeset(q.rule)}</div>${chunks}</div>`;
+}
+const whenTaken=stamp=>new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(stamp);
+function historyPanel(){
+  const rows=state.history.slice().reverse().map(r=>{
+    const report=scoreExam(getItems(r.kind),r.answers,r.penalty,r.kind);
+    return btn('report:'+r.id,`<span><b>${r.kind} câu · ${decimal(report.score,2)} điểm</b><small>${whenTaken(r.finish)} · ${r.auto?'Hết giờ':'Đã nộp'}</small></span>${icon('next')}`,'history-row');
+  }).join('');
+  return panel(`<h2>Lịch sử thi</h2>${rows||'<p class="muted">Chưa có bài đã nộp.</p>'}`,'history');
+}
+function setupView(){
+  const kind=currentKind(),total=lengthOfTest(kind);
+  const penalty=[0,.2,.25].map(p=>`<label class="radio"><input type="radio" name="penalty" value="${p}" ${checked(state.penalty===p)}> ${p===0?'Không trừ':penaltyText(p)+' điểm câu'}</label>`).join('');
+  const select=[22,10].map(n=>btn('kind:'+n,`<strong>${n===22?'Đề đầy đủ':'Đề rút gọn'}</strong><span>${n} câu · ${lengthOfTest(n)} phút</span>`,'test-kind',pressed(n===kind))).join('');
+  const intro=panel(`<h2>Chọn đề luyện</h2><div class="kinds">${select}</div>
+    <p>${kind===22?'Đề tự soạn mô phỏng hình thức đề cũ. Đây không phải đề thi chính thức HK261.':'Mười câu riêng cho lộ trình 90 phút. Các câu này độc lập với đề 22 câu.'}</p>
+    <fieldset><legend>Trừ bao nhiêu cho mỗi câu sai?</legend><div class="choices">${penalty}</div>
+    <p class="muted">Mặc định trừ 1/4 số điểm của chính câu đó. Hãy đối chiếu với quy định trên tờ đề. Câu trống không cộng, không trừ.</p></fieldset>
+    <div class="tip">Chọn một phương án A–E cho mỗi câu. Bạn có thể xóa lựa chọn hoặc đánh dấu để quay lại. Đồng hồ ${total} phút tiếp tục chạy khi rời trang và tự nộp khi hết giờ.</div>
+    <div class="actions wrap">${smallLink('skipStage','Để sau')}${nextBtn('startExam','Bắt đầu thi')}</div>`,'setup');
+  return `${hero('Thi thử','Đồng hồ chỉ bắt đầu khi bạn bấm “Bắt đầu thi”.')}<div class="columns flat"><div>${intro}</div><aside class="sidebar">${historyPanel()}</aside></div>`;
+}
+function startExam(){
+  if(state.exam)return;
+  const kind=currentKind(),start=Date.now();
+  state.exam={id:uid(),start,end:start+60000*lengthOfTest(kind),i:0,kind,penalty:state.penalty,answers:Array(kind).fill(null),flags:Array(kind).fill(false)};
+  state.page='setup';state.started=true;
+  render();
+}
+const remainingSecs=()=>Math.max(0,Math.ceil((state.exam.end-Date.now())/1000));
+function updateExamClock(){
+  if(!$('timer'))return;
+  const left=remainingSecs();
+  $('timer').textContent=clock(left);
+  $('timer').parentElement.classList.toggle('urgent',left<=300);
+}
+function optionsView(q,picked,review=false) {
+  const rows=Object.entries(q.options).map(([k,v])=>{
+    const chosen=k===picked;
+    let color=chosen?'chosen':'',caption='';
+    if(review){
+      color=k===q.key?'correct':chosen?'incorrect':'';
+      caption=k===q.key?(chosen?'Đã chọn · Đúng':'Đáp án đúng'):chosen?'Đã chọn':'';
+    }
+    const text=`<span class="letter">${k}</span><span class="answer-math">${typeset(v)}</span>${caption?`<small>${caption}</small>`:review?'':'<span class="radio-dot"></span>'}`;
+    return review?`<div class="option ${color}">${text}</div>`:btn('ePick:'+k,text,'option '+color,pressed(chosen));
+  }).join('');
+  return `<div class="exam-options" role="group" aria-label="Phương án trả lời">${rows}</div>`;
+}
+function examMap(e,report=null){
+  const buttons=e.answers.map((answer,i)=>{
+    const shade=report?report.states[i]:answer?'picked':'';
+    const text=report?statusText[shade]:answer?'Đã chọn '+answer:'Còn trống';
+    const flag=e.flags[i];
+    return btn((report?'reviewGo:':'eGo:')+i,''+(i+1)+(flag?'<i aria-hidden="true"></i>':''),`jump ${shade} ${(report?state.reviewIndex:e.i)===i?'current':''} ${flag?'marked':''}`,`aria-label="Câu ${i+1} · ${text}${flag?' · Đánh dấu':''}" ${pressed((report?state.reviewIndex:e.i)===i)}`);
+  }).join('');
+  return `<div class="exam-map">${buttons}</div>`;
+}
+function testScreen(){
+  const e=state.exam,q=getItems(e.kind)[e.i],answered=e.answers.filter(Boolean).length,flags=e.flags.filter(Boolean).length;
+  const header=`<header class="test-header"><div class="top-inner"><div class="brand">${brand()}</div><b>Thi thử · ${e.kind} câu</b><div class="timer ${remainingSecs()<=300?'urgent':''}">${icon('time')} <span id="timer" role="timer">${clock(remainingSecs())}</span></div>${btn('eAsk','Nộp bài','primary')}</div></header>`;
+  const paper=panel(`<div class="row-between">${questionLabel(e.i+1,e.kind)}
+    ${btn('eFlag',icon('flag')+(e.flags[e.i]?'Đã đánh dấu':'Đánh dấu'),'flag-button',pressed(e.flags[e.i]))}</div>
+    ${commonData(q,e.kind)}<h1 class="exam-title">${examPrompt(q,e.kind)}</h1>
+    ${optionsView(q,e.answers[e.i])}
+    <div class="actions wrap test-actions">${btn('eGo:'+(e.i-1),icon('back')+' Trước','secondary',disabled(!e.i))}
+    ${btn('eClear','Xóa lựa chọn','link',disabled(!e.answers[e.i]))}
+    ${e.i<e.kind-1?nextBtn('eGo:'+(e.i+1),'Câu sau'):btn('eAsk','Nộp bài','primary')}</div>`,'exam-card');
+  const map=panel(`<div class="row-between"><h2>Bảng câu hỏi</h2><b>${answered}/${e.kind}</b></div>
+    ${examMap(e)}<div class="legend"><span class="picked">Đã trả lời · ${answered}</span><span>Còn trống · ${e.kind-answered}</span><span class="marked">Đánh dấu · ${flags}</span></div>
+    <p class="muted">${e.penalty?'Sai trừ '+penaltyText(e.penalty)+' điểm của câu.':'Sai không trừ điểm.'} Câu trống không tính điểm.</p>`,'map-card');
+  return `${header}<main id="main" tabindex="-1" class="container"><div class="columns flat exam-layout">${paper}<aside class="sidebar">${map}</aside></div></main>`;
+}
+function submitExam(auto=false) {
+  const e=state.exam;
+  if(!e)return;
+  auto=auto||Date.now()>=e.end;
+  closeModal();
+  const finish=auto?e.end:Math.min(e.end,Math.max(Date.now(),e.start));
+  const seconds=(finish-e.start)/1000;
+  const result={...e,auto,finish,seconds};
+  if(!state.history.some(r=>r.id===e.id)){
+    state.history.push(result);
+    state.spent+=seconds;
+    const qs=getItems(e.kind);
+    qs.forEach((q,i)=>{
+      record({source:'exam',examId:e.id,id:skillFor(e.kind,i),index:i,answer:e.answers[i],correct:e.answers[i]===q.key,skipped:!e.answers[i],flag:e.flags[i]});
+    });
+  }
+  state.exam=null;lastActive=Date.now();idleSince=lastActive;
+  markDone('exam');
+  openReport(e.id);
+}
+function openReport(id,index=null){
+  const test=state.history.find(r=>r.id===id);
+  if(!test)return;
+  const report=scoreExam(getItems(test.kind),test.answers,test.penalty,test.kind);
+  state.report=id;state.page='report';state.reviewFilter='all';
+  const priority=report.priorities[0];
+  state.reviewIndex=index??priority?.first??0;
+  render(index===null?'top':'correction');
+}
+function reviewList(test,report){
+  const indices=test.answers.map((_,i)=>i);
+  switch(state.reviewFilter){
+    case 'all':return indices;
+    case 'flag':return indices.filter(i=>test.flags[i]);
+    case 'errors':return indices.filter(i=>report.states[i]!=='right');
+    default:return indices.filter(i=>report.states[i]===state.reviewFilter);
+  }
+}
+function setReviewFilter(v) {
+  const test=state.history.find(r=>r.id===state.report);
+  const report=scoreExam(getItems(test.kind),test.answers,test.penalty,test.kind);
+  state.reviewFilter=v;
+  const list=reviewList(test,report);
+  state.reviewIndex=list[0]??0;
+  render('correction');
+}
+function reviewPanel(test,report){
+  const list=reviewList(test,report),idx=state.reviewIndex;
+  const q=getItems(test.kind)[idx],answer=test.answers[idx];
+  const options={all:'Tất cả câu',errors:'Sai và trống',wrong:'Chỉ câu sai',blank:'Chỉ câu trống',flag:'Đã đánh dấu',right:'Câu đúng'};
+  const select=`<select id="report-filter" aria-label="Lọc câu khi chữa">${Object.entries(options).map(([k,v])=>`<option value="${k}" ${selected(k,state.reviewFilter)}>${v}</option>`).join('')}</select>`;
+  const top=`<div class="row-between wrap"><h2>Chữa từng câu</h2>${select}</div>`;
+  const place=list.indexOf(idx);
+  if(!list.length)return `<div id="correction" tabindex="-1">${top}<p>Không có câu nào theo bộ lọc này.</p></div>`;
+  return `<div id="correction" tabindex="-1">${top}
+    <div class="review-head inline wrap">${questionLabel(idx+1,test.kind)} ${statusChip(report.states[idx])}${test.flags[idx]?statusChip('flag'):''}<span>${html(q.topic)}</span></div>
+    ${commonData(q,test.kind)}<h3 class="exam-title">${examPrompt(q,test.kind)}</h3>
+    <div class="compare"><span>Bạn chọn <strong>${answer||'Trống'}</strong></span><span>Đáp án đúng <strong>${q.key}</strong></span></div>
+    ${optionsView(q,answer,true)}
+    ${examCoaching(test.kind,q,answer)}
+    <h3>Lời giải</h3>${explainExam(q)}
+    <p><b>Tự kiểm tra</b> · ${byId(skillFor(test.kind,idx)).trap}</p>
+    <div class="actions wrap">${btn('reviewGo:'+list[place-1],icon('back')+' Trước','secondary',disabled(place<=0))}${smallLink('reviewSkill:'+skillFor(test.kind,idx),'Luyện lại')}
+    ${place===list.length-1?btn('finishReview','Xong phần chữa','primary'):nextBtn('reviewGo:'+list[place+1],'Câu sau')}</div></div>`;
+}
+function reportView(){
+  const test=state.history.find(r=>r.id===state.report)||state.history.at(-1);
+  if(!test)return setupView();
+  const result=scoreExam(getItems(test.kind),test.answers,test.penalty,test.kind);
+  const doneGrade=finalGrade(result.score,state.settings.cap);
+  const metric=(value,label,cls='')=>`<div class="metric ${cls}"><b>${value}</b><small>${label}</small></div>`;
+  const score=panel(`<div class="report-top"><div><span class="subtle">Điểm cuối kỳ mô phỏng</span><div class="score">${decimal(result.score,2)}<small> / 10</small></div></div>
+    <div><b>Tổng kết dự kiến ${decimal(doneGrade,2)}</b>${smallLink('useGrade','Thử kịch bản điểm')}</div></div>
+    <div class="metrics">${metric(result.right,'Đúng','positive')}${metric(result.wrong,'Sai','negative')}${metric(result.blank,'Bỏ trống')}${metric(test.flags.filter(Boolean).length,'Đánh dấu')}${metric(clock(test.seconds),'Thời gian')}</div>
+    <p class="score-formula">CK = max(0, 10 × (${result.right} − ${penaltyText(test.penalty)} × ${result.wrong}) / ${test.kind})</p>
+    <p class="muted">Giả định ${test.kind} câu có trọng số bằng nhau, câu trống không tính. ${state.settings.cap?'Khi CK ≤ 2, áp dụng ngưỡng giới hạn tổng kết.':'Đã tắt ngưỡng CK ≤ 2.'} Điểm mô phỏng chỉ để tham khảo.</p>`,'report-score');
+  const rows=result.groups.map((g,i)=>`<tr><th scope="row">${GROUPS[i]}</th><td>${g.right}</td><td>${g.wrong}</td><td>${g.blank}</td></tr>`).join('');
+  const groups=panel(`<h2>Kết quả theo chương</h2><table><thead><tr><th>Chương</th><th>Đúng</th><th>Sai</th><th>Trống</th></tr></thead><tbody>${rows}</tbody></table>`,'data-card');
+  const priorities=panel(`<h2>Ưu tiên chữa</h2>${result.priorities.map(({skill,wrong,blank,first})=>`<div class="priority">
+    ${btn('reviewGo:'+first,`<b>${byId(skill).title}</b><small>${wrong} sai · ${blank} bỏ trống</small>`,'text-row')}
+    ${btn('reviewSkill:'+skill,'Luyện lại','link','data-seq="'+state.events.find(e=>e.examId===test.id&&e.index===first)?.seq+'"')}</div>`).join('')||'<p>Bạn đã trả lời đúng tất cả câu. Có thể xem lại các câu đã đánh dấu.</p>'}`,'priorities');
+  const map=panel(`<h2>Đi đến câu</h2>${examMap(test,result)}<small>Ô xanh lá là câu đúng, đỏ là câu sai, viền xám là câu trống. Dấu góc vàng là câu đã đánh dấu.</small>`,'map-card');
+  const intro=hero(test.auto?'Đã tự nộp khi hết giờ':'Kết quả thi thử',`${test.kind} câu · ${whenTaken(test.finish)} (giờ Việt Nam)`,null,btn('nav:setup','Lịch sử và thi lại'));
+  return `${intro}<div class="columns flat"><div class="stack">${score}${groups}${panel(reviewPanel(test,result),'review-card')}</div><aside class="sidebar stick">${priorities}${map}${btn('finishReview','Hoàn tất chữa bài','secondary')}</aside></div>`;
+}
+function scoreOutput(){
+  const n=parseNumber(state.manual);
+  if(n===null||n<0||n>10)return '<div class="error" role="alert">Nhập điểm CK từ 0 đến 10. Có thể dùng dấu phẩy hoặc phân số.</div>';
+  const active=state.settings.cap&&n<=2;
+  const result=finalGrade(n,state.settings.cap);
+  const line=active?'CK ≤ 2 nên lấy giá trị nhỏ hơn giữa điểm thi và điểm tính theo trọng số.':'4,8 + 0,4 × CK = '+decimal(result,2);
+  return `<div class="grade-output ${active?'limited':''}"><span>Tổng kết dự kiến</span><div class="score">${decimal(result,2)}<small> / 10</small></div><p>${line}</p></div>`;
+}
+function refreshScore(){$('score-result').innerHTML=scoreOutput();}
+function scoreView(){
+  const control=panel(`<h2>Thử điểm cuối kỳ</h2><div class="field"><label for="manual">Điểm CK trên thang 10</label><input type="text" inputmode="decimal" maxlength="30" value="${html(state.manual)}" id="manual" autocomplete="off"></div>
+    <div class="chips">${['2','5,5','6','8'].map(t=>btn('sample:'+t,'CK '+t,'secondary')).join('')}</div>
+    <div id="score-result" aria-live="polite">${scoreOutput()}</div>
+    <label class="check-row"><input type="checkbox" id="rule-cap" ${checked(state.settings.cap)}> Áp dụng ngưỡng CK ≤ 2</label>
+    <p class="muted">Khi bật và CK ≤ 2, tổng kết bằng min(CK, 4,8 + 0,4 × CK). Bạn có thể tắt nếu quy định thay đổi.</p>`,'calculator');
+  const details=panel(`<h2>Điểm thành phần</h2><table><thead><tr><th>Thành phần</th><th>Điểm</th><th>Trọng số</th></tr></thead>
+    <tbody><tr><th>Kiểm tra</th><td>8</td><td>30%</td></tr><tr><th>Bài tập lớn</th><td>8</td><td>30%</td></tr><tr><th>Cuối kỳ</th><td>CK</td><td>40%</td></tr></tbody></table>
+    <p>8 × 0,3 + 8 × 0,3 = <b>4,8</b>.</p><p>Với CK &gt; 2, tổng kết dự kiến là <b>4,8 + 0,4 × CK</b>.</p><div class="tip">CK 6 cho tổng kết 7,2. CK 8 cho tổng kết 8,0. Chỉ làm tròn khi hiển thị.</div>${smallLink('settings','Đổi mục tiêu điểm')}`,'data-card');
+  return `${hero('Tính điểm','Minh họa với điểm quá trình giả định. Kết quả thực tế phụ thuộc vào quy định khi thi.')}<div class="card-grid">${control}${details}</div>`;
+}
+function examClick(a,b){
+  const e=state.exam;
+  switch(a){
+    case 'kind':state.kind=+b;return render('stay');
+    case 'startExam':return startExam();
+    case 'eGo':
+      if(!e||+b<0||+b>=e.kind)return;
+      e.i=+b;return render();
+    case 'ePick':
+      if(!e||!LETTERS.includes(b))return;
+      e.answers[e.i]=b;return render('stay');
+    case 'eClear':e.answers[e.i]=null;return render('stay');
+    case 'eFlag':e.flags[e.i]=!e.flags[e.i];return render('stay');
+    case 'eAsk':return ask('Nộp bài ngay?',`Bạn còn <b>${e.answers.filter(x=>!x).length} câu trống</b> và ${e.flags.filter(Boolean).length} câu đánh dấu. Sau khi nộp, bạn chỉ có thể xem và luyện lại.`,'eSubmit','Nộp bài');
+    case 'eSubmit':return submitExam(false);
+    case 'report':return openReport(b);
+    case 'reportAt':{
+      const ev=getEvent(+b);return openReport(ev.examId,ev.index);
+    }
+    case 'reviewGo':{
+      const test=state.history.find(r=>r.id===state.report);
+      const info=scoreExam(getItems(test.kind),test.answers,test.penalty,test.kind);
+      if(!reviewList(test,info).includes(+b))state.reviewFilter='all';
+      state.reviewIndex=+b;return render('correction');
+    }
+    case 'finishReview':
+      markDone('review');filters.reason='active';filters.group='all';openPage('queue');return;
+    case 'useGrade':{
+      const test=state.history.find(r=>r.id===state.report);
+      state.manual=String(scoreExam(getItems(test.kind),test.answers,test.penalty,test.kind).score).replace('.',',');
+      return openPage('score');
+    }
+    case 'sample':state.manual=b;$('manual').value=b;refreshScore();save();return;
+  }
+}
+// Chỉ suy đoán nguyên nhân khi lựa chọn tương ứng với một phép tính sai cụ thể.
+function examCoaching(kind,q,pick){
+  if(!pick||pick===q.key)return '';
+  const errors=kind===22?{
+    1:{B:'đổi thứ tự khi trừ hai dòng. Hãy lấy dòng cuối trừ dòng giữa.',E:'dừng khử ở m − 1. Cột thứ hai của dòng cuối vẫn còn 1.'},
+    2:{C:'giữ vế phải của dòng 2. Dòng 3 phụ thuộc vào hiệu của hai dòng đầu.',D:'coi det A = 0 là đủ để có vô số nghiệm. Vẫn cần so sánh hai hạng.'},
+    3:{D:'mới tính phần 3z. Hãy cộng cả x và trừ 2y.'},
+    4:{A:'nhân 2 một lần. Ma trận cấp 3 có cả ba hàng cùng nhân 2.',B:'làm mất dấu của det M. Nghịch đảo một số âm vẫn âm.',C:'dùng det M thay cho 1 / det M.'},
+    5:{A:'đếm số vectơ thay vì số hướng độc lập.',B:'bỏ luôn vectơ thứ ba. Nó không cùng phương với vectơ đầu.'},
+    6:{B:'tìm đúng giá trị gây phụ thuộc nhưng đề hỏi khi nào tạo cơ sở.'},
+    7:{A:'dừng ở tọa độ chuẩn. Cần phân tích x thêm một lần theo F.',C:'giữ hệ số của E dù trục đã thay đổi.'},
+    8:{A:'ghép e₁ và e₂ theo hệ chuẩn. Hãy tìm hệ số theo f₁ và f₂.',D:'đảo dấu ở cột 2. Thử dựng lại e₂ bằng hai hệ số đó.'},
+    9:{A:'dùng tích chuẩn. Kiểm tra hệ số của tọa độ đầu và cuối.',C:'tính đúng bình phương độ dài nhưng chưa lấy căn.'},
+    10:{A:'dùng độ dài chuẩn cho cả u, v. Hãy tính lại theo trọng số đề cho.',D:'chỉ chia cho độ dài của u. Mẫu còn có độ dài của v.'},
+    11:{C:'tìm số chiều của F. Đề hỏi phần bù nên còn một phép trừ.'},
+    12:{A:'bỏ trọng số khi lập cả hai phương trình.',B:'chuyển vế sai dấu ở phương trình m + 3n = 0.'},
+    13:{B:'đổi sai dấu ở cột cuối của hàng 2. Số hạng cuối là −1 · 3.',C:'nhân hai số âm ở hàng đầu thành một số âm.'},
+    14:{A:'đếm ba hàng là ba hướng. Kiểm tra hàng 3 trừ hàng 1.',B:'đảo thứ tự Ker và Im. Hãy tính hạng trước rồi viết nhân trước ảnh.'},
+    15:{A:'dùng 3 và 1 làm hệ số của a, b ngay. Đây là tọa độ chuẩn, phải giải tìm hai hệ số.'},
+    16:{A:'ghép các ảnh ở hệ chuẩn. Đầu ra cũng yêu cầu ghi theo E.'},
+    17:{C:'quên nhân m với phần tử 2 ở góc dưới trái.'},
+    18:{A:'đọc ngay đường chéo như với ma trận tam giác. Hai ô ngoài đường chéo đều khác 0.'},
+    19:{A:'chỉ thử đẳng thức Av = 5v. Vectơ riêng bắt buộc phải khác 0.',B:'tìm đúng một hướng riêng, nhưng nó ứng với trị riêng −1.'},
+    20:{A:'nâng từng ô lên lũy thừa 3. Phép nhân ma trận dùng hàng nhân cột.',B:'dừng ở A². Hãy nhân thêm một lần với A.',D:'chép cột thành hàng. Kiểm tra lại ô hàng 1, cột 2.'},
+    21:{C:'tính tới lũy thừa 3 và dùng lại hệ số của A cho A⁻¹.',D:'đổi dấu thay vì lấy nghịch đảo.',E:'nhân 5 với 4. Mỗi lần áp dụng A, hệ số được nhân thêm 5.'},
+    22:{B:'coi mọi ma trận tam giác là chéo hóa được. Cần hai hướng riêng độc lập ứng với trị riêng lặp.',C:'loại m = 0 quá sớm. Chính khi hệ số của y triệt tiêu thì y được tự do.',E:'cho rằng trị riêng lặp luôn cản trở chéo hóa. Hãy đếm số ẩn tự do.'}
+  }:{
+    1:{A:'lấy 24 − 6. Tích chéo phụ chứa −3 nên phải viết 24 − (−6).'},
+    2:{D:'chỉ kiểm tra vế trái. Vế phải cũng phải cùng tỉ lệ.'},
+    4:{B:'giữ nguyên tọa độ chuẩn của x. Hãy tìm hệ số theo E.'},
+    5:{A:'bỏ hệ số 4 ở cặp tọa độ thứ hai.'},
+    6:{A:'làm mất dấu âm ở tích chứa −2.'},
+    8:{A:'đảo vị trí số chiều nhân và ảnh.',B:'lấy số hàng trừ hạng. Hãy dùng số cột.'},
+    9:{B:'làm mất dấu âm của phần tử đầu trên đường chéo.'},
+    10:{D:'đổi dấu số âm khi đảo phân số. Nghịch đảo của −4 vẫn âm.'}
+  };
+  const diagnosis=errors[q.id]?.[pick];
+  return diagnosis?`<p class="why">Có thể bạn đã ${diagnosis}</p>`:'';
+}
+
+;
+'use strict';
+const $ = id=>document.getElementById(id);
+const STORAGE_KEY='mt1007.study.v1';
+const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
+function fresh() {
+  return {
+    v:1,settings:{date:INITIAL_DATE,minutes:360,goal:6,cap:true},spent:0,started:false,folded:false,
+    page:'diag',stage:'diag',skill:2,mode:'example',resume:null,done:[],skips:[],
+    diag:{i:0,pick:null,results:[]},mini:null,drills:{},events:[],exam:null,history:[],
+    report:null,reviewIndex:0,returnTo:null,kind:0,penalty:0.25,manual:'6',reviewFilter:'all'
+  };
+}
+let storageOK=true;
+function restore() {
+  try {
+    const data=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (data?.v===1 && Array.isArray(data.events)&&Array.isArray(data.history)&&data.settings) return data;
+  } catch { storageOK=false; }
+  return fresh();
+}
+let state=restore(), lastActive=Date.now(), lastSaved=Date.now(), idleSince=Date.now();
+let filters={group:'all',reason:'active',query:'',library:'all'};
+let noticeTimer;
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+    lastSaved=Date.now();storageOK=true;
+  } catch { storageOK=false; }
+  $('storage').textContent=storageOK?'':'Trình duyệt không lưu được tiến độ. Bạn vẫn có thể học trong thẻ này. Tải lại hoặc đóng thẻ có thể làm mất bài.';
+}
+function notifyUser(message) {
+  $('notice').textContent=message;
+  clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(()=>{$('notice').textContent='';},3800);
+}
+const icon=name=>`<i class="ico i-${name}" aria-hidden="true"><i></i></i>`;
+const btn=(action,label,cls='secondary',attr='')=>`<button type="button" class="${cls}" data-do="${action}" ${attr}>${label}</button>`;
+const nextBtn=(action,label,attr='')=>btn(action,`${label} ${icon('next')}`,'primary',attr);
+const chip=(label,cls='')=>`<span class="chip ${cls}">${label}</span>`;
+const smallLink=(action,label)=>btn(action,label,'link');
+const statusText={right:'Đúng',wrong:'Sai',blank:'Bỏ trống',skip:'Bỏ qua',hint:'Dùng gợi ý',guess:'Đoán',flag:'Đánh dấu'};
+const statusChip=status=>chip(statusText[status],status);
+const steps=list=>`<ol class="steps">${list.map(line=>`<li>${line}</li>`).join('')}</ol>`;
+const panel=(body,cls='')=>`<section class="card ${cls}">${body}</section>`;
+const selected=(val,want)=>String(val)===String(want)?'selected':'';
+const checked=b=>b?'checked':'';
+const pressed=b=>`aria-pressed="${!!b}"`;
+const disabled=b=>b?'disabled':'';
+const labelDate=iso=>`${iso.slice(11,16)} · ${iso.slice(8,10)}/${iso.slice(5,7)}/${iso.slice(0,4)}`;
+const pastExam=()=>dateVN(state.settings.date)<=Date.now();
+const minutes=()=>effectiveMinutes(state.settings,Date.now(),state.spent);
+const plan=()=>makePlan(minutes());
+const inStudy=()=>['diag','summary','lesson'].includes(state.page);
+const questionLabel=(i,total)=>`<span class="count">Câu ${i} <span>/ ${total}</span></span>`;
+function hero(title,description,time=null,actions='') {
+  return `<div class="hero"><div><div class="title-line"><h1>${title}</h1>${time?chip(icon('time')+time+' phút','duration'):''}</div><p>${description}</p></div>${actions}</div>`;
+}
+function actionFocus(id,block='nearest') {
+  const el=$(id);
+  if(!el)return;
+  el.scrollIntoView({block,behavior:'instant'});
+  el.focus({preventScroll:true});
+}
+function flashError(id,message) {
+  const el=$(id);
+  if(!el)return;
+  el.textContent=message;
+  el.scrollIntoView({block:'nearest'});
+}
+function modal(title,content,actions) {
+  const d=$('dialog');
+  d.innerHTML=`<div class="modal-head"><h2 id="dialog-title">${title}</h2>${btn('close','×','bare close','aria-label="Đóng"')}</div><div class="modal-body">${content}</div><div class="modal-actions">${actions}</div>`;
+  if(!d.open)d.showModal();
+}
+function closeModal(){
+  if(state.breakUntil) {
+    state.breakUntil=0;lastActive=idleSince=Date.now();save();
+  }
+  if($('dialog').open)$('dialog').close();
+}
+function breakDialog(duration=0){
+  if(duration)state.breakUntil=Date.now()+duration*60000;
+  if(!state.breakUntil){
+    modal('Nghỉ giữa chặng','<p>Thời gian nghỉ được tính riêng. Bạn có thể quay lại bất cứ lúc nào.</p>',
+      btn('break:5','Nghỉ 5 phút')+btn('break:10','Nghỉ 10 phút','primary'));
+  }else{
+    modal('Nghỉ giữa chặng','<div class="pause-clock" id="pause-clock">'+clock((state.breakUntil-Date.now())/1000)+'</div><p id="pause-message">Đồng hồ học đã tạm dừng. Bạn có thể thư giãn một chút.</p>',
+      btn('close','Tiếp tục học','primary'));
+    save();
+  }
+}
+function ask(title,content,action,yes,danger=false){
+  modal(title,`<p>${content}</p>`,btn('close','Quay lại')+btn(action,yes,danger?'primary danger':'primary'));
+}
+function eventStatus(ev) {
+  if(ev.skipped) return ev.source==='exam'?'blank':'skip';
+  if(!ev.correct) return 'wrong';
+  if(ev.guess) return 'guess';
+  if(ev.hints) return 'hint';
+  if(ev.flag) return 'flag';
+  return 'right';
+}
+const needsHelp=ev=>eventStatus(ev)!=='right';
+function record(ev) {
+  ev.seq=state.events.length+1;
+  state.events.push(ev);
+  return ev.seq;
+}
+const getEvent=seq=>state.events[seq-1];
+const streak=id=>cleanStreak(state.events.filter(e=>e.id===id&&(e.source==='practice'||needsHelp(e))));
+const mastered=id=>streak(id)===2;
+const helpEvents=()=>state.events.filter(needsHelp);
+const openIssues=()=>helpEvents().filter(e=>!mastered(e.id));
+function dueSkill(exclude) {
+  const due=[...new Set(openIssues().map(e=>e.id))].map(id=>state.events.findLast(e=>e.id===id))
+    .filter(e=>e.id!==exclude&&state.events.length-e.seq>=2).sort((a,b)=>a.seq-b.seq);
+  return due[0]?.id;
+}
+function remaining() {
+  const scheduled=minutes()*60-state.spent;
+  const wall=(dateVN(state.settings.date)-Date.now())/1000;
+  return Math.max(0,Math.ceil(Math.min(scheduled,wall>0?wall:Infinity)/60));
+}
+function remember(){
+  if(inStudy())state.resume={page:state.page,skill:state.skill,mode:state.mode,stage:state.stage};
+}
+function resume(){
+  if(state.resume)Object.assign(state,state.resume);
+  else {state.page='diag';state.stage='diag';}
+  render();
+}
+function markDone(key,skip=false){
+  state.done=state.done.filter(k=>k!==key);
+  state.skips=state.skips.filter(k=>k!==key);
+  (skip?state.skips:state.done).push(key);
+}
+const LINKS=[['learn','book','Học tập'],['quick','search','Tra nhanh'],['queue','mark','Câu cần ôn'],['setup','paper','Thi thử'],['score','calc','Tính điểm']];
+function brand() {
+  return `<span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-text"><b>MT1007</b><small>Ôn trong một ngày</small></span>`;
+}
+function topbar(){
+  const active=inStudy()?'learn':state.page==='report'?'setup':state.page;
+  const count=openIssues().length;
+  const links=LINKS.map(([key,image,title])=>btn('nav:'+key,`${icon(image)}<span>${title}</span>${key==='queue'&&count?`<sup>${count}</sup>`:''}`,'nav-link'+(active===key?' active':''),active===key?'aria-current="page"':'')).join('');
+  const stats=`<div class="study-clock">${icon('time')}<div><b id="budget">${pastExam()?'Tự luyện · ': 'Còn '}${remaining()} phút học</b><small id="exam-date">${pastExam()?'Mốc':'Thi'} ${labelDate(state.settings.date)}</small></div></div>`;
+  return `<header class="topbar"><div class="top-inner">${btn('nav:learn',brand(),'brand','aria-label="MT1007 · Ôn trong một ngày"')}<nav aria-label="Chức năng chính">${links}</nav><div class="head-right">${stats}${btn('settings',icon('gear'),'icon-btn','aria-label="Cài đặt lộ trình" title="Cài đặt lộ trình"')}</div></div></header>`;
+}
+function sidebar(){
+  const rows=plan(),done=rows.filter(row=>state.done.includes(row.key)).length;
+  const section=state.page==='setup'?'exam':state.page==='report'?'review':inStudy()?state.stage:'';
+  const body=rows.map((row,i)=>{
+    const active=row.key===section;
+    const finished=state.done.includes(row.key);
+    const skipped=state.skips.includes(row.key);
+    const status=finished?'Đã xong':skipped?'Đã bỏ qua':'';
+    const index=finished?'✓':skipped?'↷':i+1;
+    return `<li class="${active?'current':''} ${finished?'finished':''}">${btn('stage:'+row.key,
+      `<span class="node">${index}</span><span class="stage-name">${row.title}${status?`<small>${status}</small>`:''}</span><small>${row.minutes} phút</small>`,'stage',active?'aria-current="step"':'')}</li>`;
+  }).join('');
+  const planCard=`<section class="card agenda ${state.folded?'folded':''}">
+    ${btn('fold',`<span>Lộ trình hôm nay</span>${icon(state.folded?'down':'up')}`,'fold',`aria-expanded="${!state.folded}" aria-controls="plan-body"`)}
+    <div id="plan-body" ${state.folded?'hidden':''}>
+      <div class="agenda-info"><span>${done}/${rows.length} chặng</span><span>${minutes()} phút</span></div>
+      <div class="track"><span style="width:${100*done/rows.length}%"></span></div>
+      <ol class="timeline">${body}</ol>
+      ${btn('break',icon('coffee')+' Nghỉ 5–10 phút giữa các chặng '+icon('next'),'rest')}
+    </div></section>`;
+  const target=state.settings.goal;
+  const goal=btn('settings',`<span class="goal-icon">${icon('target')}</span><span class="goal-text"><small>Mục tiêu cuối kỳ</small><strong>${decimal(target)} điểm <span>· Tổng kết ${decimal(finalGrade(target,state.settings.cap))}</span></strong></span>${icon('edit')}`,'goal','aria-label="Điều chỉnh mục tiêu điểm"');
+  return `<aside class="sidebar" aria-label="Tiến độ học">${planCard}${goal}</aside>`;
+}
+function settingsDialog(){
+  const c=state.settings;
+  modal('Cài đặt lộ trình',`<div class="field"><label for="when">Ngày và giờ thi tại Việt Nam</label><input id="when" type="datetime-local" value="${html(c.date)}" required><small>Giờ Việt Nam (UTC+7). Sau mốc thi, bạn vẫn học được ở chế độ tự luyện.</small></div>
+  <div class="field"><label for="minutes">Thời gian học thực (phút)</label><div class="chips">${[360,180,90].map(n=>btn('preset:'+n,n+' phút','secondary',pressed(c.minutes===n))).join('')}</div><input id="minutes" value="${c.minutes}" type="number" min="1" max="1440" step="1"><small>Thời gian nghỉ tính riêng. Lộ trình tự rút gọn ở mốc 3 giờ và 90 phút. Dưới 34 phút, ưu tiên ôn trọng tâm.</small></div>
+  <fieldset><legend>Mục tiêu cuối kỳ</legend><div class="choices">${[6,8].map(t=>`<label class="radio"><input type="radio" name="goal" value="${t}" ${checked(c.goal===t)}> ${decimal(t)} điểm <small>TK ${decimal(finalGrade(t,c.cap))}</small></label>`).join('')}</div></fieldset>
+  <p class="hint-text">Đã học ${Math.floor(state.spent/60)} phút. Đồng hồ tính lúc học và làm bài. Bạn có thể chọn chặng bất kỳ hoặc học lại.</p>
+  <div id="settings-error" class="error" role="alert"></div>${btn('reset','Xóa toàn bộ tiến độ','link danger-text')}`,
+   btn('close','Hủy')+btn('saveSettings','Lưu thay đổi','primary'));
+}
+function saveSettings(){
+  const when=$('when').value, length=Number($('minutes').value);
+  if(!Number.isFinite(dateVN(when))||!$('when').validity.valid) return flashError('settings-error','Hãy nhập đủ ngày và giờ thi.');
+  if(!Number.isInteger(length)||length<1||length>1440) return flashError('settings-error','Nhập số phút nguyên từ 1 đến 1.440.');
+  const target=Number(document.querySelector('input[name="goal"]:checked').value);
+  Object.assign(state.settings,{date:when,minutes:length,goal:target});
+  state.kind=0;
+  if(state.page==='lesson')state.stage=minutes()<=180?'weak':String(groupOf(state.skill));
+  closeModal();render('stay');notifyUser('Đã lưu lộ trình trên trình duyệt này.');
+}
+function openPage(page) {
+  if(page==='learn')return resume();
+  if(inStudy())remember();
+  state.page=page;
+  if(page==='setup')state.kind=0;
+  render();
+}
+function openStage(key) {
+  if(key==='diag'){
+    state.stage='diag';state.page=state.diag.i>=5?'summary':'diag';render();
+  }else if(key==='exam')openPage('setup');
+  else if(key==='review'){
+    if(state.history.length)openReport(state.history.at(-1).id);
+    else openPage('queue');
+  }else{
+    const id=key==='weak'?weakest():chapterStart(+key);
+    openSkill(id);
+  }
+}
+function skipStage() {
+  const key=state.page==='setup'?'exam':state.stage;
+  if(!state.done.includes(key))markDone(key,true);
+  const rows=plan();
+  const next=rows[rows.findIndex(r=>r.key===key)+1];
+  if(next)openStage(next.key);
+  else openPage('queue');
+}
+function render(where='top') {
+  if(state.exam && Date.now()>=state.exam.end)return submitExam(true);
+  if(state.exam) {
+    $('app').innerHTML=testScreen();
+  }else{
+    remember();
+    const pages={diag:diagnosis,summary:summaryView,lesson:lessonView,quick:libraryView,queue:queueView,setup:setupView,report:reportView,score:scoreView};
+    const home=state.events.length||state.started&&!inStudy()?`<div class="backline">${inStudy()?btn('continue','Tiếp tục học '+icon('down'),'link'):btn('nav:learn',icon('back')+' Tiếp tục học','link')}</div>`:'';
+    const content=(pages[state.page]||diagnosis)();
+    $('app').innerHTML=topbar()+`<main id="main" tabindex="-1" class="container">${home}${content}</main>`;
+  }
+  document.title=state.exam?'Đang thi · MT1007': 'MT1007 · Ôn trong một ngày';
+  save();
+  if(where==='top'){window.scrollTo(0,0);}
+  else if(where!=='stay')actionFocus(where);
+}
+function generalClick(a,b,el) {
+  switch(a) {
+    case 'nav': return openPage(b);
+    case 'continue': {
+      if(state.page==='summary')return openSkill(weakest());
+      if(state.page==='diag'&&state.diag.results[state.diag.i])return diagNext();
+      if(state.page==='lesson'&&state.mode==='example'){state.mode='practice';return render('drill-area');}
+      if(state.page==='lesson'&&state.drills[state.skill]?.seq)return advance();
+      const next=document.querySelector('#response, .answer-grid .chosen, .answer-grid button');
+      if(next){next.scrollIntoView({block:'center'});next.focus({preventScroll:true});}
+      return;
+    }
+    case 'settings': return settingsDialog();
+    case 'break':return breakDialog(Number(b)||0);
+    case 'fold': state.folded=!state.folded;return render('stay');
+    case 'stage': return openStage(b);
+    case 'skipStage':return skipStage();
+    case 'close':return closeModal();
+    case 'preset':
+      $('minutes').value=b;
+      for(const button of $('dialog').querySelectorAll('[data-do^="preset:"]'))button.setAttribute('aria-pressed',String(button===el));
+      return;
+    case 'saveSettings':return saveSettings();
+    case 'reset': return ask('Xóa toàn bộ tiến độ?','Tất cả câu cần ôn, bài đang học, cài đặt và lịch sử thi trên trình duyệt này sẽ bị xóa. Không thể hoàn tác.','confirmReset','Xóa tiến độ',true);
+    case 'confirmReset':
+      state=fresh();filters={group:'all',reason:'active',query:'',library:'all'};
+      closeModal();render();notifyUser('Đã xóa tiến độ.');return;
+    case 'insert':{
+      const field=$(b);
+      const ch=el.dataset.char;
+      field.setRangeText(ch,field.selectionStart,field.selectionEnd,'end');
+      field.focus();field.dispatchEvent(new Event('input',{bubbles:true}));return;
+    }
+    default:
+      if(studyActions.includes(a))studyClick(a,b,el);
+      else examClick(a,b,el);
+  }
+}
+function captureTime() {
+  const now=Date.now(),delta=Math.min(4,Math.max(0,(now-lastActive)/1000));
+  if(!document.hidden && !state.exam && state.started && (inStudy()||state.page==='report'||state.page==='quick'||state.page==='queue') && !$('dialog').open && now-idleSince<300000)
+    state.spent+=delta;
+  lastActive=now;
+}
+function tick() {
+  if(state.exam) {
+    if(Date.now()>=state.exam.end)return submitExam(true);
+    updateExamClock();return;
+  }
+  captureTime();
+  if(state.breakUntil&&$('pause-clock')){
+    $('pause-clock').textContent=clock((state.breakUntil-Date.now())/1000);
+    if(Date.now()>=state.breakUntil)$('pause-message').textContent='Đã hết giờ nghỉ. Khi bạn sẵn sàng, hãy tiếp tục học.';
+  }
+  if($('budget'))$('budget').textContent=(pastExam()?'Tự luyện · ':'Còn ')+remaining()+' phút học';
+  if(Date.now()-lastSaved>=10000&&state.started)save();
+}
+$('dialog').addEventListener('cancel',e=>{e.preventDefault();closeModal();});
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button[data-do]');
+  if(!el||el.disabled)return;
+  const [a,b]=el.dataset.do.split(':');
+  idleSince=Date.now();
+  if(state.exam&&Date.now()>=state.exam.end)return submitExam(true);
+  if(state.exam&&!['ePick','eGo','eFlag','eClear','eAsk','eSubmit','close'].includes(a))return;
+  if(['pick','diagCheck','dontKnow','skill','example','practice','nextDiag','startExam','showHint','drillCheck','moreDrill'].includes(a)||a==='stage'&&b!=='exam')state.started=true;
+  generalClick(a,b,el);
+});
+document.addEventListener('input',e=>{
+  const field=e.target;
+  idleSince=Date.now();
+  switch(field.id) {
+    case 'search':filters.query=field.value;return refreshLibrary();
+    case 'response':if(!state.drills[state.skill].seq)state.drills[state.skill].value=field.value;break;
+    case 'mini-input':if(!state.mini.seq)state.mini.value=field.value;break;
+    case 'manual':state.manual=field.value;refreshScore();break;
+    case 'minutes':
+      for(const option of $('dialog').querySelectorAll('[data-do^="preset:"]'))option.setAttribute('aria-pressed',String(option.dataset.do==='preset:'+field.value));
+      return;
+    default:return;
+  }
+  save();
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.id==='qgroup'){filters.group=el.value;return refreshQueue();}
+  if(el.id==='reason'){filters.reason=el.value;return refreshQueue();}
+  if(el.id==='lgroup'){filters.library=el.value;return refreshLibrary();}
+  if(el.id==='rule-cap'){state.settings.cap=el.checked;refreshScore();}
+  if(el.name==='penalty')state.penalty=Number(el.value);
+  if(el.id==='report-filter'){setReviewFilter(el.value);return;}
+  if(el.dataset.guess){
+    const ev=getEvent(Number(el.dataset.guess));
+    if(ev?.correct){ev.guess=el.checked;render('stay');}
+    return;
+  }
+  save();
+});
+document.addEventListener('keydown',e=>{
+  idleSince=Date.now();
+  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||$('dialog').open)return;
+  const key=e.key.toUpperCase();
+  const trigger=(action)=>{
+    const el=document.querySelector(`[data-do="${action}"]`);
+    if(el&&!el.disabled){e.preventDefault();el.click();}
+  };
+  if(e.target.matches('input,select,textarea')){
+    if(e.key==='Enter'&&e.target.id==='response')trigger('drillCheck');
+    if(e.key==='Enter'&&e.target.id==='mini-input')trigger('miniCheck');
+    return;
+  }
+  if(state.exam) {
+    if(/^[A-E]$/.test(key))trigger('ePick:'+key);
+    if(key==='ARROWRIGHT')trigger('eGo:'+(state.exam.i+1));
+    if(key==='ARROWLEFT')trigger('eGo:'+(state.exam.i-1));
+  }else if(state.page==='diag'){
+    if(/^[A-D]$/.test(key))trigger('pick:'+LETTERS.indexOf(key));
+    if(key==='ENTER'&&!e.target.matches('button,summary'))trigger(state.diag.results[state.diag.i]?'nextDiag':'diagCheck');
+  }
+});
+document.addEventListener('visibilitychange',()=>{
+  lastActive=Date.now();if(!document.hidden){idleSince=Date.now();tick();}else save();
+});
+document.addEventListener('scroll',()=>{idleSince=Date.now();},{passive:true});
+window.addEventListener('pagehide',()=>{captureTime();save();});
+window.addEventListener('pageshow',()=>{if(state.exam)tick();});
+window.addEventListener('storage',event=>{
+  if(event.key!==STORAGE_KEY||!event.newValue)return;
+  try{
+    const newer=JSON.parse(event.newValue);
+    if(newer.v===1&&(newer.exam||state.exam||newer.history.length>state.history.length)) {
+      closeModal();state=newer;render('stay');
+    }
+  }catch{/* Tiếp tục với phiên đang mở. */}
+});
+render();
+if(state.breakUntil&&!state.exam)breakDialog();
+setInterval(tick,500);
+
+</script>
+</body>
+</html>
