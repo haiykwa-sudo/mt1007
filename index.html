@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#244dd6">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wmzVYweDp/jMiWnYgtScbVeORGEQ0YaDHfZo3xTsT0Y='; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pygtpzDM1K9tFc2U2Oqtz+fGcke69Cvu0vYbpxytwWc='; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>MT1007 · Ôn trong một ngày</title>
   <style>
 /* MT1007 — trang vở sáng, không phụ thuộc phông hay tài nguyên mạng */
@@ -601,6 +601,78 @@ td,th:not(:first-child){text-align:right}
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important}
 }
+
+/* Phím bấm fx-580VN X */
+.fx-card{border:1px solid #cfdcfa;background:#f8faff;margin:20px 0;border-radius:14px}
+.fx-card summary{padding:15px 18px;display:flex;align-items:center;gap:10px}
+.fx-card summary>.i-calc{font-size:21px}
+.fx-card summary small{font-size:12px;color:var(--muted);font-weight:500;margin-left:10px}
+.fx-card[open] summary{border-bottom:1px solid #dae4fa}
+.fx-body{padding:19px 18px 15px}
+.fx-body h3{font-size:17px;color:#203469}
+.fx-memory{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:8px}
+.fx-memory .link{font-size:14px;font-weight:650;min-height:36px}
+.fx-memory small{color:var(--muted);font-size:13px;flex:1 1 200px}
+.fx-reveal{font-size:14px;margin-block:8px}
+.fx-controls{display:flex;gap:13px;align-items:center;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.fx-controls .secondary,.fx-controls .primary,.fx-controls .link{min-height:36px;padding:7px 12px;font-size:14px;border-radius:9px}
+.fx-controls .fx-mode{margin-right:auto}
+.fx-controls .link{padding-inline:2px}
+.fx-counter{font-size:13px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.fx-steps{list-style:none;padding:0;margin:10px 0 0}
+.fx-steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:11px;align-items:start;padding:13px 0;color:#2f4263;font-size:15px;border-bottom:1px solid #e0e7f5}
+.fx-steps li:last-child{border-bottom:0}
+.fx-number{width:25px;height:25px;display:grid;place-items:center;font-size:13px;background:#e0eaff;color:#264fc1;font-weight:650;border-radius:7px}
+.fx-keys{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px}
+.fx-keys kbd{background:#fff;color:#182c4b;border:1px solid #c1cde1;box-shadow:0 2px 0 #c6d1e2;margin:0 0 2px;border-radius:7px;min-width:31px;padding:5px 8px;text-align:center;line-height:1.35;font-size:15px;font-weight:600}
+.fx-keys .neg{color:#812f4b;border-color:#e3aabd;background:#fff4f7}
+.fx-keys .ac{color:#fff;background:#b34441;box-shadow:0 2px 0 #863531;border-color:#b34441}
+.fx-keys .shift{background:#fff2cb;color:#774509;border-color:#e2c477}
+.fx-keys .eq{background:#2b53c7;color:#fff;border-color:#2b53c7;box-shadow:0 2px 0 #163786}
+.fx-display{background:#e4f4ed;border-radius:9px;padding:10px 13px;margin-top:11px;color:#175342;font-weight:650;line-height:1.48}
+.fx-display small{font-size:12px;color:#256e5b;text-transform:uppercase;letter-spacing:.04em;margin-right:9px;font-weight:600}
+.fx-tip{line-height:1.56;color:#314f81;font-size:15px;margin-top:10px}
+.fx-note{display:block;margin-top:12px;color:var(--muted);font-size:13px}
+.fx-picker{display:flex;flex-direction:column;gap:8px}
+.fx-picker label{font-weight:600}
+.fx-picker select{width:100%;font-weight:550;color:#22428f;text-overflow:ellipsis}
+.fx-problem{margin-top:20px}
+.fx-problem p{margin-top:8px}
+.fx-shortcuts,.fx-tips{padding:20px}
+.fx-shortcuts p{margin-bottom:9px}
+.fx-jump{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;gap:5px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.fx-jump:last-child{border-bottom:0;padding-bottom:2px}
+.fx-jump[aria-pressed=true],.fx-jump:hover{color:var(--blue)}
+.fx-jump .fx-keys{margin-top:0;justify-content:end;flex-shrink:0;gap:4px}
+.fx-jump kbd{min-width:20px;padding:4px;font-size:12px}
+.fx-tips p{font-size:14px;margin:10px 0}
+.fx-tips a,.fx-tips small{font-size:13px;display:block}
+.machine-help{font-size:14px;text-align:left;line-height:1.5}
+.review-card .fx-card+h3{margin-top:16px}
+@media(min-width:981px) and (max-width:1150px){
+  .nav-link{font-size:14px;gap:6px}
+  nav{gap:10px}
+  .nav-link .ico{font-size:15px}
+  .top-inner{gap:9px}
+}
+@media(min-width:981px) and (max-width:1010px){.nav-link .ico{display:none}}
+@media(max-width:680px){
+  .fx-card summary{padding:13px 12px}
+  .fx-card summary small{display:block;margin-left:0}
+  .fx-body{padding:14px 12px}
+  .fx-steps li{gap:7px;grid-template-columns:23px minmax(0,1fr);font-size:14px}
+  .fx-number{width:22px;height:22px}
+  .fx-controls{gap:7px}
+  .fx-controls .secondary,.fx-controls .primary,.fx-controls .link{min-height:38px;padding:7px 9px;font-size:13px}
+  .fx-keys{gap:5px}
+  .fx-keys kbd{font-size:14px;padding:5px 7px;min-width:27px}
+  .fx-jump kbd{min-width:19px;padding:4px;font-size:12px}
+  .fx-display small{display:block}
+  .fx-tip{font-size:14px}
+  .nav-link{font-size:11.5px;gap:6px;padding-inline:1px}
+  .fx-main{padding:16px 14px}
+}
+@media(max-width:365px){.nav-link{font-size:10px}nav{gap:2px}.fx-controls{gap:4px}.fx-controls .secondary,.fx-controls .primary,.fx-controls .link{font-size:12px;padding:6px}.fx-jump .fx-keys{gap:2px}}
 
 </style>
 </head>
@@ -1322,25 +1394,516 @@ function eigenExercises(id,hard,n,gen,result) {
 
 ;
 'use strict';
+// Mỗi dòng chỉ dẫn gồm thao tác, các phím thực sự cần nhấn và kết quả đối chiếu.
+// Trong chuỗi phím nội bộ, ~ là phím nhập số âm. Dấu - là phép trừ.
+const fxLine=(label,keys='',display='')=>({label,keys,display:String(display)});
+const fxGuide=(name,steps,tip='',type='Giải bằng máy')=>({name,steps:steps.flat(),tip,type});
+const FX_COMBO='Kết hợp với suy luận';
+const FX_CHECK='Thử đáp án';
+const fxCells=values=>values.map(v=>String(v).replace(/^-/,'~')+'=').join(' ');
+
+const fxRow=values=>values.map(x=>minus(x)).join('   ');
+
+const fxDet='AC OPTN ▼ 2 OPTN 3 ) =';
+
+const fxMatPow='AC OPTN 3 x² =';
+const fxMatCube='AC OPTN 3 SHIFT x² =';
+const fxInv='AC OPTN 3 x⁻¹ =';
+const fxManual='https://www.casio.com/content/dam/casio/global/support/manuals/calculators/pdf/004-vi/f/fx-580VNX_VI.pdf';
+const fxNote=label=>fxLine(label);
+function fxCalc(label,expr,value){
+  return fxLine(label,'MENU 1 '+expr+' =',value);
+}
+function fxMatrix(rows,slot=1) {
+  const name='Mat'+'ABCD'[slot-1];
+  const menu=(slot===1?'MENU 4':'AC OPTN 1')+` ${slot} ${rows.length} ${rows[0].length}`;
+  return [
+    fxLine(`${slot===1?'Vào Matrix, chọn':'Chọn Define Matrix rồi chọn'} ${name} · ${rows.length} hàng, ${rows[0].length} cột.`,menu),
+    ...rows.map((row,i)=>fxLine(`${name}, hàng ${i+1} · ${fxRow(row)}`,fxCells(row)))
+  ];
+}
+function fxDeterminant(rows,value){
+  return [...fxMatrix(rows),fxLine('Chọn Determinant rồi chèn MatA.',fxDet,`Det(MatA) = ${minus(value)}`)];
+}
+function fxSystem(rows,values,names='xyz'){
+  const size=rows.length;
+  return [
+    fxLine(`Mở Equation/Func, chọn Simul Equation và ${size} ẩn. Quy ước ${[...names].slice(0,size).map((v,i)=>'xyzt'[i]+' ↔ '+v).join(', ')}.`,'MENU 9 1 '+size),
+    ...rows.map((row,i)=>fxLine(`Dòng ${i+1} · Hệ số theo thứ tự ${[...names].slice(0,size).join(', ')} rồi đến vế phải.`,fxCells(row))),
+    ...values.map((v,i)=>fxLine(`Đọc ${names[i]}.`,'=',`${'xyzt'[i]} = ${minus(v)}`))
+  ];
+}
+function fxPoly(values,roots) {
+  return [fxLine('Mở Equation/Func, chọn Polynomial rồi chọn bậc hai.','MENU 9 2 2'),
+    fxLine('Nhập lần lượt hệ số của λ², λ và hằng số.',fxCells(values)),
+    fxLine('Bấm = để xem nghiệm thứ nhất, bấm tiếp = để xem nghiệm còn lại. Lấy đúng thứ tự mà đề yêu cầu.','= =',roots.map(minus).join(' và '))];
+}
+function fxVector(a,b,operation,display){
+  return [
+    fxLine(`Vào Vector, chọn VctA và ${a.length} chiều.`,'MENU 5 1 '+a.length),
+    fxLine('Nhập lần lượt tọa độ của VctA.',fxCells(a)),
+    fxLine(`Định nghĩa VctB có ${b.length} chiều.`,'AC OPTN 1 2 '+b.length),
+    fxLine('Nhập lần lượt tọa độ của VctB.',fxCells(b)),
+    fxLine(operation==='dot'?'Chọn Dot Product giữa VctA và VctB.':'Nhân có hướng theo thứ tự VctA × VctB.','AC OPTN 3 '+(operation==='dot'?'OPTN ▼ 2':'×')+' OPTN 4 =',display)
+  ];
+}
+function fxProduct(a,b,display,label='Nhân MatA với MatB.',keys='AC OPTN 3 × OPTN 4 =') {
+  return [...fxMatrix(a),...fxMatrix(b,2),fxLine(label,keys,display)];
+}
+
+function fxKeys(keys) {
+  const buttons=keys.match(/MENU|SHIFT|OPTN|AC|x⁻¹|x²|[^\s]/gu)||[];
+  return buttons.map(key=>{
+    const symbol=key==='~'?'(−)':key==='-'?'−':key;
+    const color=key==='='?'eq':key==='SHIFT'?'shift':key==='AC'?'ac':key==='~'?'neg':'';
+    return '<kbd class="'+color+'">'+html(symbol)+'</kbd>';
+  }).join('');
+}
+const fxPair=(a,b)=>`(${minus(a)}, ${minus(b)})`;
+
+function fxExample(id){
+  const ex=fxGuide,c=fxCalc,g=fxLine,n=fxNote;
+  switch(id) {
+    case 1:return ex('Nhân, chuyển vị, cộng',[
+      fxProduct([[1,2,0],[3,-1,2]],[[2,1],[0,3],[1,2]],'Hai hàng (2, 7) và (8, 4)'),
+      g('Giữ nguyên dữ liệu. Trong Matrix, chọn MatA + Trn(MatB).','AC OPTN 3 + OPTN ▼ 3 OPTN 4 ) =','Hai hàng (3, 2, 1) và (4, 2, 4)')],
+      'Ghi cỡ hai ma trận trước khi nhập. Lỗi Dimension ERROR thường do hai kích thước giữa không khớp.');
+    case 2:return ex('Định thức cấp ba',[
+      fxDeterminant([[2,1,0],[4,3,1],[0,2,5]],6),
+      g('Kiểm tra trực tiếp det(2Aᵀ) trên cùng MatA. Đóng ngoặc Trn rồi đóng ngoặc Det.','AC OPTN ▼ 2 2 × OPTN ▼ 3 OPTN 3 ) ) =','48')],
+      'Nhanh hơn khi đã biết det A. Nhân kết quả đầu với 2³ vì A có ba hàng.');
+    case 3:return ex('Nghịch đảo',[
+      fxDeterminant([[2,1],[4,3]],2),
+      g('Định thức khác 0, gọi MatA rồi nhấn phím nghịch đảo riêng.',fxInv,'Hai hàng (3/2, −1/2) và (−2, 1)')],
+      'Nếu det A bằng 0, dừng lại. Phím lũy thừa tổng quát không dùng thay phím x⁻¹ trong Matrix.');
+    case 4:return ex('Khoanh hạng qua định thức con',[
+      fxDeterminant([[1,2,1],[2,4,2],[3,5,4]],0),
+      n('Định thức cấp ba bằng 0 nên hạng tối đa 2. Lấy hàng 1 và 3, cột 1 và 2 để thử một định thức con.'),
+      c('Tính định thức con cấp hai.','1×5-2×3','−1 ≠ 0')],
+      'Có định thức con cấp hai khác 0 nên hạng ít nhất 2. Hai cận khớp nhau. Không có phím tính hạng trực tiếp.',FX_COMBO);
+    case 5:return ex('Hệ hai ẩn có tham số',[
+      n('Khử tay để được (m − 2)y = b − 8. Khi m = 2, so sánh b với 8 trước. Máy dưới đây giải một trường hợp số, m = 3 và b = 10.'),
+      fxSystem([[1,1,4],[2,3,10]],[2,2])],
+      'Khi m = 2 và b = 8 thì vô số nghiệm. Khi m = 2 và b khác 8 thì vô nghiệm. Không suy ra hai trường hợp này chỉ từ det A = 0.',FX_COMBO);
+    case 6:return ex('Tìm giá trị làm mất độc lập',[
+      n('Định thức của hai cột là 6 − 3k. Tìm giá trị làm nó bằng 0.'),
+      c('Chia 6 cho hệ số của k.','6÷3',2),
+      c('Thử lại tại k vừa tìm.','6-3×2',0)],
+      'Đề hỏi độc lập nên loại k = 2. Nếu hỏi phụ thuộc thì giữ k = 2.',FX_COMBO);
+    case 7:return ex('Tổ hợp có ba tọa độ',[
+      n('Dùng hai phương trình đầu độc lập để tìm a và b. Hệ số không có mặt phải nhập 0.'),
+      fxSystem([[1,1,5],[0,1,1]],[4,1],'ab'),
+      c('Dùng phương trình còn lại để quyết định có thuộc tập sinh không.','4+2×1','6, đúng tọa độ thứ ba')],
+      'Nếu tọa độ cuối không khớp, không có tổ hợp nào thỏa mãn cả ba điều kiện.',FX_COMBO);
+    case 8:return ex('Tìm một cơ sở trong họ sinh',[
+      fxDeterminant([[1,0,1],[0,1,1],[2,3,5]],0),
+      c('Thử định thức con tạo bởi hai hàng đầu và hai cột đầu.','1×1-0×0','1 ≠ 0')],
+      'Hạng không vượt 2 và cũng không nhỏ hơn 2. Hai cột ban đầu u, v độc lập và là một cơ sở.',FX_COMBO);
+    case 9:return ex('Đọc tọa độ theo cơ sở',fxSystem([[2,1,7],[1,0,2]],[2,3],'ab'),
+      'Mỗi vectơ cơ sở là một cột hệ số. Cột bên phải là vectơ chuẩn. Máy hiển thị x, y tương ứng với a, b.');
+    case 10:return ex('Đổi cơ sở bằng F⁻¹E',[
+      fxProduct([[1,0],[0,2]],[[1,1],[2,0]],'P có hai hàng (1, 1) và (1, 0)','Lưu F trong MatA và E trong MatB. Tính MatA⁻¹ × MatB.','AC OPTN 3 x⁻¹ × OPTN 4 ='),
+      fxMatrix([[3],[2]],3),
+      g('Nhập tọa độ cũ theo cột vào MatC như trên, rồi tính F⁻¹E[x]E.','AC OPTN 3 x⁻¹ × OPTN 4 × OPTN 5 =','Cột (5, 3)')],
+      'Nếu chỉ cần đổi một vectơ, có thể dựng x chuẩn rồi giải Fc = x bằng MENU 9.');
+    case 11:return ex('Tích chuẩn và tích có trọng số',[
+      c('Cách ngắn cho hai tọa độ, tích chuẩn.','2×3+(~1)×4',2),
+      c('Đổi sang công thức có trọng số 3 và 2.','3×2×3+2×(~1)×4',10),
+      n('Nếu phải dùng lại hai vectơ nhiều lần, cách sau tính tích chuẩn bằng Vector.'),
+      fxVector([2,-1],[3,4],'dot',2)],'Dot Product dùng tích chuẩn. Khi đề cho trọng số, dùng Calculate như bước thứ hai.');
+    case 12:return ex('Khoảng cách và cos góc',[
+      c('Tính bình phương khoảng cách theo tích đã cho.','3×(1-0)x²+(1-2)x²',4),
+      c('Lấy căn bậc hai của kết quả.','√4',2),
+      c('Tính tử số của cos.','3×1×0+1×2',2),
+      c('Tính bình phương độ dài u.','3×1x²+1x²',4),
+      c('Tính bình phương độ dài v.','3×0x²+2x²',4),
+      c('Chia tử cho tích hai độ dài.','2÷(2×2)','1/2')],
+      'Góc có cos bằng 1/2 là 60°. Chỉ dùng Angle trực tiếp cho tích chuẩn, nhớ kiểm tra đơn vị góc.');
+    case 13:return ex('Tham số vuông góc',[
+      n('Đặt tích có trọng số bằng 0, được 12 − 3m = 0.'),
+      c('Tính m.','(2×6)÷3',4),
+      c('Thế lại, kiểm tra tích bằng 0.','2×6+3×(~1)×4',0)],'Trọng số 3 thuộc tọa độ thứ hai.',FX_COMBO);
+    case 14:return ex('Tìm hướng vuông góc với cả mặt phẳng',[
+      n('Hệ số của a, b theo thứ tự là 2, 0 ở dòng thứ nhất và 1, 2 ở dòng thứ hai. Chuyển 4 sang vế phải.'),
+      fxSystem([[2,0,-4],[1,2,0]],[-2,1],'ab'),
+      n('Cách khác cho tích chuẩn trong ℝ³. Nhập hai hướng và tính tích có hướng.'),
+      fxVector([1,2,0],[0,1,2],'cross','(4, −2, 1)')],
+      'Hai hướng sinh độc lập nên phần bù có chiều 3 − 2 = 1. Không dùng tích có hướng chuẩn nếu đề đổi trọng số.',FX_COMBO);
+    case 15:return ex('Tính ảnh khi biết hai ảnh cơ sở',[
+      fxSystem([[1,1,3],[0,2,4]],[1,2],'ab'),
+      c('Kết hợp tọa độ thứ nhất của hai ảnh.','1×2+2×4',10),
+      c('Kết hợp tọa độ thứ hai.','1×1+2×5',11)],
+      'Giữ cùng hai hệ số khi tính cả hai tọa độ của ảnh.');
+    case 16:return ex('Kiểm tra hạng ma trận chữ nhật',[
+      n('Hàng 3 bằng tổng hai hàng đầu, nên hạng không vượt quá 2. Không tính Det của ma trận 3 × 4.'),
+      c('Lấy định thức con tại hai hàng và hai cột đầu.','1×1-0×0','1, có hai hướng độc lập'),
+      c('Đếm 4 cột rồi trừ hạng.','4-2','2, số chiều nhân')],
+      'Số chiều ảnh là hạng 2. Nhập cặp (2, 2) theo thứ tự đề yêu cầu.',FX_COMBO);
+    case 17:return ex('Ma trận cùng cơ sở E ở hai phía',[
+      fxMatrix([[1,1],[0,1]]),fxMatrix([[1,1],[0,2]],2),
+      g('MatA lưu E, MatB lưu ma trận chuẩn. Tính E⁻¹AE.','AC OPTN 3 x⁻¹ × OPTN 4 × OPTN 3 =','Hai hàng (1, 0) và (0, 2)')],
+      'Nếu ma trận chứa sẵn các ảnh của vectơ cơ sở đầu vào theo hệ chuẩn, chỉ cần đổi cơ sở đầu ra.');
+    case 18:return ex('Tham số và hai nghiệm đặc trưng',[
+      c('Đặt det(A − 6I) = 0. Ở đây m đứng cạnh hệ số 1 nên m bằng tích hai ô mới trên đường chéo.','(2-6)×(4-6)',8),
+      n('Sau khi thay m, lập đa thức λ² − 6λ + 0.'),
+      fxPoly([1,-6,0],[0,6])],
+      'Không bỏ qua ô hệ số bằng 0. Dùng tổng và tích hai nghiệm để kiểm lại.',FX_COMBO);
+    case 19:return ex('Xác nhận vectơ riêng',[
+      n('Từ −2x + y = 0, chọn x = 1 và y = 2. Loại vectơ 0 ngay cả khi phép nhân đúng.'),
+      fxProduct([[1,1],[2,2]],[[1],[2]],'Cột (3, 6)')],
+      'So cả hai tọa độ với 3v. Nếu chỉ một tọa độ đúng, phải loại phương án.',FX_CHECK);
+    case 20:return ex('Kiểm chứng phép chéo hóa',[
+      n('Tìm hai vectơ riêng bằng tay rồi lưu theo cột. MatA là P, MatB là D.'),
+      fxMatrix([[1,1],[0,1]]),fxMatrix([[2,0],[0,4]],2),
+      g('Tính det P trước.',fxDet,'1 ≠ 0'),
+      g('Dựng lại PDP⁻¹.','AC OPTN 3 × OPTN 4 × OPTN 3 x⁻¹ =','Hai hàng (2, 2) và (0, 4)')],
+      'Máy kiểm tra phép nhân. Với trị riêng lặp, phải đếm đủ hướng độc lập trước khi kết luận.',FX_CHECK);
+    case 21:return ex('Tính A⁴ bằng hai lần bình phương',[
+      fxMatrix([[1,2],[0,3]]),
+      g('Tính bình phương lần đầu.',fxMatPow,'Hai hàng (1, 8) và (0, 9)'),
+      g('Gọi MatAns rồi bình phương A² để được A⁴.','AC OPTN ▼ 1 x² =','A⁴ có hai hàng (1, 80) và (0, 81)'),
+      g('Thử thêm nếu đề hỏi A³. Gọi lại MatA ban đầu rồi nhấn SHIFT và x².',fxMatCube,'A³ có hai hàng (1, 26) và (0, 27)')],
+      'MatA vẫn giữ ma trận gốc. MatAns giữ kết quả ma trận mới nhất. Khi m lớn, nên chéo hóa trước nếu đủ điều kiện.');
+    case 22:return ex('Lũy thừa và nghịch đảo của trị riêng',[
+      c('Đặt trị riêng âm trong ngoặc, bình phương hai lần.','((~3)x²)x²',81),
+      c('Với A khả nghịch, tính 1 chia trị riêng.','1÷(~3)','−1/3')],
+      'Chỉ nâng lũy thừa hệ số. Không cần nhập A khi đã biết Av = λv.');
+    default:throw Error('Không có ví dụ Casio tương ứng');
+  }
+}
+function fxDiagnosis(i){
+  switch(i){
+    case 0:return fxGuide('Định thức 2 × 2',[
+      fxDeterminant([[3,-2],[4,5]],23),
+      fxCalc('Cách nhanh hơn nếu chỉ tính một lần.','3×5-(~2)×4',23)],
+      'Dùng phím (−) cho số −2. Bạn trừ cả tích chéo phụ, nên trừ một số âm.');
+    case 1:return fxGuide('Thử hai hướng độc lập',[fxCalc('Ghép vectơ 1 và 3 làm hai cột, tính định thức con.','1×1-0×2',1)],'Định thức khác 0, có hai hướng độc lập. Trong ℝ² hạng tối đa là 2.',FX_COMBO);
+    case 2:return fxGuide('Vuông góc với trọng số',[fxCalc('Từ 2 · 1 · 3 + 2m = 0, chia phần hằng đã đổi dấu cho 2.','~(2×1×3)÷2','−3'),fxCalc('Kiểm tra lại.','2×1×3+2×(~3)',0)],'Tính theo trọng số của đề.',FX_COMBO);
+    case 3:return fxGuide('Đếm cột và hướng độc lập',[fxNote('Hàng 2 gấp đôi hàng 1, hàng 1 khác 0. Hạng bằng 1.'),fxCalc('Trừ hạng khỏi số cột.','3-1',2)],'Đọc nhân trước, ảnh sau. Không cần nhập ma trận này vào máy.',FX_COMBO);
+    case 4:return fxGuide('Lập phương một số âm',[fxCalc('Đóng ngoặc trước SHIFT x² để lập phương cả số âm.','(~2)SHIFT x²','−8')],'Không nhân −2 với số mũ.');
+  }
+}
+function fxDrill(q) {
+  const h=q.hard,k=2+Math.floor(q.variant/2),target=asAnswer(q.answer);
+  const c=fxCalc,g=fxLine,m=fxMatrix,d=fxDeterminant,s=fxSystem,x=fxGuide;
+  const quick=(name,expr,tip,kind='Giải bằng máy')=>x(name,[c('Trong Calculate, nhập phép tính sau.',expr,target)],tip,kind);
+  switch(q.id){
+    case 1:return h?x('Cộng sau chuyển vị',[
+        m([[k,-1],[2,3]]),m([[2,3],[1,k+2]],2),
+        g('Tính MatA + Trn(MatB).','AC OPTN 3 + OPTN ▼ 3 OPTN 4 ) =','Hàng 2 là '+target)],
+        'Nếu chỉ cần hàng 2, lấy hàng 2 của A cộng với cột 2 của B sẽ nhanh hơn nhập cả hai ma trận.'):
+        quick('Chỉ một ô của tích',`${k}×3+(~1)×${k+2}`,'Chọn hàng 1 bên trái và cột 2 bên phải. Không cần nhập những ô khác.');
+    case 2:return h?x('Định thức có chuyển vị',[
+        m([[k,1],[2,3]]),
+        g('Tính trực tiếp Det(−2 × Trn(MatA)).','AC OPTN ▼ 2 (~2) × OPTN ▼ 3 OPTN 3 ) ) =',target),
+        c('Kiểm lại nhanh nhờ det(kA) = k² det A ở cấp hai.',`(~2)x²×(${k}×3-1×2)`,target)],
+        'Giữ dấu âm trong ngoặc, đóng ngoặc cho cả Trn và Det.'):
+        x('Định thức cấp hai',[c('Cách nhanh bằng hai tích chéo.',`${k}×4-(~3)×1`,target),
+          fxNote('Hoặc dùng Matrix để đối chiếu từng ô.'),d([[k,-3],[1,4]],q.answer)],
+          'Dùng phím trừ trước ngoặc. Phím (−) nhập dấu của số bên trong.');
+    case 3:
+      if(h)return quick('Điều kiện mất khả nghịch',`${k}×3÷1`,'Đặt det A = 0 rồi giải hệ số của m. Máy chỉ tính phần số.',FX_COMBO);
+      if(k>=6)return quick('Định thức của tích',`3x²×(1÷(~3))×${k}`,'Nếu đã cho det A và det B, dùng trực tiếp quy tắc tích, nghịch đảo và chuyển vị.',FX_COMBO);
+      return x('Đọc ô nghịch đảo',[m([[k,1],[1,2]]),g('Lấy nghịch đảo và xem ô trên bên phải.',fxInv,'Ô (1, 2) là '+target),
+        c('Kiểm lại ô này bằng công thức cấp hai.',`~1÷(${k}×2-1)`,target)],'Chỉ áp dụng công thức khi định thức khác 0.');
+    case 4:return x('Khoanh hạng',[
+        d([[1,1,0],[k,h?k+1:k,1],[0,0,1]],h?1:0),
+        c('Nếu det A = 0, thử thêm định thức con lấy hàng 1, 3 và cột 1, 3.','1×1-0×0',1)],
+        'Nếu det A ≠ 0 thì đủ ba chốt. Nếu det A = 0 và định thức con cấp hai khác 0 thì hạng bằng 2. Đề yêu cầu khử nên vẫn ghi phép biến đổi hàng.',FX_COMBO);
+    case 5:return h?x('Tìm hai điều kiện đồng thời',[
+        fxNote('So sánh hệ số x giữa hai dòng. Để trùng nhau cả phần còn lại phải cùng tỉ lệ.'),
+        c('Nhân hệ số y ở hàng đầu với tỉ lệ vừa tìm.',`${k}×2`,q.answer[0]),
+        c('Làm tương tự với vế phải.',`${k}×${k}`,q.answer[1])],
+        'Chỉ kiểm tra hệ số bên trái chưa đủ. Cần vế phải tương thích.',FX_COMBO):
+        x('Hệ hai ẩn',s([[1,1,k+3],[2,3,2*k+9]],q.answer),'Đọc x rồi y. Nhấn = thêm sau khi đã ghi ô cuối cùng để bắt đầu giải.');
+    case 6:return h?quick('Kiểm tra quan hệ phụ thuộc',`${k}×1+3×2`,'Hai tọa độ đầu cho hai hệ số. Dùng chúng để tính tọa độ cuối của tổ hợp.',FX_COMBO):
+        quick('Tìm tỉ lệ giữa hai vectơ',`3÷1×${k}`,'Cùng một hệ số nhân cho mọi tọa độ mới tạo ra hai vectơ cùng phương.',FX_COMBO);
+    case 7:{
+      const a=k+2,b=h?-2:2;
+      return x('Hệ số của tổ hợp',s([[1,1,a+b],[1,-1,a-b]],q.answer,'ab'),
+        'Hàng tương ứng với tọa độ, cột hệ số tương ứng với từng vectơ u và v.');
+    }
+    case 8:return h?quick('Tìm giá trị làm giảm chiều',`${k}×2+1×(~1)`,'Hai vectơ đầu độc lập. Tính tọa độ cuối của tổ hợp xác định bởi hai tọa độ đầu.',FX_COMBO):
+        x('Chứng nhận hai hướng độc lập',[c('Lấy vectơ thứ nhất và thứ ba làm hai cột.',`1×${k+1}-1×${k}`,1)],
+          'Định thức khác 0 chứng minh có hai hướng độc lập. So với số chiều không gian chứa để kết luận hạng.',FX_COMBO);
+    case 9:return x('Tìm tọa độ của x',s([[h?2:1,0,(h?2:1)*k],[1,1,k+3]],q.answer,'ab'),
+      'Ghi cặp theo đúng thứ tự các vectơ của E. Không dùng tọa độ chuẩn làm đáp án.');
+    case 10:return h?x('Cột thứ hai của ma trận đổi cơ sở',s([[1,0,k],[1,1,2]],q.answer,'ab'),
+      'Cột 2 bằng tọa độ e₂ trong F. Chỉ cần giải một hệ cho e₂.'):
+      x('Đổi tọa độ trong một lần nhân',[
+        m([[1,0],[0,2]]),m([[1,1],[0,2]],2),m([[k],[3]],3),
+        g('MatA lưu F, MatB lưu E, MatC lưu cột tọa độ cũ. Tính F⁻¹E[x]E.','AC OPTN 3 x⁻¹ × OPTN 4 × OPTN 5 =','Cột '+target)],
+        'Ma trận đích F đứng trước và có nghịch đảo.');
+    case 11:return h?quick('Tích có trọng số',`3×${k}×2+(~2)×3`,'Nhân trọng số 3 đúng một lần vào cặp tọa độ đầu.'):
+      x('Tích chuẩn',[
+        c('Cách nhanh trong Calculate.',`${k}×2+(~2)×3`,target),
+        fxNote('Hoặc nhập hai vectơ nếu cần dùng lại.'),
+        fxVector([k,-2],[2,3],'dot',target)],'Trong Vector chọn Dot Product. Phím × là tích có hướng.');
+    case 12:
+      if(h)return x('Cos theo tích có trọng số',[
+        c('Tính tích vô hướng trên tử.',`4×${k}×2+0×3`,8*k),
+        c('Tính bình phương độ dài u.',`4×${k}x²+0x²`,4*k*k),
+        c('Tính bình phương độ dài v.','4×2x²+3x²',25),
+        c('Đặt tích hai độ dài trong ngoặc. Bấm ► để thoát khỏi từng dấu căn.',`(4×${k}×2)÷(√(4×${k}x²)►×√(4×2x²+3x²)►)`,target)],
+        'Để phím ► thoát khỏi căn đúng như hướng dẫn, dùng kiểu nhập tự nhiên MathI/MathO.');
+      return quick('Độ dài hiệu hai vectơ',k>=5?`√(4×(${2*k+1}-1)x²+(${3*k-1}-(~1))x²)`:`√((${3*k+1}-1)x²+(${4*k+2}-2)x²)`,
+        'Dùng MathI/MathO. Nhập toàn bộ tổng dưới dấu căn rồi bấm =.');
+    case 13:return quick('Cô lập tham số m',h?`~(3×1×${k+2})÷(2×(~3))`:`~(2×1×${k+2})÷2`,
+      'Viết tích dưới dạng a + bm = 0. Nếu b khác 0 thì bấm −a ÷ b.',FX_COMBO);
+    case 14:
+      if(!h&&k>=5)return x('Đếm số điều kiện độc lập',[
+        c('Trừ tọa độ cuối của tổ hợp ku + 2v khỏi tọa độ cuối của w.',`${k===6?3:2}-(${k}×0+2×1)`,k===6?1:0)],
+        'Nếu sai khác bằng 0 thì w không thêm hướng. Nếu khác 0 thì w thêm một hướng. Lấy 4 trừ số hướng độc lập.',FX_COMBO);
+      return x('Giải hai điều kiện vuông góc',s([[1,0,-(h?4:1)*k],[2,h?6:2,0]],q.answer.map(showNumber),'mp'),
+        'Mỗi vectơ sinh cho một dòng. Áp dụng đúng trọng số trước khi nhập hệ số.',FX_COMBO);
+    case 15:return h?x('Tìm hệ số rồi ghép các ảnh',[
+      s([[1,1,k+2],[0,1,2]],[k,2],'ab'),
+      c('Tọa độ đầu của ảnh.',`${k}×2+2×1`,q.answer[0]),
+      c('Tọa độ sau của ảnh.',`${k}×(~1)+2×3`,minus(q.answer[1]))],
+      'Dùng cùng cặp hệ số trong cả hai lần tính.'):
+      x('Nhân ma trận với vectơ cột',fxProduct([[1,2,3],[0,1,-2]],[[k],[-1],[2]],'Cột '+target),
+        'MatB phải là ma trận 3 hàng 1 cột. Kết quả có 2 hàng.');
+    case 16:return x('Tính nhanh chiều nhân và ảnh',
+      h?[fxNote('Ma trận có 5 cột nên không nhập trọn được vào Matrix. Nhận xét hàng thứ ba là tổng hai hàng đầu.'),
+        c('Thử định thức con của hai cột đầu trên hai hàng đầu.','1×1-0×0',1),
+        c('Trừ số chốt đã chứng minh khỏi số cột.','5-2',3)]:
+        [c('Kiểm tra tỉ lệ hai hàng ở cột thứ hai.',`${2*k}÷${k}`,2),
+        fxNote('So tiếp cột đầu và cuối để chắc rằng cả hai hàng tỉ lệ.'),
+        c('Lấy số cột trừ số chốt.','3-1',2)],
+      'Số chiều ảnh bằng hạng. Hãy ghi theo thứ tự nhân rồi ảnh. Máy không có lệnh rank.',FX_COMBO);
+    case 17:return h?x('Biểu diễn ảnh theo trục mới',[
+      c('Tính tọa độ đầu của f(1, 1).',`${k}×1+1`,k+1),
+      s([[1,1,k+1],[0,1,2]],q.answer,'ab')],
+      'Ảnh theo hệ chuẩn là vế phải. Hai số máy trả về tạo thành cột cần tìm.'):
+      x('Tính ảnh của e₂',[
+        c('Thay (0, 1) vào tọa độ đầu.',`0+${k}×1`,k),
+        c('Thay (0, 1) vào tọa độ sau.','2×0-3×1','−3')],
+      'Nhanh nhất là đọc thẳng hai hệ số của y theo thứ tự xuất hiện.');
+    case 18:
+      if(h)return quick('Buộc định thức bằng 0',`(${k}-${k+3})×(1-${k+3})÷1`,'Trừ λ ở hai ô đường chéo, nhân hai số mới rồi chia cho hệ số đứng cạnh m trong định thức.',FX_COMBO);
+      return x('Giải đa thức đặc trưng',[
+        fxNote('Lập ba hệ số 1, đối của tổng đường chéo và định thức.'),
+        fxPoly([1,k>=5?-(2*k+1):-1,k>=5?k*(k+1)-2:-k*(k+1)],q.answer)],
+        k>=5?'Kiểm tra tổng và tích hai nghiệm.':'Ma trận tam giác nên có thể đọc trực tiếp đường chéo, máy chỉ để đối chiếu.',FX_COMBO);
+    case 19:return h?quick('So hàng đầu với λv',`${k+2}-2`,'Sau khi tìm y, kiểm tra hàng thứ hai có cùng hệ số. Vectơ có tọa độ đầu bằng 1 nên khác 0.',FX_COMBO):
+      x('Nhân Av để đọc hệ số',fxProduct([[k,1],[2,k+1]],[[1],[2]],fxPair(k+2,2*k+4)),
+        'Chia từng tọa độ khác 0 của đầu ra cho tọa độ tương ứng của đầu vào, kiểm tra cùng một hệ số. Ở đây cả hai tọa độ đầu vào đều khác 0.',FX_CHECK);
+    case 20:return h?x('Đọc đường chéo của P⁻¹AP',[
+        m([[1,1],[1,0]]),m([[k,1],[0,k+1]],2),
+        g('MatA là P, MatB là A. Tính P⁻¹AP.','AC OPTN 3 x⁻¹ × OPTN 4 × OPTN 3 =','Đường chéo '+target)],
+        'Đọc từ trên trái xuống dưới phải. Hai ô ngoài đường chéo phải bằng 0.'):
+      x('Trị riêng lặp · đếm hướng',[
+        fxNote('Sau khi trừ 3I chỉ còn điều kiện (m − '+k+')y = 0. Muốn đủ hai hướng thì hệ số y phải bằng 0.'),
+        c('Thử số triệt tiêu ô trên phải.',`${k}-${k}`,0)],
+        'Định thức A − 3I bằng 0 ở mọi m, nên riêng Det không phân loại được. Hãy xét số ẩn tự do.',FX_COMBO);
+    case 21:{
+      const z=k+2;
+      return x(h?'Bình phương hai lần':'Lập phương trong Matrix',[
+        m([[1,z-1],[0,z]]),
+        ...(h?[g('Tính A².',fxMatPow,'Ô (1, 2) bằng '+(z*z-1)),
+          g('Bình phương MatAns để có A⁴.','AC OPTN ▼ 1 x² =','Ô (1, 2) bằng '+target)]:
+          [g('Dùng SHIFT rồi x² để nhập mũ 3 cho MatA.',fxMatCube,'Ô (1, 2) bằng '+target)])],
+        'Đọc hàng 1 cột 2. Không nâng riêng từng ô lên lũy thừa.');
+    }
+    case 22:return h?x('Bình phương và nghịch đảo của hệ số',[
+      c('Tính hệ số của A²v.',`(~${k})x²`,k*k),
+      c('Tính hệ số của A⁻¹v.',`1÷(~${k})`,showNumber(-1/k))],
+      'Đề đã cho A khả nghịch. Nếu không biết điều đó, chưa được dùng A⁻¹.'):
+      quick('Lập phương trị riêng âm',`(~${k+1})SHIFT x²`,'Đóng ngoặc trước khi dùng SHIFT x². Số mũ lẻ giữ dấu âm.');
+    default:throw Error('Thiếu hướng dẫn bài tự luyện');
+  }
+}
+function fxExam(kind,id){
+  const c=fxCalc,x=fxGuide,g=fxLine,m=fxMatrix,s=fxSystem,d=fxDeterminant,p=fxProduct;
+  const times=(name,expr,value,tip,mode='Giải bằng máy')=>x(name,[c('Tính trong Calculate.',expr,value)],tip,mode);
+  if(kind===10)switch(id){
+    case 1:return times('Định thức hai đường chéo','4×6-(~3)×2',30,'Trừ cả tích chéo phụ. Giữ số âm trong ngoặc.');
+    case 2:return times('Kiểm tra vế phải','2×8',16,'Hệ số vế trái gấp đôi, vế phải cũng phải gấp đôi. Khi đó còn một phương trình với hai ẩn.',FX_COMBO);
+    case 3:return times('Tỉ lệ hai vectơ','4÷2×3',6,'Hai vectơ khác 0 trong mặt phẳng phụ thuộc khi cùng phương.',FX_COMBO);
+    case 4:return x('Đọc tọa độ cơ sở E',s([[1,0,3],[2,1,8]],[3,2],'ab'),'Ghép các vectơ theo cột, không theo hàng.');
+    case 5:return times('Tích có hệ số 4','3×2+4×(~1)×2','−2','Dùng trọng số 4 cho tọa độ sau.');
+    case 6:return times('Giải phương trình tích bằng 0','~(5×(~2))÷2',5,'2m + 5(−2) = 0 nên m = −5(−2)/2.',FX_COMBO);
+    case 7:return x('Tính ảnh bằng công thức',[c('Tọa độ thứ nhất.','2×(~1)-3','−5'),c('Tọa độ thứ hai.','~1+4×3',11)],'Đọc theo đúng thứ tự của công thức.');
+    case 8:return times('Lấy số cột trừ hạng','5-2',3,'Đọc số chiều nhân là 3, số chiều ảnh là 2. Khi biết hạng rồi thì không cần nhập ma trận.',FX_COMBO);
+    case 9:return x('Kiểm tra hai trị riêng',fxPoly([1,-3,-18],[-3,6]),'Nhanh hơn là đọc hai ô trên đường chéo của ma trận tam giác. Đa thức kiểm lại là λ² − 3λ − 18.',FX_CHECK);
+    case 10:return times('Nghịch đảo trị riêng','1÷(~4)','−1/4','Trị riêng âm thì nghịch đảo của nó cũng âm.');
+  }
+  if(kind!==22)throw Error('Không có lời chữa Casio cho đề này');
+  const basis=[[1,1],[1,-1]],dest=[[1,1],[0,1]],eigen=[[1,4],[2,3]];
+  switch(id){
+    case 1:return x('Thử một giá trị để loại nhanh',[
+        fxNote('Đây là trắc nghiệm. Chọn m = 3 vì năm biểu thức sẽ cho năm giá trị khác nhau. Chỉ nhập 3 cột hệ số, không nhập vế phải.'),
+        d([[1,2,1],[2,5,3],[1,3,3]],1)],
+      'Thay m = 3 vào A–E được 5, −1, 1, 4, 2. Chỉ C khớp. Thử số giúp chọn trong danh sách có đúng một đáp án, không chứng minh đồng nhất thức.',FX_CHECK);
+    case 2:return times('Chọn b để hệ tương thích','5-2',3,
+      'Khi m = 2, dòng 3 bên trái đúng bằng dòng 2 trừ dòng 1. Hai dòng đầu độc lập nên chọn b = 3 cho vô số nghiệm. Không dùng lỗi nghịch đảo để kết luận.',FX_COMBO);
+    case 3:return x('Giải 3 ẩn rồi tính biểu thức',[
+      s([[1,2,1,2],[2,5,3,5],[1,3,3,4]],[1,0,1]),
+      c('Thế x, y, z theo đúng thứ tự.','1-2×0+3×1',4)],
+      'Cột cuối lần lượt là 2, 5, 4. Chỉ tính bằng kết quả chưa làm tròn.');
+    case 4:return times('Định thức tích và nghịch đảo','2 SHIFT x² × (1÷(~2))×3','−12',
+      'Dùng SHIFT x² để tính 2³. Vì ma trận cấp 3, hệ số là 2³. Nghịch đảo cho 1/det M. Chuyển vị giữ nguyên det N.',FX_COMBO);
+    case 5:return times('Thử định thức con','1×1-1×2','−1',
+      'Chọn vectơ 1 và 3, chỉ lấy hai tọa độ đầu. Định thức con khác 0 nên có ít nhất hai hướng. Vectơ 2 gấp đôi vectơ 1 nên tối đa cũng là hai.',FX_COMBO);
+    case 6:return x('Tìm giá trị làm ba cột phụ thuộc',[
+      s([[1,0,1],[0,1,2]],[1,2],'ab'),
+      c('Dùng hai hệ số vừa đọc để tính tọa độ giữa của tổ hợp.','1+2',3)],
+      'Ở hệ trên, dùng tọa độ thứ nhất và thứ ba để giải. Giá trị 3 là trường hợp phải loại vì đề hỏi tạo cơ sở.',FX_COMBO);
+    case 7:return x('Tính thẳng tọa độ mới',[
+      m(dest),m(basis,2),m([[2],[-1]],3),
+      g('MatA là F, MatB là E, MatC là tọa độ cũ. Tính F⁻¹E[x]E.','AC OPTN 3 x⁻¹ × OPTN 4 × OPTN 5 =','Cột (−2, 3)')],
+      'Nếu làm luôn câu 8, giữ MatA và MatB để dùng tiếp. Cách nhẩm là dựng x rồi giải Fc = x.');
+    case 8:return x('Giữ đúng thứ tự hai cột',p(dest,basis,'Hai hàng (0, 2) và (1, −1)','Tính F⁻¹E. Nếu vừa làm câu 7 theo cách này, dùng lại MatA và MatB.','AC OPTN 3 x⁻¹ × OPTN 4 ='),
+      'Đọc theo cột từ trái qua phải. Cột đầu là (0, 1), cột sau là (2, −1).');
+    case 9:return times('Độ dài hiệu theo trọng số','√(2×(1-0)x²+(1-1)x²+3×(0-1)x²)','√5',
+      'Đặt toàn bộ tổng dưới dấu căn trong MathI/MathO. Dùng Abs của hiệu vectơ chuẩn sẽ bỏ trọng số.');
+    case 10:return x('Cos góc theo trọng số',[
+      c('Tử số ⟨u,v⟩.','2×1×0+1×1+3×0×1',1),
+      c('Bình phương độ dài u.','2×1x²+1x²+3×0x²',3),
+      c('Bình phương độ dài v.','2×0x²+1x²+3×1x²',4),
+      c('Tính 1 chia căn của tích hai bình phương độ dài.','1÷√(3×4)','√3/6 = 1/(2√3)')],
+      'Máy có thể khử căn ở mẫu. Nhân √3/6 với 2√3 được 1, do đó khớp phương án C.');
+    case 11:return times('Số chiều phần bù','3-2',1,'Hai vectơ u và v không tỉ lệ nên dim F = 2. Máy chỉ làm phép trừ, không tự tính chiều.',FX_COMBO);
+    case 12:return x('Hai phương trình cho m và n',[
+      fxNote('Dùng tích có trọng số để lập m + 0n = −6 và m + 3n = 0.'),
+      s([[1,0,-6],[1,3,0]],[-6,2],'mn')],'Chú ý hệ số 0 của n ở dòng đầu. Không bỏ qua ô đó.',FX_COMBO);
+    case 13:return x('Nhân 2 × 3 với cột 3 × 1',p([[1,-1,2],[0,3,-1]],[[1],[-2],[3]],'Cột (9, −9)'),
+      'Hàng 1 chứa −1 và tọa độ thứ hai là −2 nên phần tích này dương.');
+    case 14:return x('Ước lượng hạng rồi chốt bằng định thức con',[
+      d([[1,-1,0],[0,1,1],[1,1,2]],0),
+      c('Tính định thức con của góc trên trái.','1×1-(~1)×0',1),
+      c('Hạng đúng bằng 2. Lấy số cột trừ hạng.','3-2',1)],
+      'Nhân có chiều 1, ảnh có chiều 2. Cách nhanh là nhìn hàng cuối bằng hàng 1 cộng hai lần hàng 2.',FX_COMBO);
+    case 15:return x('Tìm hệ số rồi tính ảnh',[
+      s([[1,1,3],[1,-1,1]],[2,1],'αβ'),
+      c('Tính thành phần đầu của 2g(a) + g(b).','2×3+1',7),
+      c('Tính thành phần sau.','2×1+3',5)],
+      'Ảnh đã cho theo hệ chuẩn. Chỉ cần dùng hai hệ số α và β để ghép chúng.');
+    case 16:return x('Đưa hai ảnh về cơ sở E',p(basis,[[3,1],[1,3]],'Hai hàng (2, 2) và (1, −1)','MatA là E. MatB đã gồm g(a) và g(b) theo cột. Tính E⁻¹ × MatB.','AC OPTN 3 x⁻¹ × OPTN 4 ='),
+      'Đầu vào đã là a và b nên không nhân thêm E ở bên phải. Đọc hai cột (2, 1) và (2, −1).');
+    case 17:return times('Tìm m từ một trị riêng','((1-5)×(3-5))÷2',4,
+      'Lập (1 − 5)(3 − 5) − 2m = 0 trước. Chỉ trừ 5 trên đường chéo chính.',FX_COMBO);
+    case 18:return x('Hai nghiệm của phương trình đặc trưng',[
+      fxNote('Với m = 4, ba hệ số là 1, −(1 + 3) và 1 · 3 − 4 · 2.'),
+      fxPoly([1,-4,-5],[5,-1])],'Đối chiếu tổng bằng 4 và tích bằng −5. Bỏ qua các màn hình cực trị phía sau hai nghiệm.',FX_COMBO);
+    case 19:return x('Thử nhanh phương án vectơ riêng',[
+      fxNote('Loại ngay vectơ 0. Thử (1, 1) trước vì khi đó Av chỉ là tổng từng hàng.'),
+      c('Hàng đầu.','1+4',5),c('Hàng sau.','2+3',5),
+      fxNote('Có thể kiểm bằng phép nhân trực tiếp nếu đã nhập A.'),
+      p(eigen,[[1],[1]],'Cột (5, 5)')],'Cả hai tọa độ phải đồng thời bằng 5 lần tọa độ tương ứng của v.',FX_CHECK);
+    case 20:return x('Lập phương trực tiếp',[
+      m(eigen),g('Chèn MatA. Nhấn SHIFT rồi x² để nhập lũy thừa ba.',fxMatCube,'Hai hàng (41, 84) và (42, 83)')],
+      'Đọc theo hàng. Đề chỉ hỏi A³ nên máy cho kết quả trực tiếp. Nếu đề yêu cầu chéo hóa, vẫn phải lập P và D.');
+    case 21:return x('Tác động trực tiếp lên v',[
+      c('Bình phương 5 hai lần.','(5x²)x²',625),
+      c('Kiểm tra det A khác 0.','1×3-4×2','−5'),
+      c('Đảo trị riêng.','1÷5','1/5')],
+      'Ghép lại (625v, v/5). Không cần dựng ma trận A⁴ hay A⁻¹.');
+    case 22:return x('Trị riêng lặp 2 · kiểm tra hạng',[
+      fxNote('Xét B − 2I. Dòng cuối ép z = 0. Dòng đầu còn my = 0.'),
+      c('Kiểm tra với một m khác 0, chẳng hạn 1. Định thức con lấy hàng 1, 3 và cột 2, 3.','1×2-1×0',2),
+      c('Thử lại tại m = 0.','0×2-1×0',0)],
+      'Tổng quát định thức con là 2m. Nếu m khác 0, chỉ còn x tự do. Khi m = 0, cả x và y tự do, đủ hai hướng cho trị riêng 2. Hai lần bấm thử chỉ minh họa cho lập luận này.',FX_COMBO);
+    default:throw Error('Thiếu hướng dẫn Casio cho câu thi');
+  }
+}
+function fxCard(guide,open=false,blind=false,recall=false){
+  const instructions=guide.steps.map((step,i)=>{
+    const keys=step.keys?`<div class="fx-keys">${fxKeys(step.keys)}</div>`:'';
+    const out=step.display&&!blind?`<p class="fx-display"><small>Đối chiếu</small> ${html(step.display)}</p>`:'';
+    return `<li><span class="fx-number">${i+1}</span><div>${typeset(step.label)}${keys}${out}</div></li>`;
+  }).join('');
+  const tip=blind?'Đọc kết quả trên máy rồi nhập vào ô đáp án phía trên. Bạn sẽ thấy kết quả đối chiếu sau khi trả lời.':guide.tip;
+  const nav=guide.steps.length>1?`<div class="fx-controls">
+    ${btn('fx:mode','Từng bước','secondary fx-mode')}
+    <span class="fx-counter" aria-live="polite"></span>
+    ${btn('fx:prev','Trước','link fx-prev','hidden')}
+    ${btn('fx:next','Tiếp','primary fx-next','hidden')}</div>`:'';
+  const memory=recall?`<div class="fx-memory">${btn('fx:recall','Tự nhớ phím','link fx-recall',pressed(false))}<small>Thử bấm trên máy rồi mở từng dòng để đối chiếu.</small></div>`:'';
+  const klass=blind?'fx-card help-open':'fx-card';
+  return `<details class="${klass}" ${open?'open':''}>
+    <summary>${icon('calc')}<span>Casio fx-580VN X <small>${guide.type}</small></span>${icon('down')}</summary>
+    <div class="fx-body"><h3>${guide.name}</h3>${memory}${nav}
+    <ol class="fx-steps">${instructions}</ol>
+    ${recall?btn('fx:reveal','Hiện phím và kết quả','secondary fx-reveal','hidden'):''}
+    <p class="fx-tip">${typeset(tip)}</p>
+    <small class="fx-note">Phím (−) nhập số âm. Phím − dùng để trừ. Mỗi ô bên trên là một lần bấm.</small>
+    </div></details>`;
+}
+function fxRecall(area){
+  const control=area.querySelector('.fx-recall');
+  if(!control)return;
+  const active=area.classList.contains('recalling');
+  control.setAttribute('aria-pressed',String(active));
+  control.textContent=active?'Thoát tự nhớ':'Tự nhớ phím';
+  const current=area.querySelector('.fx-steps li:not([hidden])');
+  const reveal=area.querySelector('.fx-reveal');
+  reveal.hidden=!active||!current?.querySelector('.fx-keys');
+  reveal.textContent='Hiện phím và kết quả';
+  area.querySelectorAll('.fx-steps .fx-keys,.fx-display,.fx-tip').forEach(el=>el.hidden=active);
+}
+function stepMachine(action,button){
+  const area=button.closest('.fx-card'),rows=[...area.querySelectorAll('.fx-steps li')];
+  if(action==='reveal'){
+    const current=rows.find(row=>!row.hidden);
+    const hide=!current.querySelector('.fx-keys').hidden;
+    current.querySelectorAll('.fx-keys,.fx-display').forEach(el=>el.hidden=hide);
+    area.querySelector('.fx-tip').hidden=hide||current!==rows.at(-1);
+    button.textContent=hide?'Hiện phím và kết quả':'Che lại';
+    return;
+  }
+  const isSingle=area.classList.contains('stepping');
+  let index=Number(area.dataset.current||0);
+  if(action==='recall'){
+    const active=area.classList.toggle('recalling');
+    area.classList.toggle('stepping',active&&rows.length>1);
+    index=0;
+  }
+  if(action==='mode'){area.classList.remove('recalling');area.classList.toggle('stepping');index=0;}
+  if(action==='prev')index=Math.max(0,index-1);
+  if(action==='next')index=(index+1)%rows.length;
+  area.dataset.current=index;
+  const single=area.classList.contains('stepping');
+  rows.forEach((el,i)=>el.hidden=single&&i!==index);
+  fxRecall(area);
+  if(rows.length<2)return;
+  area.querySelector('.fx-mode').textContent=single?'Tất cả':'Từng bước';
+  area.querySelector('.fx-counter').textContent=single?`${index+1} / ${rows.length}`:'';
+  area.querySelector('.fx-prev').hidden=!single;
+  area.querySelector('.fx-prev').disabled=index===0;
+  const next=area.querySelector('.fx-next');
+  next.hidden=!single;
+  next.textContent=index===rows.length-1?'Từ đầu':'Tiếp';
+  if(single&&!isSingle)area.scrollIntoView({block:'nearest'});
+}
+function fxPage(){
+  const id=Number(state.fxId)||2;
+  const lesson=byId(id);
+  const menu=GROUPS.map((group,i)=>`<optgroup label="${group}">${CHAPTERS[i].map(k=>`<option value="${k}" ${selected(k,id)}>${two(k)} · ${byId(k).title}</option>`).join('')}</optgroup>`).join('');
+  const head=hero('Bấm máy Casio','Chọn một dạng rồi bấm theo từng dòng trên fx-580VN X. Các ví dụ này độc lập với đề thi.');
+  const pick=`<div class="fx-picker"><label for="fx-select">Dạng bài</label><select id="fx-select">${menu}</select></div>`;
+  const body=panel(`${pick}<div class="fx-problem"><small>Ví dụ · ${GROUPS[lesson.group]}</small><p>${lesson.example}</p></div>
+    ${fxCard(fxExample(id),true,false,true)}
+    <div class="actions wrap">${smallLink('example:'+id,'Xem giải tay')}${nextBtn('practice:'+id,'Luyện số mới')}</div>`,'fx-main');
+  return `${head}<div class="columns"><div>${body}</div>${fxShortcuts()}</div>`;
+}
+function fxShortcuts(){
+  const list=[
+    [2,'Định thức','MENU 4'],[3,'Nghịch đảo','OPTN 3 x⁻¹'],
+    [5,'Hệ 2 ẩn','MENU 9 1 2'],[10,'Đổi cơ sở','MENU 4'],
+    [11,'Tích chuẩn','MENU 5'],[18,'Đa thức bậc 2','MENU 9 2 2'],
+    [21,'Lập phương MatA','OPTN 3 SHIFT x²']
+  ];
+  const quick=list.map(([id,title,keys])=>btn('fxJump:'+id,'<b>'+title+'</b><span class="fx-keys">'+fxKeys(keys)+'</span>','fx-jump',pressed(id===(Number(state.fxId)||2)))).join('');
+  return '<aside class="stack">'+panel('<h2>Phím thường dùng</h2><p class="muted">Chọn một dòng để mở ví dụ. OPTN cho MatA dùng sau khi đã nhập ma trận và bấm AC.</p>'+quick,'fx-shortcuts')+downloadCard()+
+    panel('<h3>Tránh mất điểm</h3><p>Matrix nhận tối đa 4 hàng và 4 cột. Không có lệnh tự tìm hạng hay chéo hóa.</p><p>Math ERROR khi đảo ma trận có thể do ma trận suy biến. Dimension ERROR thường do sai kích thước.</p><p>Hướng dẫn dùng kiểu nhập tự nhiên MathI/MathO. Nhấn ► để ra khỏi dấu căn khi còn phép tính bên ngoài.</p><a href="'+fxManual+'" target="_blank" rel="noopener noreferrer">Hướng dẫn Casio tiếng Việt</a><small>Trang 100–116 và 164–170.</small>','fx-tips')+'</aside>';
+}
+
+;
+'use strict';
 const studyActions=['pick','diagCheck','dontKnow','nextDiag','miniCheck','miniSkip','miniHint','redoDiag','resetDiag','skill','example','practice','showHint','drillCheck','skipDrill','moreDrill','advance','finishPart','reviewSkill','clearSearch','returnTo'];
 function progressDots(index,total){
   return `<div class="segments" aria-label="Câu ${index+1} trên ${total}">${Array.from({length:total},(_,i)=>`<span class="${i<index?'past':i===index?'now':''}"></span>`).join('')}</div>`;
-}
-function keycap(keys){
-  return `<span class="keys">${keys.split(' ').map(k=>k==='→'?' → ':`<kbd>${k}</kbd>`).join('')}</span>`;
-}
-function calculator(text,open=false) {
-  if(!text)return '';
-  const guide=text==='det'&&open?`<p>Ví dụ với hai hàng (3, −2) và (4, 5). Dùng ${keycap('(−)')} để nhập số âm, dùng ${keycap('−')} để trừ.</p>
-    <ol class="steps compact">
-    <li>Chọn MatA, 2 hàng, 2 cột.<br>${keycap('MENU → 4 → 1 → 2 → 2')}</li>
-    <li>Nhập lần lượt theo hàng.<br>${keycap('3 = (−) 2 = 4 = 5 =')}</li>
-    <li>Tính Det(MatA).<br>${keycap('AC → OPTN → ▼ → 2 → OPTN → 3 → ) → =')}<br>Kết quả trên màn hình là <b>23</b>.</li>
-    </ol><p class="muted">Với đề mới, chọn kích thước phù hợp và thay số theo đúng thứ tự hàng.</p>`:text==='det'?
-    `<p>Bấm ${keycap('MENU → 4 → 1')} để chọn MatA. Chọn số hàng rồi số cột. Nhập theo hàng, nhấn = sau mỗi ô và dùng (−) cho số âm.</p>
-     <p>Để kiểm tra định thức, bấm ${keycap('AC → OPTN → ▼ → 2 → OPTN → 3 → ) → =')}.</p>`:
-    `<p>${text}</p><p class="muted">Phím (−) để nhập số âm, phím − dùng cho phép trừ. Luôn kiểm tra cách lập phép tính bằng tay.</p>`;
-  return `<details class="casio" ${open?'open':''}><summary>${icon('calc')} Casio fx-580VN X ${icon('down')}</summary><div>${guide}<small>Tham khảo hướng dẫn tiếng Việt fx-580VN X, mục Tính toán ma trận, tr. 100–108.</small></div></details>`;
 }
 function guessBox(ev) {
   return ev.correct?`<label class="check-row"><input type="checkbox" data-guess="${ev.seq}" ${checked(ev.guess)}> Mình đoán <small>${ev.guess?'Sẽ ôn lại dạng này':'Đánh dấu nếu chưa chắc'}</small></label>`:'';
@@ -1366,7 +1929,7 @@ function diagnosis(){
     ${guessBox(ev)}
     <h3>Giải từng bước</h3>${steps(q.steps)}
     <p class="tip"><b>Ghi nhớ</b> · ${q.tip}</p>
-    ${i===0?calculator('det',true)+miniView():''}
+    ${fxCard(fxDiagnosis(i),i===0)+(i===0?miniView():'')}
     <div class="actions end">${nextBtn('nextDiag',i===4?'Xem lộ trình gợi ý':'Câu tiếp theo')}</div>
     </div>`:
     `<div id="choice-error" class="error" role="alert"></div>
@@ -1421,7 +1984,7 @@ function exerciseForm(id,drill,mini=false) {
     <div class="field"><label for="${inputId}">Đáp án của bạn</label>
     <div class="response-row"><input id="${inputId}" class="answer-field" type="text" autocomplete="off" inputmode="text" maxlength="80" spellcheck="false" placeholder="${pair?'(a, b)':'Nhập đáp án'}" value="${html(drill.value)}" aria-describedby="${inputId}-help"><div>${helpers}</div></div>
     <small id="${inputId}-help">${aid}</small></div>
-    ${hints}<div class="error" role="alert" id="${container}-error"></div>
+    ${hints}${drill.machine?fxCard(fxDrill(q),true,true):btn('fxHint:'+container,icon('calc')+' Xem phím bấm · tính là gợi ý','link machine-help')}<div class="error" role="alert" id="${container}-error"></div>
     <div class="actions wrap">${btn(mini?'miniHint':'showHint',drill.hints===2?'Đã mở 2 gợi ý':`Gợi ý ${drill.hints+1}/2`,'secondary',disabled(drill.hints===2))}
     ${btn(mini?'miniSkip':'skipDrill','Chưa nhớ','link')}${nextBtn(mini?'miniCheck':'drillCheck','Kiểm tra')}</div></div>`;
   const response=ev.skipped?'Bạn đã bỏ qua câu này.':`Bạn trả lời <b>${html(ev.answer)}</b>`;
@@ -1434,7 +1997,7 @@ function exerciseForm(id,drill,mini=false) {
     <p class="tip success"><b>Kiểm tra</b> · ${q.check}</p>
     <p><b>Nhận diện</b> · ${byId(id).signal}</p>
     <p class="muted">${note}</p>
-    ${mini?'':calculator(byId(id).machine)}
+    ${fxCard(fxDrill(q),!!drill.machine)}
     </div></div>`;
 }
 function submitDrill(mini,skip) {
@@ -1446,7 +2009,7 @@ function submitDrill(mini,skip) {
     flashError((mini?'mini':'drill')+'-error',Array.isArray(q.answer)?'Cần đủ hai tọa độ. Thử dạng (2, −1/2) hoặc (1,5; 2).':'Hãy nhập một số hoặc phân số với mẫu khác 0.');
     return;
   }
-  d.seq=record({source:'practice',id,variant:d.variant,signature:id+'-'+d.variant,skipped:skip,hints:d.hints,guess:false,answer:skip?'':d.value,correct:!skip&&equalAnswer(answer,q.answer)});
+  d.seq=record({source:'practice',id,variant:d.variant,signature:id+'-'+d.variant,skipped:skip,hints:d.machine?Math.max(1,d.hints):d.hints,machine:!!d.machine,guess:false,answer:skip?'':d.value,correct:!skip&&equalAnswer(answer,q.answer)});
   render(mini?'mini-feedback':'drill-feedback');
 }
 function nextVariant(id,preferHard=false,preferred=null) {
@@ -1534,7 +2097,7 @@ function theory(lesson){
     <p class="tip"><b>Tránh nhầm</b> · ${lesson.trap}</p></div>`;
   const passed=state.events.some(e=>e.id===lesson.id&&e.source==='practice'&&e.variant%2===1&&e.correct&&!needsHelp(e));
   return `${passed?`<details class="recap"><summary>Bạn đã qua bài khó · Ôn lại công thức</summary>${read}</details>`:read}
-    ${example}${calculator(lesson.machine)}
+    ${fxCard(fxExample(lesson.id))}${example}
     <div class="actions end">${nextBtn('practice:'+lesson.id,'Tự làm một bài')}</div>`;
 }
 function progressLabel(id) {
@@ -1599,13 +2162,14 @@ function chapterSelect(id,value){
 function libraryContent(){
   const words=cleanSearch(filters.query).split(/\s+/);
   const results=LESSONS.filter(l=>{
-    const search=cleanSearch([two(l.id),l.title,l.tags,GROUPS[l.group],l.signal].join(' '));
+    const guide=fxExample(l.id);
+    const search=cleanSearch([two(l.id),l.title,l.tags,GROUPS[l.group],l.signal,'casio bấm máy',guide.name,...guide.steps.flatMap(s=>[s.label,s.keys])].join(' '));
     return (filters.library==='all'||+filters.library===l.group)&&words.every(w=>search.includes(w));
   });
   const cards=results.map(l=>panel(`<div class="row-between">${chip(GROUPS[l.group],'topic')}${progressLabel(l.id)}</div>
     <h2><span class="num">${two(l.id)}</span> ${l.title}</h2><p>${l.signal}</p>
     <details class="recap"><summary>Công thức nhanh</summary><div>${l.formula}</div></details>
-    <div class="actions">${smallLink('example:'+l.id,'Xem ví dụ')}${btn('practice:'+l.id,'Luyện tập '+icon('next'),'secondary')}</div>`,'ref-card')).join('');
+    <div class="actions wrap">${smallLink('example:'+l.id,'Xem ví dụ')}${smallLink('fxJump:'+l.id,icon('calc')+' Casio')}${btn('practice:'+l.id,'Luyện tập '+icon('next'),'secondary')}</div>`,'ref-card')).join('');
   return `<div class="results-count">${results.length} / 22 dạng</div>${results.length?`<div class="card-grid">${cards}</div>`:emptyBox('Chưa thấy dạng phù hợp.','Thử từ ngắn hơn như “det” hoặc chọn tất cả chương.',btn('clearSearch','Xóa bộ lọc'))}`;
 }
 function libraryView(){
@@ -1626,13 +2190,13 @@ function eventDetails(ev) {
     prompt=q.prompt;data=q.data;
     answer=asAnswer(q.answer);
     chosen=html(ev.answer);
-    solution=steps(q.steps)+`<p>${q.check}</p>`;
+    solution=steps(q.steps)+`<p>${q.check}</p>`+fxCard(fxDrill(q));
   }else if(ev.source==='diag') {
     const q=DIAG[ev.index];
     prompt=q.prompt;data=q.matrix?mat(q.matrix,'A='):typeset(q.math);
     chosen=q.options[ev.answer]||'';
     answer=q.options[q.key];
-    solution=steps(q.steps);
+    solution=steps(q.steps)+fxCard(fxDiagnosis(ev.index));
   }else{
     const test=state.history.find(r=>r.id===ev.examId);
     if(!test)return '';
@@ -1641,7 +2205,7 @@ function eventDetails(ev) {
     prompt=examPrompt(q,test.kind);
     chosen=ev.answer?`${ev.answer} · ${typeset(q.options[ev.answer])}`:'';
     answer=`${q.key} · ${typeset(q.options[q.key])}`;
-    solution=examCoaching(test.kind,q,ev.answer)+explainExam(q);
+    solution=examCoaching(test.kind,q,ev.answer)+explainExam(q)+fxCard(fxExam(test.kind,q.id));
     extra=smallLink('reportAt:'+ev.seq,'Xem trong bài thi');
   }
   return `<details class="recap"><summary>Xem lại câu đã làm</summary><div>${ev.source==='exam'?data:`<div class="practice-data grid-paper">${data}</div>`}<p>${prompt}</p>
@@ -1892,7 +2456,7 @@ function reviewPanel(test,report){
     <div class="compare"><span>Bạn chọn <strong>${answer||'Trống'}</strong></span><span>Đáp án đúng <strong>${q.key}</strong></span></div>
     ${optionsView(q,answer,true)}
     ${examCoaching(test.kind,q,answer)}
-    <h3>Lời giải</h3>${explainExam(q)}
+    ${fxCard(fxExam(test.kind,q.id),true)}<h3>Giải tay</h3>${explainExam(q)}
     <p><b>Tự kiểm tra</b> · ${byId(skillFor(test.kind,idx)).trap}</p>
     <div class="actions wrap">${btn('reviewGo:'+list[place-1],icon('back')+' Trước','secondary',disabled(place<=0))}${smallLink('reviewSkill:'+skillFor(test.kind,idx),'Luyện lại')}
     ${place===list.length-1?btn('finishReview','Xong phần chữa','primary'):nextBtn('reviewGo:'+list[place+1],'Câu sau')}</div></div>`;
@@ -2149,7 +2713,7 @@ function markDone(key,skip=false){
   state.skips=state.skips.filter(k=>k!==key);
   (skip?state.skips:state.done).push(key);
 }
-const LINKS=[['learn','book','Học tập'],['quick','search','Tra nhanh'],['queue','mark','Câu cần ôn'],['setup','paper','Thi thử'],['score','calc','Tính điểm']];
+const LINKS=[['learn','book','Học tập'],['casio','calc','Casio'],['quick','search','Tra nhanh'],['queue','mark','Câu cần ôn'],['setup','paper','Thi thử'],['score','target','Tính điểm']];
 function brand() {
   return `<span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-text"><b>MT1007</b><small>Ôn trong một ngày</small></span>`;
 }
@@ -2184,6 +2748,7 @@ function sidebar(){
   const goal=btn('settings',`<span class="goal-icon">${icon('target')}</span><span class="goal-text"><small>Mục tiêu cuối kỳ</small><strong>${decimal(target)} điểm <span>· Tổng kết ${decimal(finalGrade(target,state.settings.cap))}</span></strong></span>${icon('edit')}`,'goal','aria-label="Điều chỉnh mục tiêu điểm"');
   return `<aside class="sidebar" aria-label="Tiến độ học">${planCard}${goal}</aside>`;
 }
+function downloadCard(){return location.protocol==='https:'?panel('<h3>Học khi mất mạng</h3><p class="muted">Lưu một tệp HTML để mở bằng Safari hoặc Chrome. Tiến độ trên web và trong tệp được lưu riêng.</p><a class="link" download="MT1007.html" href="./index.html">Tải bản ngoại tuyến</a>','fx-tips'):'';}
 function settingsDialog(){
   const c=state.settings;
   modal('Cài đặt lộ trình',`<div class="field"><label for="when">Ngày và giờ thi tại Việt Nam</label><input id="when" type="datetime-local" value="${html(c.date)}" required><small>Giờ Việt Nam (UTC+7). Sau mốc thi, bạn vẫn học được ở chế độ tự luyện.</small></div>
@@ -2232,11 +2797,17 @@ function skipStage() {
 }
 function render(where='top') {
   if(state.exam && Date.now()>=state.exam.end)return submitExam(true);
+  const onCasio=!state.exam&&state.page==='casio';
+  if(onCasio)state.started=true;
+  if(onCasio||/^#casio(?:-\d+)?$/.test(location.hash)){
+    const anchor=onCasio?'#casio-'+(Number(state.fxId)||2):'';
+    if(location.hash!==anchor)try{history.replaceState(null,'',location.pathname+location.search+anchor);}catch{}
+  }
   if(state.exam) {
     $('app').innerHTML=testScreen();
   }else{
     remember();
-    const pages={diag:diagnosis,summary:summaryView,lesson:lessonView,quick:libraryView,queue:queueView,setup:setupView,report:reportView,score:scoreView};
+    const pages={diag:diagnosis,summary:summaryView,lesson:lessonView,quick:libraryView,queue:queueView,setup:setupView,report:reportView,score:scoreView,casio:fxPage};
     const home=state.events.length||state.started&&!inStudy()?`<div class="backline">${inStudy()?btn('continue','Tiếp tục học '+icon('down'),'link'):btn('nav:learn',icon('back')+' Tiếp tục học','link')}</div>`:'';
     const content=(pages[state.page]||diagnosis)();
     $('app').innerHTML=topbar()+`<main id="main" tabindex="-1" class="container">${home}${content}</main>`;
@@ -2249,6 +2820,15 @@ function render(where='top') {
 function generalClick(a,b,el) {
   switch(a) {
     case 'nav': return openPage(b);
+    case 'fx':return stepMachine(b,el);
+    case 'fxJump':state.fxId=+b;return openPage('casio');
+    case 'fxHint':{
+      const drill=b==='mini'?state.mini:state.drills[state.skill];
+      if(drill&&!drill.seq)drill.machine=true;
+      render('stay');
+      document.querySelector('.help-open')?.scrollIntoView({block:'nearest'});
+      return;
+    }
     case 'continue': {
       if(state.page==='summary')return openSkill(weakest());
       if(state.page==='diag'&&state.diag.results[state.diag.i])return diagNext();
@@ -2286,7 +2866,7 @@ function generalClick(a,b,el) {
 }
 function captureTime() {
   const now=Date.now(),delta=Math.min(4,Math.max(0,(now-lastActive)/1000));
-  if(!document.hidden && !state.exam && state.started && (inStudy()||state.page==='report'||state.page==='quick'||state.page==='queue') && !$('dialog').open && now-idleSince<300000)
+  if(!document.hidden && !state.exam && state.started && (inStudy()||state.page==='casio'||state.page==='report'||state.page==='quick'||state.page==='queue') && !$('dialog').open && now-idleSince<300000)
     state.spent+=delta;
   lastActive=now;
 }
@@ -2331,6 +2911,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   const el=e.target;
+  if(el.id==='fx-select'){state.fxId=+el.value;return render('stay');}
   if(el.id==='qgroup'){filters.group=el.value;return refreshQueue();}
   if(el.id==='reason'){filters.reason=el.value;return refreshQueue();}
   if(el.id==='lgroup'){filters.library=el.value;return refreshLibrary();}
@@ -2357,6 +2938,11 @@ document.addEventListener('keydown',e=>{
     if(e.key==='Enter'&&e.target.id==='mini-input')trigger('miniCheck');
     return;
   }
+  if(!state.exam&&state.page==='casio'&&document.querySelector('.fx-card.stepping[open]')){
+    if(key==='ARROWRIGHT')trigger('fx:next');
+    if(key==='ARROWLEFT')trigger('fx:prev');
+    return;
+  }
   if(state.exam) {
     if(/^[A-E]$/.test(key))trigger('ePick:'+key);
     if(key==='ARROWRIGHT')trigger('eGo:'+(state.exam.i+1));
@@ -2381,6 +2967,17 @@ window.addEventListener('storage',event=>{
     }
   }catch{/* Tiếp tục với phiên đang mở. */}
 });
+function openCasioHash(){
+  if(state.exam)return false;
+  const match=location.hash.match(/^#casio(?:-(\d+))?$/);
+  if(!match)return false;
+  if(inStudy())remember();
+  state.page='casio';
+  if(match[1]&&byId(+match[1]))state.fxId=+match[1];
+  return true;
+}
+window.addEventListener('hashchange',()=>{if(openCasioHash())render();});
+openCasioHash();
 render();
 if(state.breakUntil&&!state.exam)breakDialog();
 setInterval(tick,500);
